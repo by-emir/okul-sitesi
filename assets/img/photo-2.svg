@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="Derslik">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf9f4"/><stop offset="1" stop-color="#e6e0d4"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5f45"/><stop offset="1" stop-color="#1f4430"/></linearGradient>
+  </defs>
+  <rect width="1000" height="700" fill="url(#w)"/>
+  <rect y="470" width="1000" height="230" fill="#cdbfa6"/>
+  <g stroke="#c9c1b2" stroke-width="2" fill="none"><path d="M0 540h1000M0 610h1000M0 680h1000"/></g>
+  <!-- tahta -->
+  <rect x="250" y="80" width="500" height="250" rx="6" fill="url(#b)" stroke="#8a6a45" stroke-width="10"/>
+  <g stroke="#eaf3ec" stroke-width="4" stroke-linecap="round" opacity=".85">
+    <path d="M300 140h150M300 180h210M300 220h120M560 150h140M560 190h110"/>
+  </g>
+  <text x="600" y="250" font-family="Georgia,serif" font-size="34" fill="#eaf3ec" opacity=".9">E = mc²</text>
+  <rect x="250" y="326" width="500" height="12" rx="4" fill="#8a6a45"/>
+  <!-- pencere -->
+  <g>
+    <rect x="60" y="90" width="150" height="200" rx="4" fill="#a8cbe6" stroke="#d8d0c0" stroke-width="8"/>
+    <path d="M135 94v192M64 190h142" stroke="#d8d0c0" stroke-width="6"/>
+    <rect x="790" y="90" width="150" height="200" rx="4" fill="#a8cbe6" stroke="#d8d0c0" stroke-width="8"/>
+    <path d="M865 94v192M794 190h142" stroke="#d8d0c0" stroke-width="6"/>
+  </g>
+  <!-- sıralar -->
+  <g>
+    <rect x="90" y="470" width="230" height="16" rx="4" fill="#c99a5b"/><rect x="105" y="486" width="12" height="70" fill="#8d6a3f"/><rect x="292" y="486" width="12" height="70" fill="#8d6a3f"/>
+    <rect x="385" y="470" width="230" height="16" rx="4" fill="#c99a5b"/><rect x="400" y="486" width="12" height="70" fill="#8d6a3f"/><rect x="587" y="486" width="12" height="70" fill="#8d6a3f"/>
+    <rect x="680" y="470" width="230" height="16" rx="4" fill="#c99a5b"/><rect x="695" y="486" width="12" height="70" fill="#8d6a3f"/><rect x="882" y="486" width="12" height="70" fill="#8d6a3f"/>
+  </g>
+  <g fill="#26436b">
+    <circle cx="200" cy="430" r="22"/><path d="M170 470h60l-8-26h-44z"/>
+    <circle cx="500" cy="434" r="22"/><path d="M470 470h60l-8-26h-44z"/>
+    <circle cx="795" cy="430" r="22"/><path d="M765 470h60l-8-26h-44z"/>
+  </g>
+  <!-- askılık + projeksiyon -->
+  <rect x="880" y="60" width="70" height="34" rx="6" fill="#c8ced6"/>
+  <circle cx="915" cy="104" r="10" fill="#9aa3ad"/>
+</svg>
