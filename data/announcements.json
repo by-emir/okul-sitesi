@@ -1,0 +1,89 @@
+{
+  "categories": [
+    "Duyurular",
+    "Sınavlar",
+    "Etkinlikler",
+    "Akademik",
+    "Spor"
+  ],
+  "items": [
+    {
+      "id": "2025-2026-kayit",
+      "date": "2025-06-18",
+      "category": "Duyurular",
+      "title": "2025–2026 Eğitim-Öğretim Yılı Kayıt Dönemi Başladı",
+      "excerpt": "2025–2026 eğitim-öğretim yılı 9. sınıf kayıtları ile nakil başvuruları 1–25 Temmuz tarihleri arasında alınacaktır.",
+      "body": [
+        "2025–2026 eğitim-öğretim yılı kayıtları 1 Temmuz 2025'te başlıyor. Merkezî yerleştirme sistemiyle okulumuza yerleşen öğrenciler, kayıtlarını hafta içi 08:00–15:20 saatleri arasında okul idaresinde tamamlayabilir.",
+        "Gerekli belgeler: yerleştirme sonuç belgesi, kimlik kartı ve fotokopisi, 2 adet vesikalık fotoğraf ve aile hekimliğinden alınacak aşı kayıt belgesi.",
+        "Nakil başvuruları, boş kontenjan durumuna göre okul kabul komisyonu tarafından değerlendirilir. Sonuçlar beş iş günü içinde Öğrenci İşleri sayfasında ve e-posta ile duyurulur."
+      ],
+      "image": "assets/img/ph-news-1.svg"
+    },
+    {
+      "id": "2025-bilim-fuari",
+      "date": "2025-05-30",
+      "category": "Etkinlikler",
+      "title": "Bilim Şenliği 2025: Öğrenci Projeleri Sergilendi",
+      "excerpt": "Geleneksel bilim şenliğimiz 28–29 Mayıs'ta fen, matematik ve bilişim alanlarından projelerle gerçekleştirildi.",
+      "body": [
+        "Bu yıl 12'ncisi düzenlenen Bilim Şenliği 28–29 Mayıs tarihlerinde okulumuzun çok amaçlı salonunda gerçekleştirildi. Fizik, kimya, biyoloji ve bilişim alanlarından öğrenci projeleri sergilendi.",
+        "Jüri, projeleri özgünlük, bilimsel yöntem ve sunum ölçütlerine göre değerlendirdi. Fizik laboratuvarında hazırlanan yenilenebilir enerji projesi birinci, kimya laboratuvarından su arıtma projesi ikinci, bilişim sınıfından algoritma projesi üçüncü seçildi.",
+        "Emeği geçen tüm öğrencilerimize, danışman öğretmenlerimize ve projeleri destekleyen velilerimize teşekkür ederiz."
+      ],
+      "image": "assets/img/ph-news-2.svg"
+    },
+    {
+      "id": "yaz-donemi-kurslari",
+      "date": "2025-05-22",
+      "category": "Akademik",
+      "title": "Yaz Dönemi Destek Kursları İçin Kayıtlar Açıldı",
+      "excerpt": "9–11. sınıf öğrencilerimiz için matematik, fizik ve İngilizce destek kursları 7 Temmuz–15 Ağustos tarihleri arasında ücretsizdir.",
+      "body": [
+        "Öğrencilerimizin akademik temellerini güçlendirmek amacıyla yaz dönemi destek kursları düzenlenecektir. Kurslar 7 Temmuz–15 Ağustos tarihleri arasında, haftada dört gün ve sabah oturumlarında yapılacaktır.",
+        "Program: Matematik (9–11. sınıf), Fizik (10–11. sınıf), İngilizce (9–11. sınıf) ve 11. sınıflar için üniversiteye hazırlık atölyesi.",
+        "Kayıtlar sınıf rehber öğretmenleri aracılığıyla yapılır. Her sınıf için kontenjan sınırlıdır."
+      ],
+      "image": "assets/img/ph-news-3.svg"
+    },
+    {
+      "id": "2025-mezuniyet",
+      "date": "2025-05-14",
+      "category": "Etkinlikler",
+      "title": "2025 Mezunlarımız Diplomalarını Aldı",
+      "excerpt": "12 Mayıs'ta düzenlenen törenle mezunlarımız diplomalarını aldı.",
+      "body": [
+        "2025 eğitim-öğretim yılı mezuniyet töreni 12 Mayıs'ta okul bahçesinde, velilerimizin, öğretmenlerimizin ve mezunlarımızın katılımıyla gerçekleştirildi.",
+        "Törende mezun öğrencilerimiz diplomalarını aldı; fen ve matematik alanlarında üstün başarı gösteren öğrencilerimize plaket verildi.",
+        "Tüm mezunlarımızı tebrik ediyor, yeni hayatlarında başarılar diliyoruz."
+      ],
+      "image": "assets/img/ph-news-4.svg"
+    },
+    {
+      "id": "2025-vize-takvimi",
+      "date": "2025-04-08",
+      "category": "Sınavlar",
+      "title": "II. Dönem Yazılı Sınav Takvimi Yayımlandı",
+      "excerpt": "İkinci dönem yazılı sınavları 21 Nisan–2 Mayıs tarihleri arasında yapılacaktır. Ayrıntılı takvim Akademik sayfasındadır.",
+      "body": [
+        "İkinci dönem yazılı sınavları 21 Nisan–2 Mayıs 2025 tarihleri arasında yapılacaktır. Her oturum 09:00'da başlar ve 40 dakika sürer.",
+        "Mazereti nedeniyle sınava giremeyen öğrencilerimizin, belgelendirmek kaydıyla üç iş günü içinde sınıf rehber öğretmenine başvurması gerekir.",
+        "Sınıf ve ders bazlı ayrıntılı takvim Akademik sayfasında yayımlanmıştır."
+      ],
+      "image": "assets/img/ph-news-5.svg"
+    },
+    {
+      "id": "2025-spor-turnuvasi",
+      "date": "2025-03-19",
+      "category": "Spor",
+      "title": "Sınıflar Arası Voleybol Turnuvası: Erkeklerde İl İkinciliği",
+      "excerpt": "Sınıflar arası voleybol turnuvası sona erdi; okulumuz erkekler voleybolda il ikincisi oldu.",
+      "body": [
+        "Beden eğitimi zümresinin düzenlediği sınıflar arası voleybol turnuvası 25 Şubat'ta başladı ve 18 Mart'taki final maçıyla sona erdi.",
+        "Turnuvanın ardından okulumuz erkek voleybol takımı il genelinde ikinci olarak büyük bir başarı elde etti.",
+        "Turnuvaya katılan tüm öğrencilerimizi ve beden eğitimi öğretmenlerimizi tebrik ederiz."
+      ],
+      "image": "assets/img/ph-news-6.svg"
+    }
+  ]
+}
