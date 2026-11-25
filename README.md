@@ -24,12 +24,33 @@ kopyala. `index.html` en dışta olmalı. `assets/` ve `data/` klasörleri de y�
 Hosting panelinde ücretsiz Let's Encrypt sertifikasını etkinleştir.
 Şifre özetleme (`crypto.subtle`) yalnızca https veya localhost'ta çalışır.
 
-## Giriş kapısı (isteğe bağlı)
-Site **varsayılan olarak herkese açıktır**. Ziyaretçi girişi zorunlu olsun isterseniz:
-- Bir kez `index.html?giris=1` adresini açın → kapı o tarayıcıda açılır ve kaydedilir
-- Kapatmak için: `index.html?giris=0`
-- Bu ayar tarayıcı başına olduğu için gerçek ziyaretçi kilidi için sunucu tarafı
-  kimlik doğrulama (PHP/Node + veritabanı) gerekir.
+## Giriş zorunlu + kayıt listesi
+Site **giriş yapılmadan açılmaz**. Yalnızca `giris.html` ve `privacy.html` herkese açıktır.
+
+- **Kayıt:** `giris.html` → "Kayıt ol" (ad soyad, sınıf, öğrenci no, e-posta, telefon, şifre)
+- **Liste:** `kayitlar.html` — kayıtlı üyeler tablo hâlinde (arama + yenile)
+- **Hesabım:** `hesabim.html` — profil, arka plan rengi, çıkış
+
+### Kayıtlar tüm cihazlarda görünsün (bulut)
+1. https://console.firebase.google.com → yeni proje
+2. **Firestore Database** → Create database → *Production mode* → bölge seç
+3. **Project settings → Your apps → Web** → config değerlerini kopyala
+4. `assets/config.js` dosyasındaki `BURAYA...` alanlarına yapıştır
+5. Firestore **Rules** sekmesine şunu yaz ve Publish et:
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /members/{doc} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+  }
+}
+```
+> `config.js` doldurulmazsa site **yerel mod**da çalışır: kayıtlar yalnızca o tarayıcıda
+> tutulur, `kayitlar.html` bunu uyarı olarak gösterir.
 
 ## İçerik güncelleme
 - **Duyuru ekle:** `data/announcements.json` → `items` dizisine ekleyin:
@@ -43,7 +64,7 @@ Site **varsayılan olarak herkese açıktır**. Ziyaretçi girişi zorunlu olsun
 ```
 index.html  about.html  academics.html  staff.html  announcements.html
 announcement.html  student-affairs.html  guidance.html  gallery.html
-contact.html  privacy.html  giris.html  account.html  404.html
+contact.html  privacy.html  giris.html  hesabim.html  404.html
 
 assets/
   styles.css  touch.css    görünüm
