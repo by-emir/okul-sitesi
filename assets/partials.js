@@ -46,6 +46,7 @@
             '<span class="brand__sub">Birecik · Şanlıurfa</span>' +
           '</span>' +
         '</a>' +
+        '<div class="auth-mini" id="auth-mini"></div>' +
         '<div class="search-mini"><button class="search-mini__btn" type="button" id="search-open" aria-haspopup="dialog" aria-controls="search-modal">' +
           ICON.search + '<span>Ara</span><kbd>/</kbd>' +
         '</button></div>' +
@@ -104,9 +105,21 @@
       '</div></footer>';
   }
 
+  function renderAuth() {
+    var box = document.getElementById("auth-mini");
+    if (!box) return;
+    var u = (window.Auth && Auth.current ? Auth.current() : null);
+    box.innerHTML = u
+      ? '<a class="auth-mini__btn" href="hesabim.html" title="Hesabım · ' + (u.email || "") + '">' +
+          '<span class="auth-mini__avatar" aria-hidden="true">' + u.name.charAt(0).toLocaleUpperCase("tr") + '</span>' +
+          '<span class="auth-mini__name">' + (u.name.split(" ")[0] || "") + '</span></a>'
+      : '<a class="auth-mini__btn" href="giris.html">Giriş</a>';
+  }
+
   var page = document.body.getAttribute("data-page") || "";
   var h = document.getElementById("site-header");
   if (h) h.innerHTML = header(page);
   var f = document.getElementById("site-footer");
   if (f) f.innerHTML = footer();
+  renderAuth();
 })();
