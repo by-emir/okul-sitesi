@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="Kütüphane">
+  <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf7ec"/><stop offset="1" stop-color="#eadfc9"/></linearGradient></defs>
+  <rect width="1000" height="700" fill="url(#w)"/>
+  <rect y="500" width="1000" height="200" fill="#c9b79a"/>
+  <g fill="#8a6a45">
+    <rect x="40" y="90" width="270" height="410" rx="6"/><rect x="350" y="90" width="270" height="410" rx="6"/><rect x="660" y="90" width="270" height="410" rx="6"/>
+  </g>
+  <g fill="#efe4cf">
+    <rect x="56" y="106" width="238" height="76"/><rect x="56" y="200" width="238" height="76"/><rect x="56" y="294" width="238" height="76"/><rect x="56" y="388" width="238" height="76"/>
+    <rect x="366" y="106" width="238" height="76"/><rect x="366" y="200" width="238" height="76"/><rect x="366" y="294" width="238" height="76"/><rect x="366" y="388" width="238" height="76"/>
+    <rect x="676" y="106" width="238" height="76"/><rect x="676" y="200" width="238" height="76"/><rect x="676" y="294" width="238" height="76"/><rect x="676" y="388" width="238" height="76"/>
+  </g>
+  <g>
+    <g fill="#b5462f"><rect x="66" y="122" width="12" height="52"/><rect x="82" y="130" width="12" height="44"/><rect x="98" y="118" width="12" height="56"/></g>
+    <g fill="#2f6aa8"><rect x="130" y="126" width="12" height="50"/><rect x="146" y="134" width="12" height="42"/><rect x="162" y="120" width="12" height="56"/></g>
+    <g fill="#c99a20"><rect x="200" y="124" width="12" height="52"/><rect x="216" y="132" width="12" height="44"/></g>
+    <g fill="#2f6aa8"><rect x="376" y="126" width="12" height="50"/><rect x="392" y="120" width="12" height="56"/><rect x="408" y="134" width="12" height="42"/></g>
+    <g fill="#b5462f"><rect x="470" y="122" width="12" height="54"/><rect x="486" y="130" width="12" height="46"/></g>
+    <g fill="#3f7a3c"><rect x="690" y="124" width="12" height="52"/><rect x="706" y="132" width="12" height="44"/><rect x="722" y="118" width="12" height="58"/></g>
+    <g fill="#c99a20"><rect x="800" y="126" width="12" height="50"/><rect x="816" y="134" width="12" height="42"/></g>
+  </g>
+  <!-- okuma masası -->
+  <rect x="180" y="520" width="640" height="22" rx="6" fill="#b98f5c"/>
+  <rect x="200" y="542" width="16" height="110" fill="#8a6a45"/><rect x="784" y="542" width="16" height="110" fill="#8a6a45"/>
+  <g fill="#fff" stroke="#cfc3ad" stroke-width="2"><path d="M300 520l60-18 60 18-60 8z"/><path d="M560 520l60-18 60 18-60 8z"/></g>
+  <g fill="#26436b"><circle cx="400" cy="470" r="22"/><path d="M370 520h60l-8-30h-44z"/><circle cx="660" cy="470" r="22"/><path d="M630 520h60l-8-30h-44z"/></g>
+  <!-- pencere -->
+  <rect x="380" y="40" width="240" height="40" rx="4" fill="#bfe0f5" stroke="#d8cdb8" stroke-width="5"/>
+</svg>
