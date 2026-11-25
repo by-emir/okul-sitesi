@@ -120,7 +120,9 @@
       { url: "gallery.html", title: "Galeri", keys: "fotoğraf albüm etkinlik bilim şenliği mezuniyet spor voleybol" },
       { url: "contact.html", title: "İletişim", keys: "adres telefon e-posta harita form çalışma saatleri rehber ulaşım" },
       { url: "privacy.html", title: "Gizlilik Politikası (KVKK)", keys: "gizlilik kvkk çerez kişisel veri haklar" },
-      { url: "login.html", title: "Kadro girişi", keys: "giriş üye ol hesap kadro öğretmen şifre" }
+      { url: "giris.html", title: "Giriş / Kayıt", keys: "giriş üye ol kayıt hesap şifre" },
+      { url: "kayitlar.html", title: "Kayıt Listesi", keys: "kayıtlı üyeler öğrenci listesi kayıt olanlar" },
+      { url: "hesabim.html", title: "Hesabım", keys: "hesabım profil renk arka plan tema görünüm" }
     ];
     return pages;
   }
