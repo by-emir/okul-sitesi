@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="Voleybol sahası">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b03c"/><stop offset="1" stop-color="#d98f21"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef4"/><stop offset="1" stop-color="#c9d6e2"/></linearGradient>
+  </defs>
+  <rect width="1000" height="700" fill="url(#h)"/>
+  <rect y="330" width="1000" height="370" fill="url(#c)"/>
+  <g stroke="#fff" stroke-width="6" fill="none" opacity=".9">
+    <path d="M120 380h760v280H120z"/><path d="M500 380v280"/>
+  </g>
+  <!-- file -->
+  <g stroke="#e2e8ee" stroke-width="3"><path d="M120 400h760v10H120zM120 410h760v10H120zM120 420h760v10H120z"/></g>
+  <rect x="100" y="250" width="14" height="340" fill="#9aa3ad"/><rect x="886" y="250" width="14" height="340" fill="#9aa3ad"/>
+  <!-- oyuncular -->
+  <g fill="#1f4e8c">
+    <circle cx="300" cy="300" r="26"/><path d="M266 440h68l-10-116h-48z"/>
+    <circle cx="700" cy="310" r="26"/><path d="M666 440h68l-10-110h-48z"/>
+  </g>
+  <circle cx="430" cy="180" r="18" fill="#fff" stroke="#c99a20" stroke-width="5"/>
+  <path d="M430 200c-30 20-50 60-40 100" stroke="#c99a20" stroke-width="4" fill="none" stroke-dasharray="8 8"/>
+  <!-- tribün -->
+  <g fill="#7f8c99"><rect x="0" y="60" width="1000" height="60" rx="6"/></g>
+  <g fill="#c99a20" opacity=".85"><circle cx="180" cy="92" r="10"/><circle cx="260" cy="92" r="10"/><circle cx="340" cy="92" r="10"/><circle cx="660" cy="92" r="10"/><circle cx="740" cy="92" r="10"/><circle cx="820" cy="92" r="10"/></g>
+  <!-- kupa -->
+  <g transform="translate(470,560)">
+    <path d="M0 0h60v34a30 30 0 0 1-60 0z" fill="#e0b020" stroke="#a97b12" stroke-width="3"/>
+    <path d="M60 8h16a14 14 0 0 1 0 28H58" fill="none" stroke="#a97b12" stroke-width="5"/>
+    <path d="M-16 8h16a14 14 0 0 0 0 28h2" fill="none" stroke="#a97b12" stroke-width="5"/>
+    <rect x="22" y="64" width="16" height="18" fill="#a97b12"/><rect x="8" y="82" width="44" height="10" rx="4" fill="#e0b020"/>
+  </g>
+</svg>
