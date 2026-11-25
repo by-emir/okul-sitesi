@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "school": "Türkan Halit Aykılıç Fen Lisesi",
+    "note": "Yalnızca kamuya açık bilgi. Kişisel veri ve öğrenci kaydı yok. Her cevap bu dosyadaki bir kayda dayanmalıdır.",
+    "updated": "2025-06-01",
+    "assistant": "Emir"
+  },
+  "topics": [
+    {
+      "id": "enrolment-dates",
+      "keys": [
+        "enrol",
+        "enrolment",
+        "enrollment",
+        "register",
+        "registration",
+        "kayıt",
+        "kayit",
+        "9th grade",
+        "new student",
+        "admission"
+      ],
+      "q": "Kayıt ne zaman?",
+      "a": "2025–2026 eğitim-öğretim yılı kayıtları 1–25 Temmuz 2025 tarihleri arasında, hafta içi 08:00–15:20 saatlerinde okul idaresinde yapılır.",
+      "source": "Öğrenci İşleri → Kayıt",
+      "href": "student-affairs.html#enrolment"
+    },
+    {
+      "id": "enrolment-documents",
+      "keys": [
+        "document",
+        "documents",
+        "papers",
+        "required",
+        "belge",
+        "evrak",
+        "what do i need",
+        "bring"
+      ],
+      "q": "Kayıt için hangi belgeler gerekli?",
+      "a": "Yerleştirme sonuç belgesi (e-Okul), kimlik kartı ve fotokopisi, 2 adet vesikalık fotoğraf, aile hekimliğinden aşı kayıt belgesi ve imzalı veli izin belgeleri.",
+      "source": "Öğrenci İşleri → Kayıt",
+      "href": "student-affairs.html#enrolment"
+    },
+    {
+      "id": "transfer",
+      "keys": [
+        "transfer",
+        "nakil",
+        "move school",
+        "change school",
+        "come from another school"
+      ],
+      "q": "Nakil nasıl yapılır?",
+      "a": "Nakil talebi e-Okul üzerinden veya okul ofisine şahsen iletilir. Komisyon dosyayı beş iş günü içinde inceler; sonuçlar duyurular sayfasında ve e-posta ile bildirilir. Dönem içi nakil, boş kontenjan olması hâlinde yapılabilir.",
+      "source": "Öğrenci İşleri → Nakil başvuruları",
+      "href": "student-affairs.html#transfer"
+    },
+    {
+      "id": "document-request",
+      "keys": [
+        "certificate",
+        "transcript",
+        "diploma",
+        "document request",
+        "öğrenim belgesi",
+        "ogrenim belgesi",
+        "attendance report"
+      ],
+      "q": "Öğrenim belgesi veya transkript nasıl alınır?",
+      "a": "Okul ofisinden veya mr.yigit2012@gmail.com adresinden talep edilebilir. Öğrenim belgesi aynı gün, transkript 1 iş günü, diploma sureti 2 iş günü içinde verilir; hepsi ücretsizdir.",
+      "source": "Öğrenci İşleri → Belge talepleri",
+      "href": "student-affairs.html#documents"
+    },
+    {
+      "id": "exam-calendar",
+      "keys": [
+        "exam",
+        "exams",
+        "sınav",
+        "sinav",
+        "mid-term",
+        "midterm",
+        "test",
+        "assessment",
+        "when are exams"
+      ],
+      "q": "Sınavlar ne zaman?",
+      "a": "Her derste dönemde en az iki yazılı sınav yapılır. Güncel sınav takvimi duyurular sayfasında ve Akademik sayfasında yayımlanır. Yazılılar genellikle 09:00'da başlar.",
+      "source": "Akademik → Ölçme · Duyurular",
+      "href": "academics.html#schedule"
+    },
+    {
+      "id": "lesson-hours",
+      "keys": [
+        "ders programı",
+        "program",
+        "ders saatleri",
+        "timetable",
+        "schedule",
+        "haftalık",
+        "kaç ders",
+        "ders kaçta",
+        "lesson"
+      ],
+      "q": "Haftalık ders programı nedir?",
+      "a": "Dersler 08:00'de başlar, 15:20'de biter; ders süresi 40 dakika, öğle arası 12:00–12:40'tır. 9, 10, 11 ve 12. sınıflar için haftalık ders programları Akademik sayfasındaki “Haftalık ders programları” bölümünde sınıf sekmeleri hâlinde yayımlanmıştır.",
+      "source": "Akademik → Ders programı",
+      "href": "academics.html#schedule"
+    },
+    {
+      "id": "fields",
+      "keys": [
+        "field",
+        "fields",
+        "alan",
+        "science",
+        "turkish mathematics",
+        "social",
+        "languages",
+        "department",
+        "bölüm",
+        "bolum",
+        "choose a field"
+      ],
+      "q": "Okulda hangi alanlar var?",
+      "a": "Dört alan vardır: Fen, Türkçe–Matematik, Sosyal Bilimler ve Yabancı Dil. Fen lisesi olarak Fen ve Matematik alanlarına ağırlık verilir; öğrenciler 10. sınıfın sonunda alan seçer.",
+      "source": "Akademik → Alanlar",
+      "href": "academics.html"
+    },
+    {
+      "id": "contact-info",
+      "keys": [
+        "contact",
+        "phone",
+        "telephone",
+        "call",
+        "email",
+        "e-mail",
+        "address",
+        "iletişim",
+        "iletisim",
+        "telefon",
+        "adres",
+        "reach",
+        "where is the school",
+        "location"
+      ],
+      "q": "Okulla nasıl iletişime geçebilirim?",
+      "a": "Telefon / WhatsApp: +90 551 642 64 48. E-posta: mr.yigit2012@gmail.com. Adres: Meydan Mah. TOKİ Yolu Yokuşu, Birecik / Şanlıurfa.",
+      "source": "İletişim",
+      "href": "contact.html"
+    },
+    {
+      "id": "office-hours",
+      "keys": [
+        "hours",
+        "open",
+        "opening",
+        "saat",
+        "when is the office",
+        "closed",
+        "holiday",
+        "weekend"
+      ],
+      "q": "Çalışma saatleri nedir?",
+      "a": "Hafta içi 08:00–15:20. Öğle arası 12:00–12:40. Resmî tatillerde okul kapalıdır.",
+      "source": "İletişim → Çalışma saatleri",
+      "href": "contact.html"
+    },
+    {
+      "id": "scholarship",
+      "keys": [
+        "scholarship",
+        "burs",
+        "grant",
+        "financial",
+        "support money",
+        "aid",
+        "dormitory",
+        "yurt"
+      ],
+      "q": "Burs imkânı var mı?",
+      "a": "Okul burs vermez; ancak rehberlik servisi Millî Eğitim Bakanlığı bursları, üniversite başarı bursları, vakıf bursları ve Erasmus+ değişimleri için başvuru desteği sağlar. Başvuru tarihleri duyurularda ilan edilir.",
+      "source": "Rehberlik → Burslar",
+      "href": "guidance.html"
+    },
+    {
+      "id": "university-prep",
+      "keys": [
+        "university",
+        "üniversite",
+        "universite",
+        "yks",
+        "preparation",
+        "trial exam",
+        "deneme",
+        "placement",
+        "score"
+      ],
+      "q": "Üniversiteye hazırlık nasıl yürütülüyor?",
+      "a": "Program 11. sınıfta başlar: Ekim–Haziran arası haftalık deneme sınavları ve soru analizi, altı haftada bir gözden geçirilen bireysel çalışma planı, Nisan–Mayıs'ta tercih atölyeleri ve her yıl Ekim'de üniversite tanıtım günü.",
+      "source": "Rehberlik → Üniversiteye hazırlık",
+      "href": "guidance.html"
+    },
+    {
+      "id": "counselling",
+      "keys": [
+        "counselling",
+        "counseling",
+        "counselor",
+        "counsellor",
+        "rehberlik",
+        "psychological",
+        "stress",
+        "anxiety",
+        "talk to someone"
+      ],
+      "q": "Rehberlik servisi var mı?",
+      "a": "Evet. Rehber öğretmenimiz Baki Bozkurt tüm sınıflarla çalışır; görüşmeler ücretsiz ve gizlidir. Randevu okul ofisi veya iletişim formu üzerinden alınır.",
+      "source": "Rehberlik → Danışmanlık",
+      "href": "guidance.html"
+    },
+    {
+      "id": "languages",
+      "keys": [
+        "english",
+        "german",
+        "foreign language",
+        "yabancı dil",
+        "language",
+        "erasmus",
+        "exchange"
+      ],
+      "q": "Hangi yabancı diller öğretiliyor?",
+      "a": "İngilizce ve ikinci yabancı dil olarak Almanca öğretilmektedir.",
+      "source": "Akademik → Yabancı dil alanı",
+      "href": "academics.html"
+    },
+    {
+      "id": "school-hours",
+      "keys": [
+        "school start",
+        "start time",
+        "what time",
+        "first lesson",
+        "school day",
+        "dismissal",
+        "ring"
+      ],
+      "q": "Ders saatleri kaçta başlıyor?",
+      "a": "Ders başlama saati 08:00, ders bitiş saati 15:20'dir. Öğretim tam gündür.",
+      "source": "Akademik → Ders programı",
+      "href": "academics.html#schedule"
+    },
+    {
+      "id": "class-size",
+      "keys": [
+        "class size",
+        "how many students",
+        "sınıf mevcudu",
+        "capacity",
+        "crowded",
+        "students per class"
+      ],
+      "q": "Okulun kapasitesi nedir?",
+      "a": "Okulumuzda 348 öğrenci, 22 öğretmen ve 14 derslik vardır. Ayrıca 1 fizik laboratuvarı, 1 kimya laboratuvarı, 1 BT sınıfı, 1 kütüphane (2.600 kitap) ve 1 yemekhane bulunur.",
+      "source": "Hakkımızda → Okul profili",
+      "href": "about.html"
+    },
+    {
+      "id": "school-bus",
+      "keys": [
+        "bus",
+        "servis",
+        "transport",
+        "shuttle",
+        "route",
+        "get to school",
+        "metro"
+      ],
+      "q": "Servis var mı, ulaşım nasıl?",
+      "a": "Bazı öğrencilerimiz öğrenci servislerini kullanmaktadır. Okulumuz ilçe merkezinde, TOKİ yolu üzerindedir; özel oto veya şehir içi dolmuşlarla (TOKİ dolmuşları) ulaşım vardır.",
+      "source": "Öğrenci İşleri · İletişim",
+      "href": "student-affairs.html"
+    },
+    {
+      "id": "free-books",
+      "keys": [
+        "book",
+        "books",
+        "textbook",
+        "kitap",
+        "free",
+        "cost",
+        "fee",
+        "ücret",
+        "ucret",
+        "tuition",
+        "price"
+      ],
+      "q": "Okul ücreti veya kitap ücreti var mı?",
+      "a": "Kamu okulu olduğu için öğrenim ücreti yoktur; ders kitapları Millî Eğitim Bakanlığı tarafından ücretsiz verilir. Belge talepleri de ücretsizdir.",
+      "source": "Öğrenci İşleri → SSS",
+      "href": "student-affairs.html"
+    },
+    {
+      "id": "attendance",
+      "keys": [
+        "absence",
+        "absent",
+        "attendance",
+        "devamsızlık",
+        "devamsizlik",
+        "sick",
+        "report",
+        "leave",
+        "izin"
+      ],
+      "q": "Öğrenci devamsızlık yaparsa ne olur?",
+      "a": "Devamsızlık ilk gün sınıf rehber öğretmenine bildirilmelidir. Doktor raporu üç iş günü içinde teslim edilir. Ailevi nedenlerle izin, yazılı veli dilekçesiyle yapılır.",
+      "source": "Öğrenci İşleri → Devam",
+      "href": "student-affairs.html#rules"
+    },
+    {
+      "id": "clubs",
+      "keys": [
+        "club",
+        "clubs",
+        "kulüp",
+        "kulup",
+        "society",
+        "robotics",
+        "sport",
+        "activity",
+        "extra-curricular"
+      ],
+      "q": "Kulüp ve etkinlikler neler?",
+      "a": "Bilim ve proje çalışmaları, voleybol başta olmak üzere sportif faaliyetler, kütüphane haftası, 19 Mayıs ve Cumhuriyet Bayramı programları. Erkekler voleybolda il ikinciliğimiz bulunmaktadır.",
+      "source": "Hakkımızda → Değerler",
+      "href": "about.html"
+    },
+    {
+      "id": "staff-contact",
+      "keys": [
+        "teacher",
+        "principal",
+        "staff",
+        "öğretmen",
+        "ogretmen",
+        "müdür",
+        "mudur",
+        "who is",
+        "administration"
+      ],
+      "q": "Yönetim ve öğretmenler kimler?",
+      "a": "Okul Müdürü Mehmet BAŞAK; müdür başyardımcısı Abdurrahman AKSOY; müdür yardımcıları Ahmet KARACAN ve Selçuk HACISALİHOĞLU; rehber öğretmen Baki BOZKURT. Tüm öğretmen listesi Kadro sayfasındadır.",
+      "source": "Kadro",
+      "href": "staff.html"
+    },
+    {
+      "id": "announcements",
+      "keys": [
+        "announcement",
+        "news",
+        "duyuru",
+        "haber",
+        "latest",
+        "notice"
+      ],
+      "q": "Son duyuruları nerede görebilirim?",
+      "a": "Tüm duyurular Duyurular sayfasında, en yeniden eskiye ve arama/kategori filtreleriyle listelenir. Son dört duyuru ana sayfada da görünür.",
+      "source": "Duyurular",
+      "href": "announcements.html"
+    },
+    {
+      "id": "privacy",
+      "keys": [
+        "privacy",
+        "kvkk",
+        "personal data",
+        "gdpr",
+        "kişisel veri",
+        "kisisel veri",
+        "my data",
+        "cookie"
+      ],
+      "q": "Kişisel verilerim nasıl korunuyor?",
+      "a": "Site çerez kullanmaz, analitik ve yapay zekâ ile mesaj işleme yapmaz. İletişim formu yalnızca kendi e-posta programınızda okul ofisine adreslenmiş bir e-posta hazırlar. Ayrıntılar Gizlilik Politikası (KVKK) sayfasındadır.",
+      "source": "Gizlilik Politikası",
+      "href": "privacy.html"
+    },
+    {
+      "id": "gallery",
+      "keys": [
+        "photo",
+        "photos",
+        "gallery",
+        "galeri",
+        "album",
+        "pictures",
+        "event"
+      ],
+      "q": "Etkinlik fotoğrafları nerede?",
+      "a": "Galeri sayfasında bilim şenliği, mezuniyet, voleybol turnuvası, kütüphane haftası ve bayram programları albümleri yer alır. Öğrenci fotoğrafları yalnızca yazılı veli onayıyla yayımlanır.",
+      "source": "Galeri",
+      "href": "gallery.html"
+    },
+    {
+      "id": "school-info",
+      "keys": [
+        "kuruluş",
+        "ne zaman kuruldu",
+        "kaç yılında",
+        "tarihçe",
+        "okul hakkında",
+        "founded",
+        "since"
+      ],
+      "q": "Okul ne zaman kuruldu?",
+      "a": "Türkan Halit Aykılıç Fen Lisesi 2010 yılında Birecik'te fen lisesi olarak kurulmuştur. Bugün 348 öğrenci, 22 öğretmen ve 14 derslikle eğitime devam etmektedir.",
+      "source": "Hakkımızda → Tarihçe",
+      "href": "about.html"
+    }
+  ],
+  "refusals": {
+    "personal": "Not, öğrenci kaydı, T.C. kimlik numarası veya kişisel iletişim bilgisi sorgulayamam. Belirli bir öğrenciyle ilgili her konuda lütfen okul ofisiyle iletişime geçin: 0551 642 64 48, mr.yigit2012@gmail.com.",
+    "unknown": "Bu konuda kamuya açık bilgim yok. Lütfen okul ofisiyle iletişime geçin: 0551 642 64 48 veya mr.yigit2012@gmail.com.",
+    "outOfScope": "Yalnızca Türkan Halit Aykılıç Fen Lisesi hakkındaki genel soruları yanıtlayabilirim — kayıt, sınavlar, belgeler, iletişim bilgileri ve okul yaşamı. Diğer konular için lütfen okul ofisiyle iletişime geçin."
+  }
+}
