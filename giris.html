@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş / Üye Ol — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Siteye giriş ve üyelik. İsminizi yazarak üye olabilirsiniz.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <script src="assets/gate.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body class="gate-body">
+  <main id="main" class="gate">
+    <div class="gate__box gate__box--wide">
+      <div class="gate__brand">
+        <span class="gate__mark" aria-hidden="true">TH</span>
+        <div>
+          <strong>Türkan Halit Aykılıç Fen Lisesi</strong>
+          <span>Birecik · Şanlıurfa</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Giriş veya üyelik">
+        <button class="tab" role="tab" id="tab-reg" aria-selected="true" aria-controls="pane-reg">Üye ol</button>
+        <button class="tab" role="tab" id="tab-login" aria-selected="false" aria-controls="pane-login">Giriş yap</button>
+      </div>
+
+      <div id="pane-reg" role="tabpanel" aria-labelledby="tab-reg">
+        <h1 style="font-size:1.35rem">Üye ol</h1>
+        <p class="text-muted" style="font-size:.9rem">İsminizi yazmanız yeterli — siteyi görüntülemek için hesap oluşturun.</p>
+        <form class="form" id="form-reg" novalidate>
+          <div class="field">
+            <label for="r-name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+            <input id="r-name" name="name" type="text" autocomplete="name" required aria-required="true" placeholder="ör. Emir Yıldız">
+          </div>
+          <div class="field">
+            <label for="r-mail">E-posta <span class="req" aria-hidden="true">*</span></label>
+            <input id="r-mail" name="email" type="email" autocomplete="email" required aria-required="true">
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="r-pass">Şifre <span class="req" aria-hidden="true">*</span></label>
+              <input id="r-pass" name="password" type="password" autocomplete="new-password" minlength="6" required aria-required="true" aria-describedby="r-pass-hint">
+              <span class="field__hint" id="r-pass-hint">En az 6 karakter.</span>
+            </div>
+            <div class="field">
+              <label for="r-pass2">Şifre (tekrar) <span class="req" aria-hidden="true">*</span></label>
+              <input id="r-pass2" name="password2" type="password" autocomplete="new-password" minlength="6" required aria-required="true">
+            </div>
+          </div>
+          <div class="field field--check">
+            <input id="r-consent" name="consent" type="checkbox" required aria-required="true">
+            <label for="r-consent"><a href="privacy.html">KVKK aydınlatma metnini</a> okudum; hesap bilgilerimin yalnızca bu tarayıcıda saklanmasını kabul ediyorum.</label>
+          </div>
+          <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+          <button class="btn btn--primary btn--block" type="submit">Üye ol ve giriş yap</button>
+        </form>
+      </div>
+
+      <div id="pane-login" role="tabpanel" aria-labelledby="tab-login" hidden>
+        <h1 style="font-size:1.35rem">Giriş yap</h1>
+        <p class="text-muted" style="font-size:.9rem">Daha önce üye olduysanız e-posta ve şifrenizle giriş yapın.</p>
+        <form class="form" id="form-login" novalidate>
+          <div class="field">
+            <label for="l-mail">E-posta <span class="req" aria-hidden="true">*</span></label>
+            <input id="l-mail" name="email" type="email" autocomplete="username" required aria-required="true">
+          </div>
+          <div class="field">
+            <label for="l-pass">Şifre <span class="req" aria-hidden="true">*</span></label>
+            <input id="l-pass" name="password" type="password" autocomplete="current-password" required aria-required="true">
+          </div>
+          <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+          <button class="btn btn--primary btn--block" type="submit">Giriş yap</button>
+        </form>
+      </div>
+
+      <p class="form__note" style="margin-top:1rem">
+        <strong>Gizlilik:</strong> hesap bilgileri yalnızca bu tarayıcıda tutulur, sunucuya gönderilmez.
+        Şifreniz düz metin olarak saklanmaz; PBKDF2-SHA256 ile özetlenir. ·
+        <a href="privacy.html">Gizlilik Politikası</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="assets/gate.js"></script>
+  <script>
+    (function () {
+      var next = new URLSearchParams(location.search).get("next") || "index.html";
+      if (Gate.current()) { location.replace(next); return; }
+
+      var tabs = [document.getElementById("tab-reg"), document.getElementById("tab-login")];
+      var panes = [document.getElementById("pane-reg"), document.getElementById("pane-login")];
+      function select(i) {
+        tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); });
+        panes.forEach(function (p, k) { p.hidden = k !== i; });
+        var first = panes[i].querySelector("input");
+        if (first) first.focus();
+      }
+      tabs.forEach(function (t, i) { t.addEventListener("click", function () { select(i); }); });
+
+      function status(form, msg, ok) {
+        var el = form.querySelector(".form__status");
+        el.setAttribute("data-state", ok ? "ok" : "error");
+        el.textContent = msg;
+        el.focus && el.focus();
+      }
+
+      document.getElementById("form-reg").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = e.target;
+        if (!f.consent.checked) return status(f, "Devam etmek için KVKK metnini kabul edin.", false);
+        Gate.register(f.name.value, f.email.value, f.password.value, f.password2.value).then(function (r) {
+          if (!r.ok) return status(f, r.msg, false);
+          status(f, "Hoş geldiniz " + r.user.name + "! Yönlendiriliyorsunuz…", true);
+          setTimeout(function () { location.replace(next); }, 500);
+        }).catch(function () { status(f, "Kayıt yapılamadı. Tarayıcınızın güvenli bağlam (https veya localhost) gerektirdiğini unutmayın.", false); });
+      });
+
+      document.getElementById("form-login").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = e.target;
+        Gate.login(f.email.value, f.password.value).then(function (r) {
+          if (!r.ok) return status(f, r.msg, false);
+          status(f, "Giriş başarılı. Yönlendiriliyorsunuz…", true);
+          setTimeout(function () { location.replace(next); }, 400);
+        }).catch(function () { status(f, "Giriş yapılamadı.", false); });
+      });
+    })();
+  </script>
+</body>
+</html>
