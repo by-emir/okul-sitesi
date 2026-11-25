@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayıt Listesi — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Siteye kayıt olan öğrenci ve velilerin listesi.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="kayitlar.html">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Kayıt Listesi</li></ol>
+        </nav>
+        <h1>Kayıtlı üyeler</h1>
+        <p>Siteye kayıt olan öğrenci ve velilerin listesi. Yeni kayıtlar burada otomatik olarak görünür.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="search">
+            <span aria-hidden="true" id="list-icon"></span>
+            <label for="list-q" class="visually-hidden">Listede ara</label>
+            <input id="list-q" type="search" placeholder="İsim, e-posta veya sınıf ara…" autocomplete="off">
+          </div>
+          <button class="btn btn--ghost" type="button" id="list-refresh">Yenile</button>
+        </div>
+
+        <p class="result-count" id="list-count" aria-live="polite"></p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Kayıtlı üyeler (<span id="cap-count">0</span> kişi)</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Ad Soyad</th>
+                <th scope="col">Sınıf</th>
+                <th scope="col">Öğrenci No</th>
+                <th scope="col">E-posta</th>
+                <th scope="col">Telefon</th>
+                <th scope="col">Kayıt tarihi</th>
+              </tr>
+            </thead>
+            <tbody id="list-body"></tbody>
+          </table>
+        </div>
+
+        <p class="form__note" style="margin-top:1.2rem" id="list-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script>
+    (function () {
+      document.getElementById("list-icon").innerHTML = ICON.search;
+      var body = document.getElementById("list-body");
+      var countEl = document.getElementById("list-count");
+      var capEl = document.getElementById("cap-count");
+      var q = "";
+      var all = [];
+
+      function esc(s) { return Okul.esc(s || ""); }
+
+      function render() {
+        var qn = OkulAI.norm(q);
+        var rows = all.filter(function (u) {
+          if (!qn) return true;
+          return OkulAI.norm([u.name, u.email, u.cls, u.studentNo, u.phone].join(" ")).indexOf(qn) > -1;
+        });
+        body.innerHTML = rows.length
+          ? rows.map(function (u, i) {
+              return "<tr>" +
+                "<td>" + (i + 1) + "</td>" +
+                "<td><strong>" + esc(u.name) + "</strong></td>" +
+                "<td>" + (esc(u.cls) || "—") + "</td>" +
+                "<td>" + (esc(u.studentNo) || "—") + "</td>" +
+                "<td>" + (u.email ? '<a href="mailto:' + esc(u.email) + '">' + esc(u.email) + "</a>" : "—") + "</td>" +
+                "<td>" + (u.phone ? '<a href="tel:' + esc(u.phone).replace(/\s/g, "") + '">' + esc(u.phone) + "</a>" : "—") + "</td>" +
+                "<td>" + (u.created ? new Date(u.created).toLocaleDateString("tr-TR") : "—") + "</td>" +
+                "</tr>";
+            }).join("")
+          : '<tr><td colspan="7" style="text-align:center;color:var(--ink-500)">' +
+            (all.length ? "Aramanızla eşleşen üye yok." : "Henüz kayıtlı üye yok. İlk üye olduğunuzda burada görünür.") + "</td></tr>";
+        countEl.textContent = all.length + " kayıtlı üye" + (q ? " · " + rows.length + " sonuç" : "");
+        capEl.textContent = String(all.length);
+      }
+
+      function load() {
+        body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--ink-500)">Liste yükleniyor…</td></tr>';
+        return Auth.list().then(function (arr) { all = arr; render(); })
+          .catch(function () { all = []; render(); });
+      }
+
+      document.getElementById("list-q").addEventListener("input", function (e) { q = e.target.value; render(); });
+      document.getElementById("list-refresh").addEventListener("click", function () { load(); });
+      document.getElementById("list-note").innerHTML =
+        Auth.isCloud()
+          ? "Bu liste sunucuda tutulur; tüm cihazlarda aynıdır. Şifreler düz metin olarak saklanmaz."
+          : 'Şu anda <strong>yerel mod</strong> etkin: liste yalnızca bu tarayıcıda tutulur. Tüm cihazlarda görünmesi için <code>assets/config.js</code> dosyasına Firebase bilgileri eklenmelidir (kurulum adımları README.md).';
+      load();
+    })();
+  </script>
+</body>
+</html>
