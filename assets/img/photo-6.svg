@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="Bilim şenliği ve proje sunumu">
+  <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fa"/><stop offset="1" stop-color="#d7e2ec"/></linearGradient></defs>
+  <rect width="1000" height="700" fill="url(#w)"/>
+  <rect y="520" width="1000" height="180" fill="#b9c7d4"/>
+  <!-- stantlar -->
+  <g fill="#fff" stroke="#c2ccd6" stroke-width="3">
+    <rect x="60" y="300" width="240" height="220" rx="8"/><rect x="380" y="300" width="240" height="220" rx="8"/><rect x="700" y="300" width="240" height="220" rx="8"/>
+  </g>
+  <g fill="#2f6aa8" opacity=".85"><rect x="80" y="320" width="200" height="60" rx="4"/><rect x="400" y="320" width="200" height="60" rx="4"/><rect x="720" y="320" width="200" height="60" rx="4"/></g>
+  <g fill="#fff" font-family="Segoe UI,Arial" font-size="22">
+    <text x="180" y="358" text-anchor="middle">ENERJİ</text>
+    <text x="500" y="358" text-anchor="middle">SU ARITMA</text>
+    <text x="820" y="358" text-anchor="middle">ALGORİTMA</text>
+  </g>
+  <!-- deney düzenekleri -->
+  <g>
+    <rect x="120" y="420" width="120" height="70" rx="6" fill="#dbe8f2" stroke="#9fb6c8" stroke-width="3"/>
+    <circle cx="180" cy="455" r="22" fill="#4a90c2"/>
+    <path d="M420 490V420h60v70z" fill="#cfe8f7" stroke="#9fb6c8" stroke-width="3"/>
+    <rect x="740" y="430" width="160" height="60" rx="6" fill="#26333e"/><rect x="756" y="446" width="128" height="30" rx="3" fill="#4a90c2"/>
+  </g>
+  <!-- öğrenciler + ziyaretçiler -->
+  <g fill="#26436b">
+    <circle cx="180" cy="268" r="22"/><path d="M150 320h60l-8-32h-44z"/>
+    <circle cx="500" cy="264" r="22"/><path d="M470 320h60l-8-36h-44z"/>
+    <circle cx="820" cy="268" r="22"/><path d="M790 320h60l-8-32h-44z"/>
+  </g>
+  <g fill="#6b7a89"><circle cx="300" cy="500" r="18"/><path d="M276 540h48l-6-24h-36z"/><circle cx="640" cy="504" r="18"/><path d="M616 544h48l-6-24h-36z"/></g>
+  <rect x="0" y="40" width="1000" height="70" fill="#0b2545" opacity=".9"/>
+  <text x="500" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#fff">BİLİM ŞENLİĞİ 2025</text>
+</svg>
