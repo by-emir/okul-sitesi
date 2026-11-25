@@ -723,7 +723,7 @@ html[data-theme="dark"] .empty-state { background: var(--surface); }
 .gate h1 { color: var(--navy-900); margin-bottom: .3rem; }
 .gate p { color: var(--ink-500); }
 
-/* hesap kartı (account.html) */
+/* hesap kartı (hesabim.html) */
 .gate-avatar {
   width: 44px; height: 44px; border-radius: 50%; background: var(--gold-500); color: #2a1d00;
   display: grid; place-items: center; font-weight: 700; font-size: 1.05rem;
