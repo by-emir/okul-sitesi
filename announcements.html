@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duyurular — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="All announcements and news from Türkan Halit Aykılıç Fen Lisesi, with archive, categories and search.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <script src="assets/gate.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="announcements.html">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li aria-current="page">Duyurular</li>
+          </ol>
+        </nav>
+        <h1>Duyurular ve haberler</h1>
+        <p>Okul yönetiminin yayımladığı tüm duyurular, en yeniden eskiye. Arama kutusunu veya kategorileri kullanarak arşivi filtreleyin.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <form class="toolbar" role="search" id="news-form" onsubmit="return false">
+          <div class="search">
+            <label for="news-q" class="visually-hidden">Duyurularda ara</label>
+            <span aria-hidden="true" id="search-icon"></span>
+            <input id="news-q" name="q" type="search" placeholder="Başlık, anahtar kelime veya tarih ara (ör. 2025, sınav)" autocomplete="off">
+          </div>
+          <div class="chips" role="group" aria-label="Kategoriye göre filtrele" id="news-chips">
+            <button class="chip" type="button" data-cat="" aria-pressed="true">Tümü</button>
+          </div>
+        </form>
+
+        <p class="result-count" id="news-count" aria-live="polite"></p>
+        <ul class="news-list" id="news-list">
+          <li class="empty-state">Duyurular yükleniyor…</li>
+        </ul>
+
+        <div class="mt-2" style="display:flex;justify-content:center">
+          <button class="btn btn--ghost" type="button" id="news-more" hidden>Daha eski duyuruları göster</button>
+        </div>
+
+        <hr class="hr">
+        <p class="text-muted" style="font-size:.88rem">
+          Duyurular tek bir dosyadan (<code>data/announcements.json</code>) yayımlanır; okul ofisi kod yazmadan
+          ekleme ve düzenleme yapabilir. Duyurulardaki kişisel verilerin nasıl ele alındığını
+          <a href="privacy.html">Gizlilik Politikası</a>'nda bulabilirsiniz.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/account-chip.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script>
+    (function () {
+      var PAGE = 8;
+      var state = { q: "", cat: "", shown: PAGE, all: [], filtered: [] };
+      var listEl = document.getElementById("news-list");
+      var countEl = document.getElementById("news-count");
+      var chipsEl = document.getElementById("news-chips");
+      var moreBtn = document.getElementById("news-more");
+      var input = document.getElementById("news-q");
+      document.getElementById("search-icon").innerHTML = ICON.search;
+
+      function render() {
+        var items = state.filtered;
+        listEl.innerHTML = "";
+        if (!items.length) {
+          listEl.innerHTML = '<li class="empty-state">Aramanızla eşleşen duyuru yok. Başka bir kelime deneyin veya “Tümü”nü seçin.</li>';
+          moreBtn.hidden = true;
+          countEl.textContent = "0 sonuç";
+          return;
+        }
+        items.slice(0, state.shown).forEach(function (n) {
+          var li = document.createElement("li");
+          li.appendChild(Okul.newsCard(n));
+          listEl.appendChild(li);
+        });
+        countEl.textContent = items.length + " duyuru" + (state.q || state.cat ? " (filtreye uyan)" : " arşivde");
+        moreBtn.hidden = state.shown >= items.length;
+        moreBtn.textContent = "Daha eski duyurular (" + (items.length - state.shown) + " kaldı)";
+      }
+
+      function apply() {
+        var q = state.q.toLocaleLowerCase("en");
+        state.filtered = state.all.filter(function (n) {
+          var inCat = !state.cat || n.category === state.cat;
+          var hay = (n.title + " " + n.excerpt + " " + n.category + " " + n.date + " " + (n.body || []).join(" ")).toLocaleLowerCase("en");
+          return inCat && (!q || hay.indexOf(q) > -1);
+        });
+        state.shown = PAGE;
+        render();
+      }
+
+      Okul.loadNews().then(function (data) {
+        state.all = data.items;
+        data.categories.forEach(function (c) {
+          var b = document.createElement("button");
+          b.className = "chip"; b.type = "button"; b.dataset.cat = c;
+          b.setAttribute("aria-pressed", "false");
+          b.textContent = c;
+          chipsEl.appendChild(b);
+        });
+        chipsEl.addEventListener("click", function (e) {
+          var b = e.target.closest(".chip");
+          if (!b) return;
+          state.cat = b.dataset.cat;
+          chipsEl.querySelectorAll(".chip").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+          apply();
+        });
+        input.addEventListener("input", function () { state.q = input.value.trim(); apply(); });
+        moreBtn.addEventListener("click", function () { state.shown += PAGE; render(); });
+        apply();
+      });
+    })();
+  </script>
+</body>
+</html>
