@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hesabım — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Üyelik hesabınız: profil, görünüm ayarları ve çıkış.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <script src="assets/gate.js"></script>
+  <script src="assets/gate.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="account.html">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Hesabım</li></ol>
+        </nav>
+        <h1 id="acc-title">Hesabım</h1>
+        <p id="acc-sub">Üyelik bilgileriniz ve görünüm ayarlarınız.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <div>
+          <div class="aside-card">
+            <div style="display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem">
+              <span class="gate-avatar" id="acc-initial" aria-hidden="true">E</span>
+              <div>
+                <h2 id="acc-name" style="margin:0;font-size:1.15rem"></h2>
+                <p class="text-muted" style="margin:0;font-size:.88rem" id="acc-mail"></p>
+              </div>
+            </div>
+            <ul class="facts" id="acc-facts"></ul>
+            <div style="display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap">
+              <button class="btn btn--ghost" type="button" id="acc-logout">Çıkış yap</button>
+              <a class="btn btn--ghost" href="giris.html">Başka hesapla giriş</a>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="aside-card" style="margin-bottom:1.4rem">
+            <h2>Arka plan rengi</h2>
+            <p class="text-muted" style="font-size:.9rem">Renk seçimi bu tarayıcıda saklanır ve tüm sayfalarda geçerli olur.</p>
+            <div class="swatches" id="swatches" role="radiogroup" aria-label="Arka plan rengi"></div>
+            <div class="field" style="margin-top:1rem">
+              <label for="bg-custom">Özel renk</label>
+              <input id="bg-custom" type="color" value="#fbfaf7">
+            </div>
+            <button class="btn btn--ghost btn--block" type="button" id="bg-reset" style="margin-top:.8rem">Varsayılana dön</button>
+          </div>
+          <div class="aside-card">
+            <h2>Bilgilendirme</h2>
+            <p style="font-size:.9rem">Hesap bilgileri yalnızca bu tarayıcıda tutulur; başka bir cihazda giriş için orada da üye olmanız gerekir.</p>
+            <a class="btn btn--primary btn--block" href="privacy.html">Gizlilik Politikası (KVKK)</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/account-chip.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script>
+    (function () {
+      var u = Gate.current();
+      if (!u) {
+        document.getElementById("acc-title").textContent = "Henüz giriş yapmadınız";
+        document.getElementById("acc-name").textContent = "Misafir ziyaretçi";
+        document.getElementById("acc-mail").textContent = "Site şu anda herkese açık; hesap zorunlu değil.";
+        document.getElementById("acc-facts").innerHTML =
+          '<li><span>Üyelik</span><b>Yok</b></li>' +
+          '<li><span>Giriş kapısı</span><b>Kapalı (herkese açık)</b></li>';
+        document.getElementById("acc-logout").hidden = true;
+        return;
+      }
+      document.getElementById("acc-title").textContent = "Merhaba, " + u.name.split(" ")[0];
+      document.getElementById("acc-name").textContent = u.name;
+      document.getElementById("acc-mail").textContent = u.email;
+      document.getElementById("acc-initial").textContent = u.name.charAt(0).toLocaleUpperCase("tr");
+      document.getElementById("acc-facts").innerHTML =
+        '<li><span>Üyelik</span><b>Site üyesi</b></li>' +
+        '<li><span>Kayıt tarihi</span><b>' + new Date(u.created).toLocaleDateString("tr-TR") + '</b></li>' +
+        '<li><span>Depolama</span><b>Yalnızca bu tarayıcı</b></li>';
+      document.getElementById("acc-logout").addEventListener("click", function () {
+        Gate.logout(); location.href = "giris.html";
+      });
+    })();
+  </script>
+</body>
+</html>
