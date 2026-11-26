@@ -7,6 +7,10 @@
   <meta name="description" content="Siteye kayıt olan öğrenci ve velilerin listesi.">
   <meta name="theme-color" content="#0b2545">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
   <script src="assets/theme.js"></script>
   <script src="assets/config.js"></script>
   <script src="assets/auth.js"></script>
@@ -36,6 +40,8 @@
             <input id="list-q" type="search" placeholder="İsim, e-posta veya sınıf ara…" autocomplete="off">
           </div>
           <button class="btn btn--ghost" type="button" id="list-refresh">Yenile</button>
+          <a class="btn btn--primary" href="galeri-yonetim.html" id="admin-link" hidden>Galeri yönetimi</a>
+          <button class="btn btn--ghost" type="button" id="list-export" hidden>CSV indir</button>
         </div>
 
         <p class="result-count" id="list-count" aria-live="polite"></p>
@@ -52,10 +58,28 @@
                 <th scope="col">E-posta</th>
                 <th scope="col">Telefon</th>
                 <th scope="col">Kayıt tarihi</th>
+                <th scope="col" id="th-op" hidden>İşlem</th>
               </tr>
             </thead>
             <tbody id="list-body"></tbody>
           </table>
+        </div>
+
+        <div class="aside-card" id="admin-login" style="margin-top:1.6rem;max-width:520px">
+          <h2>Yönetici girişi</h2>
+          <p class="text-muted" style="font-size:.9rem">Silme ve galeri yükleme yalnızca yönetici şifresiyle yapılır.</p>
+          <form class="form" id="form-admin" novalidate>
+            <div class="field">
+              <label for="admin-pass">Yönetici şifresi</label>
+              <input id="admin-pass" name="pass" type="password" autocomplete="current-password">
+            </div>
+            <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+            <button class="btn btn--primary" type="submit">Giriş</button>
+          </form>
+        </div>
+        <div id="admin-bar" class="form__note" style="margin-top:1.2rem" hidden>
+          <strong>Yönetici modu açık.</strong> Tablodaki <em>sil</em> düğmeleri ve galeri yönetimi kullanılabilir.
+          <button type="button" class="linkish" id="admin-out" style="color:var(--navy-700)">çıkış</button>
         </div>
 
         <p class="form__note" style="margin-top:1.2rem" id="list-note"></p>
@@ -72,6 +96,7 @@
   <script src="assets/chat.js"></script>
   <script src="assets/share.js"></script>
   <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
   <script>
     (function () {
       document.getElementById("list-icon").innerHTML = ICON.search;
@@ -82,6 +107,49 @@
       var all = [];
 
       function esc(s) { return Okul.esc(s || ""); }
+
+      /* ---- yönetici yetkisi ---- */
+      var ADMIN_KEY = "thal-admin-v1";
+      function isAdmin() { return localStorage.getItem(ADMIN_KEY) === "1"; }
+      function adminPass() {
+        return (window.THAL_CONFIG && window.THAL_CONFIG.adminPass) || "thal2026";
+      }
+      function paintAdmin() {
+        var on = isAdmin();
+        document.getElementById("admin-login").hidden = on;
+        document.getElementById("admin-bar").hidden = !on;
+        document.getElementById("list-export").hidden = !on;
+        document.getElementById("admin-link").hidden = !on;
+        render();
+      }
+      document.getElementById("form-admin").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var st = e.target.querySelector(".form__status");
+        if (e.target.pass.value === adminPass()) {
+          localStorage.setItem(ADMIN_KEY, "1");
+          st.setAttribute("data-state", "ok"); st.textContent = "Yönetici modu açıldı.";
+          paintAdmin();
+        } else {
+          st.setAttribute("data-state", "error"); st.textContent = "Şifre hatalı.";
+        }
+      });
+      document.getElementById("admin-out").addEventListener("click", function () {
+        localStorage.removeItem(ADMIN_KEY); paintAdmin();
+      });
+      document.getElementById("list-export").addEventListener("click", function () {
+        var head = ["Ad Soyad", "Sınıf", "Öğrenci No", "E-posta", "Telefon", "Kayıt Tarihi"];
+        var rows = all.map(function (u) {
+          return [u.name, u.cls, u.studentNo, u.email, u.phone,
+            u.created ? new Date(u.created).toLocaleDateString("tr-TR") : ""];
+        });
+        var csv = "\ufeff" + [head].concat(rows).map(function (r) {
+          return r.map(function (c) { return '"' + String(c || "").replace(/"/g, '""') + '"'; }).join(";");
+        }).join("\n");
+        var a = document.createElement("a");
+        a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+        a.download = "kayitli-uyeler-" + new Date().toISOString().slice(0, 10) + ".csv";
+        a.click();
+      });
 
       function render() {
         var qn = OkulAI.norm(q);
@@ -99,10 +167,12 @@
                 "<td>" + (u.email ? '<a href="mailto:' + esc(u.email) + '">' + esc(u.email) + "</a>" : "—") + "</td>" +
                 "<td>" + (u.phone ? '<a href="tel:' + esc(u.phone).replace(/\s/g, "") + '">' + esc(u.phone) + "</a>" : "—") + "</td>" +
                 "<td>" + (u.created ? new Date(u.created).toLocaleDateString("tr-TR") : "—") + "</td>" +
+                (isAdmin() ? '<td><button type="button" class="linkish" style="color:#b3261e" data-del="' + esc(u.id) + '">sil</button></td>' : "") +
                 "</tr>";
             }).join("")
           : '<tr><td colspan="7" style="text-align:center;color:var(--ink-500)">' +
             (all.length ? "Aramanızla eşleşen üye yok." : "Henüz kayıtlı üye yok. İlk üye olduğunuzda burada görünür.") + "</td></tr>";
+        document.getElementById("th-op").hidden = !isAdmin();
         countEl.textContent = all.length + " kayıtlı üye" + (q ? " · " + rows.length + " sonuç" : "");
         capEl.textContent = String(all.length);
       }
@@ -115,11 +185,17 @@
 
       document.getElementById("list-q").addEventListener("input", function (e) { q = e.target.value; render(); });
       document.getElementById("list-refresh").addEventListener("click", function () { load(); });
+      body.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-del]");
+        if (!b || !isAdmin()) return;
+        if (!confirm("Bu kaydı silmek istiyor musunuz?")) return;
+        Auth.remove(b.getAttribute("data-del")).then(load);
+      });
       document.getElementById("list-note").innerHTML =
         Auth.isCloud()
           ? "Bu liste sunucuda tutulur; tüm cihazlarda aynıdır. Şifreler düz metin olarak saklanmaz."
           : 'Şu anda <strong>yerel mod</strong> etkin: liste yalnızca bu tarayıcıda tutulur. Tüm cihazlarda görünmesi için <code>assets/config.js</code> dosyasına Firebase bilgileri eklenmelidir (kurulum adımları README.md).';
-      load();
+      paintAdmin(); load();
     })();
   </script>
 </body>
