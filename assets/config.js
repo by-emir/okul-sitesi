@@ -12,3 +12,20 @@ window.THAL_CONFIG = {
   messagingSenderId: "",
   appId: ""
 };
+
+/* --------------------------------------------------------------------------
+   Emir'in bulut yanıtı (isteğe bağlı ama ÖNERİLİR — internet varken çok hızlı)
+   OpenAI uyumlu herhangi bir uç nokta çalışır (OpenAI, Groq, OpenRouter...).
+   Anahtar tarayıcıda görünür; bu yüzden SADECE kısıtlı/salt-okunur bir anahtar
+   kullanın ve sağlayıcıda kullanım limiti koyun. Boş bırakılırsa Emir,
+   bilgi tabanından anında yanıt verir (yavaş model indirme yok).
+   -------------------------------------------------------------------------- */
+/* Yönetici şifresi — kayıt listesinde silme ve galeri yükleme için */
+window.THAL_CONFIG.adminPass = "thal2026";
+
+window.THAL_CONFIG.ai = {
+  enabled: false,
+  endpoint: "https://api.openai.com/v1/chat/completions",
+  model: "gpt-4o-mini",
+  key: "BURAYA_AI_ANAHTARI"
+};
