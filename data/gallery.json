@@ -1,0 +1,47 @@
+{
+  "albums": [
+    {
+      "id": "bilim-senligi-2025",
+      "title": "Bilim Şenliği 2025",
+      "date": "2025-05-29",
+      "desc": "Fizik, kimya, biyoloji ve bilişim projeleri sergilendi.",
+      "cover": "assets/img/photo-6.svg",
+      "photos": [
+        { "src": "assets/img/photo-6.svg", "alt": "Proje stantları" },
+        { "src": "assets/img/photo-3.svg", "alt": "Laboratuvar çalışması" },
+        { "src": "assets/img/photo-2.svg", "alt": "Sunum sırasında öğrenciler" }
+      ]
+    },
+    {
+      "id": "mezuniyet-2025",
+      "title": "Mezuniyet Töreni",
+      "date": "2025-05-12",
+      "desc": "12. sınıf öğrencilerimiz diplomalarını aldı.",
+      "cover": "assets/img/photo-1.svg",
+      "photos": [
+        { "src": "assets/img/photo-1.svg", "alt": "Okul bahçesinde tören" },
+        { "src": "assets/img/photo-4.svg", "alt": "Mezunlar ve öğretmenler" }
+      ]
+    },
+    {
+      "id": "voleybol-2025",
+      "title": "Voleybol Turnuvası",
+      "date": "2025-03-18",
+      "desc": "Sınıflar arası turnuva ve il ikinciliği.",
+      "cover": "assets/img/photo-5.svg",
+      "photos": [
+        { "src": "assets/img/photo-5.svg", "alt": "Voleybol sahası" }
+      ]
+    },
+    {
+      "id": "kutuphane-2025",
+      "title": "Kütüphane Haftası",
+      "date": "2025-03-26",
+      "desc": "Okuma maratonu ve kitap söyleşisi.",
+      "cover": "assets/img/photo-4.svg",
+      "photos": [
+        { "src": "assets/img/photo-4.svg", "alt": "Kütüphanede okuma saati" }
+      ]
+    }
+  ]
+}
