@@ -106,6 +106,7 @@
 
         return hash(data.password).then(function (h) {
           var rec = {
+            id: "u" + Date.now() + Math.floor(Math.random() * 999),
             name: normal(data.name),
             email: email,
             phone: String(data.phone || "").trim(),
@@ -118,7 +119,7 @@
           };
           var write;
           if (configured()) {
-            write = fetch(storeUrl() + "&documentId=" + encodeURIComponent("u" + rec.created + Math.floor(Math.random() * 999)), {
+            write = fetch(storeUrl() + "&documentId=" + encodeURIComponent(rec.id), {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(toFS(rec))
@@ -147,6 +148,15 @@
           return { ok: true, user: sess };
         });
       });
+    },
+
+    remove: function (id) {
+      var local = localAll().filter(function (u) { return u.id !== id; });
+      localSave(local);
+      if (!configured() || !id || id.indexOf("u") !== 0) return Promise.resolve(true);
+      return fetch("https://firestore.googleapis.com/v1/projects/" + CFG.projectId +
+        "/databases/(default)/documents/members/" + encodeURIComponent(id) + "?key=" + encodeURIComponent(CFG.apiKey),
+        { method: "DELETE" }).then(function () { return true; }).catch(function () { return false; });
     },
 
     current: function () {
