@@ -82,6 +82,20 @@ data/
   faq.json                 Emir'in bilgi tabanı (24 konu)
 ```
 
+## Emir (yapay zekâ asistanı)
+- Anahtar: `assets/ai-key.js` (base64) — Google AI Studio anahtarı.
+- Ayar: `assets/config.js` → `THAL_CONFIG.ai` (`provider`, `model`, `enabled`).
+- Model: `gemini-3.1-flash-lite`; 429/503'te otomatik olarak `gemini-3.5-flash-lite` → `gemini-flash-latest`
+  yedeğine geçer, hepsi başarısız olursa bilgi tabanı cevabı gösterilir.
+- Bilgi kaynağı: `data/faq.json` + `data/menu.json` + `data/exams.json` + `data/clubs.json` + `data/alumni.json`.
+- **Güvenlik:** anahtar tarayıcıya iner. Google AI Studio → API anahtarı kısıtlaması → HTTP referrer
+  olarak `by-emir.github.io/*` ekleyin ve kotayı sınırlayın.
+
+## Sayfalar
+`index · about · academics · staff · announcements · announcement · student-affairs · guidance ·
+gallery · contact · privacy · giris · hesabim · kayitlar · program · sinav-takvimi · yemekhane ·
+kulupler · mezunlar · randevu · belge-talebi · mesajlar · admin · galeri-yonetim · 404`
+
 ## Gizlilik
 Çerez yok, analitik yok, form verisi sunucuya gitmez (yalnızca `mailto:` hazırlar).
 Emir yalnızca kamuya açık bilgiyle çalışır ve kişisel veri kabul etmez.
