@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders Programım — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Sınıfınıza göre haftalık ders programı.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Ders Programım">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Ders Programım</li></ol></nav>
+        <h1>Ders programım</h1>
+        <p id="prog-sub">Sınıfınıza göre haftalık program.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div id="prog-box"><p class="text-muted">Yükleniyor…</p></div>
+        <p class="field__hint" style="margin-top:1rem">Tüm sınıfların programı <a href="academics.html#schedule">Akademik</a> sayfasındadır.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+      (function () {
+        var sess = Auth.current();
+        Auth.find(sess ? sess.name : "").then(function (u) {
+          var cls = (u && u.cls) || "";
+          var grade = (cls.match(/^\d+/) || [])[0] || "";
+          document.getElementById("prog-sub").textContent = cls ? cls + " sınıfı haftalık programı" : "Hesabınızda sınıf bilgisi yok — tüm sınıfları Akademik sayfasında görebilirsiniz.";
+          // academics.html'deki 4 program tablosunu buraya taşı (iframe yerine fetch + parse)
+          fetch("academics.html").then(function (r) { return r.text(); }).then(function (html) {
+            var box = document.getElementById("prog-box");
+            var m = html.match(/<div id="pane-g9"[\s\S]*?<div id="pane-g10"/);
+            var parts = {};
+            ["9","10","11","12"].forEach(function (g) {
+              var re = new RegExp('<div id="pane-g' + g + '"[\\s\\S]*?<div class="table-wrap">([\\s\\S]*?)</div>\\s*</div>');
+              var mm = html.match(re);
+              parts[g] = mm ? mm[1] : "";
+            });
+            if (!grade) {
+              box.innerHTML = '<p class="empty-state">Sınıfınız kayıtlı değil. <a href="giris.html">Kayıt</a> sırasında sınıf seçebilirsiniz.</p>' +
+                '<h2 style="margin-top:1.5rem">9. sınıf</h2>' + parts["9"] +
+                '<h2 style="margin-top:2rem">10. sınıf</h2>' + parts["10"] +
+                '<h2 style="margin-top:2rem">11. sınıf</h2>' + parts["11"] +
+                '<h2 style="margin-top:2rem">12. sınıf</h2>' + parts["12"];
+              return;
+            }
+            box.innerHTML = '<div class="table-wrap">' + (parts[grade] || "<p>Program bulunamadı.</p>") + "</div>";
+          });
+        });
+      })();
+  </script>
+</body>
+</html>
