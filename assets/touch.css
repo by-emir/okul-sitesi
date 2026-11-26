@@ -170,3 +170,36 @@ html[data-theme="dark"] .to-top { background: var(--surface); color: #eef2f8; }
   .lightbox { padding: .5rem; }
   .lightbox__nav { width: 40px; height: 40px; flex-basis: 40px; }
 }
+
+/* Koyu mod düğmesi (header) */
+.theme-toggle {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: #fff; font-size: 1rem; cursor: pointer; display: grid; place-items: center;
+  margin-right: .4rem; flex: 0 0 38px;
+}
+.theme-toggle:hover { border-color: var(--navy-600); }
+html[data-theme="dark"] .theme-toggle { background: var(--surface); border-color: var(--line); }
+
+/* Mesaj listesi */
+.msg-list { display: grid; gap: .7rem; max-height: 420px; overflow-y: auto; padding-right: .3rem; }
+.msg { background: #f7f9fc; border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem; }
+.msg__head { display: flex; justify-content: space-between; gap: .6rem; font-size: .78rem; color: var(--ink-500); margin-bottom: .3rem; }
+.msg p { margin: 0; font-size: .92rem; }
+html[data-theme="dark"] .msg { background: #202836; }
+
+/* Mobil menüde taşmayı önle */
+.nav__list { flex-wrap: wrap; }
+@media (max-width: 1040px) { .nav__list { flex-wrap: nowrap; } }
+.nav__theme { display: flex; align-items: center; margin-left: .3rem; }
+@media (max-width: 1040px) { .nav__theme { padding: .5rem .6rem; } }
+@media (min-width: 1041px) and (max-width: 1320px) {
+  .nav__list > li > a { padding: .55rem .5rem; font-size: .87rem; }
+  .brand__name { max-width: 200px; }
+}
+@media (max-width: 1180px) { .brand__sub { display: none; } }
+
+/* Koyu mod: sayaç rakamları okunur olsun */
+html[data-theme="dark"] .stats__num { color: #cfe0f5; }
+html[data-theme="dark"] .stats__lbl { color: #9aa9bd; }
+html[data-theme="dark"] .stats__item { background: var(--surface); }
+html[data-theme="dark"] .section--tint { background: #1c2431; }
