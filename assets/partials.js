@@ -109,10 +109,11 @@
     var box = document.getElementById("auth-mini");
     if (!box) return;
     var u = (window.Auth && Auth.current ? Auth.current() : null);
+    var name = u ? (u.name || u.email || "") : "";
     box.innerHTML = u
-      ? '<a class="auth-mini__btn" href="hesabim.html" title="Hesabım · ' + (u.email || "") + '">' +
-          '<span class="auth-mini__avatar" aria-hidden="true">' + u.name.charAt(0).toLocaleUpperCase("tr") + '</span>' +
-          '<span class="auth-mini__name">' + (u.name.split(" ")[0] || "") + '</span></a>'
+      ? '<a class="auth-mini__btn" href="hesabim.html" title="Hesabım">' +
+          '<span class="auth-mini__avatar" aria-hidden="true">' + (name.charAt(0) || "?") + '</span>' +
+          '<span class="auth-mini__name">' + name.split(" ")[0].toLocaleLowerCase("tr-TR") + '</span></a>'
       : '<a class="auth-mini__btn" href="giris.html">Giriş</a>';
   }
 
