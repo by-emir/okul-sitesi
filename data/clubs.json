@@ -1,0 +1,12 @@
+{
+  "clubs": [
+    { "name": "Bilim Kulübü", "teacher": "A. Fehmi TOPÇU", "day": "Çarşamba 14:20", "desc": "Deney tasarımı, bilim şenliği projeleri ve TÜBİTAK başvuruları.", "icon": "🔬" },
+    { "name": "Voleybol", "teacher": "Dilek ŞAHİN", "day": "Salı & Perşembe 14:20", "desc": "Okul takımı çalışmaları; erkeklerde il ikinciliği.", "icon": "🏐" },
+    { "name": "Satranç", "teacher": "Cengiz KÖPRÜBAŞI", "day": "Cuma 14:20", "desc": "Turnuvalar ve haftalık iç sıralama maçları.", "icon": "♟️" },
+    { "name": "Kodlama ve Robotik", "teacher": "Aziz SERTKAYA", "day": "Pazartesi 14:20", "desc": "BT sınıfında Python, algoritma ve robot projeleri.", "icon": "💻" },
+    { "name": "Müzik", "teacher": "Hüseyin PAYDAŞ", "day": "Cuma 14:20", "desc": "Okul korosu ve bayram programları.", "icon": "🎵" },
+    { "name": "Tiyatro", "teacher": "Nurali KAPLAN", "day": "Perşembe 14:20", "desc": "Yıl sonu oyunu ve doğaçlama atölyesi.", "icon": "🎭" },
+    { "name": "Fotoğrafçılık", "teacher": "Nizam KATAR", "day": "Çarşamba 14:20", "desc": "Okul etkinliklerinin fotoğraflanması, galeri çalışmaları.", "icon": "📷" },
+    { "name": "Çevre ve Doğa", "teacher": "Tuğçe AKDEMİR", "day": "Salı 14:20", "desc": "Geri dönüşüm, okul bahçesi ve Birecik kuş gözlem gezileri.", "icon": "🌿" }
+  ]
+}
