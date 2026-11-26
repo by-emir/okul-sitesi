@@ -20,6 +20,11 @@
     ["announcements.html", "Duyurular"],
     ["student-affairs.html", "Öğrenci İşleri"],
     ["guidance.html", "Rehberlik"],
+    ["program.html", "Programım"],
+    ["sinav-takvimi.html", "Sınavlar"],
+    ["yemekhane.html", "Yemekhane"],
+    ["kulupler.html", "Kulüpler"],
+    ["mesajlar.html", "Mesajlar"],
     ["gallery.html", "Galeri"],
     ["contact.html", "İletişim"]
   ];
@@ -54,7 +59,9 @@
           ICON.menu + '<span class="nav__toggle-label">Menü</span>' +
         '</button>' +
         '<nav class="nav" id="site-nav" aria-label="Ana menü" data-open="false">' +
-          '<ul class="nav__list">' + items + '</ul>' +
+          '<ul class="nav__list">' + items +
+            '<li class="nav__theme"><button class="theme-toggle" type="button" id="theme-toggle" aria-label="Koyu mod" aria-pressed="false" title="Koyu / açık mod">🌙</button></li>' +
+          '</ul>' +
         '</nav>' +
       '</div></header>';
   }
@@ -123,4 +130,19 @@
   var f = document.getElementById("site-footer");
   if (f) f.innerHTML = footer();
   renderAuth();
+  (function themeBtn() {
+    var b = document.getElementById("theme-toggle");
+    if (!b) return;
+    function sync() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      b.setAttribute("aria-pressed", dark ? "true" : "false");
+      b.textContent = dark ? "☀️" : "🌙";
+    }
+    b.addEventListener("click", function () {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) { window.Theme && Theme.reset(); } else { window.Theme && Theme.set("#1b2230"); }
+      sync();
+    });
+    sync();
+  })();
 })();
