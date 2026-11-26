@@ -112,6 +112,9 @@
             phone: String(data.phone || "").trim(),
             studentNo: String(data.studentNo || "").trim(),
             cls: String(data.cls || "").trim(),
+            role: String(data.role || "student"),
+            branch: String(data.branch || "").trim(),
+            classes: Array.isArray(data.classes) ? data.classes.join(",") : String(data.classes || ""),
             guardian: String(data.guardian || "").trim(),
             salt: h.salt,
             hash: h.hash,
@@ -128,7 +131,7 @@
             write = Promise.resolve();
           }
           return write.then(function () {
-            var sess = { name: rec.name, email: rec.email, at: Date.now() };
+            var sess = { name: rec.name, email: rec.email, role: rec.role, cls: rec.cls, branch: rec.branch, at: Date.now() };
             localStorage.setItem(SESS, JSON.stringify(sess));
             var loc = localAll().filter(function (u) { return normal(u.name) !== rec.name; });
             loc.push(rec); localSave(loc);
@@ -143,7 +146,7 @@
         if (!u) return { ok: false, msg: "Bu isimle kayıtlı üye bulunamadı. Önce üye olun." };
         return hash(password, u.salt).then(function (h) {
           if (h.hash !== u.hash) return { ok: false, msg: "Şifre hatalı." };
-          var sess = { name: u.name, email: u.email, at: Date.now() };
+          var sess = { name: u.name, email: u.email, role: u.role || "student", cls: u.cls || "", branch: u.branch || "", at: Date.now() };
           localStorage.setItem(SESS, JSON.stringify(sess));
           return { ok: true, user: sess };
         });
