@@ -26,6 +26,10 @@ window.THAL_CONFIG.adminPass = "thal2026";
 /* Öğretmen şifresi — öğretmen paneli (not, ödev, duyuru) için */
 window.THAL_CONFIG.teacherPass = "ogretmen2026";
 
+/* Öğretmen KAYIT kodu — öğretmen hesabı açarken sorulur (öğrenciler göremez).
+   Bunu değiştirip yalnızca okul yönetimine iletin. */
+window.THAL_CONFIG.teacherCode = "THAL-OGRETMEN-2026";
+
 window.THAL_CONFIG.ai = {
   provider: "gemini",                       // "gemini" | "openai"
   enabled: true,                             // Emir Gemini ile yanıtlar (anahtar assets/ai-key.js)
