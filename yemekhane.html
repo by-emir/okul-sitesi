@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yemekhane — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Haftalık yemekhane menüsü: her gün için ana yemek, yardımcı yemek, salata ve tatlı.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Yemekhane">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Yemekhane</li></ol></nav>
+        <h1>Yemekhane menüsü</h1>
+        <p>Haftalık menü. Öğle arası <strong>12:00–12:40</strong> · Yemekhane kapasitesi 348 öğrenci.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div id="menu-box"><p class="text-muted">Menü yükleniyor…</p></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+      (function () {
+        OkulVeri.menu().then(function (d) {
+          var box = document.getElementById("menu-box");
+          if (!d || !d.weeks || !d.weeks.length) { box.innerHTML = '<p class="text-muted">Menü henüz yayımlanmadı.</p>'; return; }
+          var today = OkulVeri.todayName();
+          var html = "";
+          d.weeks.forEach(function (w) {
+            html += '<h2 style="margin-bottom:1rem">' + Okul.esc(w.label) + "</h2>";
+            html += '<div class="table-wrap"><table><caption>Haftalık yemek listesi</caption><thead><tr>' +
+              '<th scope="col">Gün</th><th scope="col">Çorba</th><th scope="col">Ana yemek</th><th scope="col">Yardımcı</th><th scope="col">Salata</th><th scope="col">Tatlı</th></tr></thead><tbody>';
+            (w.days || []).forEach(function (r) {
+              var isToday = r.d === today;
+              html += "<tr" + (isToday ? ' style="background:var(--gold-100)"' : "") + ">" +
+                "<th scope=\"row\">" + Okul.esc(r.d) + (isToday ? " <span class='tag'>bugün</span>" : "") + "</th>" +
+                "<td>" + Okul.esc(r.soup) + "</td><td><strong>" + Okul.esc(r.main) + "</strong></td>" +
+                "<td>" + Okul.esc(r.side) + "</td><td>" + Okul.esc(r.extra) + "</td><td>" + Okul.esc(r.dessert) + "</td></tr>";
+            });
+            html += "</tbody></table></div>";
+          });
+          html += '<p class="field__hint" style="margin-top:1rem">' + Okul.esc(d.note || "") + "</p>";
+          box.innerHTML = html;
+        });
+      })();
+  </script>
+</body>
+</html>
