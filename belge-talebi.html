@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belge Talebi — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Öğrenim belgesi, transkript ve devam belgesi talebi.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Belge Talebi">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Belge Talebi</li></ol></nav>
+        <h1>Belge talebi</h1>
+        <p>Formu doldurun; size bir talep numarası verilir ve talebiniz okul ofisine iletilir.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap two-col">
+        <div class="aside-card">
+          <h2>Talep formu</h2>
+          <form class="form" id="form-belge" data-mailto="mr.yigit2012@gmail.com" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label for="b-name">Ad Soyad <span class="req">*</span></label>
+                <input id="b-name" name="name" type="text" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="b-no">Öğrenci No <span class="req">*</span></label>
+                <input id="b-no" name="studentNo" type="text" inputmode="numeric" required>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="b-cls">Sınıf</label>
+                <select id="b-cls" name="cls"><option value="">Seçiniz</option><option>9</option><option>10</option><option>11</option><option>12</option><option>Mezun</option></select>
+              </div>
+              <div class="field">
+                <label for="b-type">Belge türü <span class="req">*</span></label>
+                <select id="b-type" name="type" required>
+                  <option>Öğrenim belgesi</option><option>Transkript</option><option>Devam durumu belgesi</option><option>Diploma sureti</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-mail">E-posta <span class="req">*</span></label>
+              <input id="b-mail" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="field field--check">
+              <input id="b-consent" name="consent" type="checkbox" required>
+              <label for="b-consent"><a href="privacy.html">KVKK metnini</a> okudum; bilgilerimin belge talebim için kullanılmasını kabul ediyorum.</label>
+            </div>
+            <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+            <button class="btn btn--primary" type="submit">Talebi gönder</button>
+          </form>
+        </div>
+        <aside>
+          <div class="aside-card">
+            <h2>İşlem süreleri</h2>
+            <ul class="facts">
+              <li><span>Öğrenim belgesi</span><b>Aynı gün</b></li>
+              <li><span>Transkript</span><b>1 iş günü</b></li>
+              <li><span>Devam belgesi</span><b>1 iş günü</b></li>
+              <li><span>Diploma sureti</span><b>2 iş günü</b></li>
+              <li><span>Ücret</span><b>Ücretsiz</b></li>
+            </ul>
+            <p class="field__hint" style="margin-top:1rem">Belgeler yalnızca öğrenciye, veliye veya yazılı vekâletname sahibine verilir.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <script>
+      (function () {
+        var form = document.getElementById("form-belge");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var st = form.querySelector(".form__status");
+          if (!form.name.value.trim() || !form.studentNo.value.trim() || !form.email.value.trim()) {
+            st.setAttribute("data-state","error"); st.textContent = "Ad soyad, öğrenci no ve e-posta zorunlu."; return;
+          }
+          if (!form.consent.checked) { st.setAttribute("data-state","error"); st.textContent = "KVKK metnini kabul edin."; return; }
+          var no = "BT-" + new Date().getFullYear() + "-" + String(Date.now()).slice(-5);
+          var body = "Talep No: " + no + "\nAd Soyad: " + form.name.value + "\nÖğrenci No: " + form.studentNo.value +
+            "\nSınıf: " + form.cls.value + "\nBelge: " + form.type.value + "\nE-posta: " + form.email.value;
+          st.setAttribute("data-state","ok");
+          st.innerHTML = "<strong>Talep numaranız: " + no + "</strong><br>E-posta uygulamanız açılıyor; talebiniz okul ofisine iletilecek. Açılmazsa bu numarayla ofise başvurabilirsiniz.";
+          location.href = "mailto:" + form.getAttribute("data-mailto") +
+            "?subject=" + encodeURIComponent("[Belge Talebi] " + no + " — " + form.type.value) +
+            "&body=" + encodeURIComponent(body);
+        });
+      })();
+    </script>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+</body>
+</html>
