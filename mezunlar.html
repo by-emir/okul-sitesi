@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mezunlar — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Mezunlarımızın yerleştiği üniversiteler ve bölümler.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Mezunlar">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Mezunlar</li></ol></nav>
+        <h1>Mezunlarımız</h1>
+        <p>Mezunlarımızın yerleştiği üniversiteler ve bölümler. Yayın izni alınmış bilgiler gösterilir.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="table-wrap">
+          <table>
+            <caption>Mezun yerleştirme sonuçları</caption>
+            <thead><tr><th scope="col">Yıl</th><th scope="col">Mezun</th><th scope="col">Üniversite</th><th scope="col">Bölüm</th><th scope="col">Not</th></tr></thead>
+            <tbody id="alumni-body"><tr><td colspan="5" class="text-muted">Yükleniyor…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+      (function () {
+        OkulVeri.alumni().then(function (d) {
+          var body = document.getElementById("alumni-body");
+          if (!d || !d.alumni) { body.innerHTML = '<tr><td colspan="5" class="text-muted">Kayıt yok.</td></tr>'; return; }
+          body.innerHTML = d.alumni.map(function (a) {
+            return "<tr><td>" + a.year + "</td><td><strong>" + Okul.esc(a.name) + "</strong></td><td>" +
+              Okul.esc(a.uni) + "</td><td>" + Okul.esc(a.dept) + "</td><td>" + Okul.esc(a.note || "—") + "</td></tr>";
+          }).join("");
+        });
+      })();
+  </script>
+</body>
+</html>
