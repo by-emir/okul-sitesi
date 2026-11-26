@@ -1,0 +1,11 @@
+{
+  "note": "Mezunların yerleştiği üniversite ve bölümler; yayın izni alınmış bilgiler.",
+  "alumni": [
+    { "year": 2025, "name": "E. Y.", "uni": "İstanbul Teknik Üniversitesi", "dept": "Bilgisayar Mühendisliği", "note": "TÜBİTAK proje birinciliği" },
+    { "year": 2025, "name": "M. K.", "uni": "Hacettepe Üniversitesi", "dept": "Tıp", "note": "YKS ilk 500" },
+    { "year": 2025, "name": "S. A.", "uni": "Orta Doğu Teknik Üniversitesi", "dept": "Elektrik-Elektronik Müh.", "note": "Okul voleybol takımı kaptanı" },
+    { "year": 2024, "name": "A. T.", "uni": "Harran Üniversitesi", "dept": "Tıp", "note": "Bölge birinciliği" },
+    { "year": 2024, "name": "B. D.", "uni": "Gazi Üniversitesi", "dept": "Matematik", "note": "Olimpiyat takımı" },
+    { "year": 2024, "name": "H. Ş.", "uni": "Ege Üniversitesi", "dept": "Biyoloji", "note": "Erasmus+ katılımcısı" }
+  ]
+}
