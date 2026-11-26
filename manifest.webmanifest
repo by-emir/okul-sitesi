@@ -1,0 +1,16 @@
+{
+  "name": "Türkan Halit Aykılıç Fen Lisesi",
+  "short_name": "THAL Fen Lisesi",
+  "description": "Birecik / Şanlıurfa fen lisesi: duyurular, akademik program, kadro, iletişim.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#0b2545",
+  "lang": "tr",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
