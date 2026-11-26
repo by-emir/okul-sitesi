@@ -234,23 +234,44 @@
     var user = ctx + "\n\nZİYARETÇİ SORUSU: " + query;
 
     if (AI.provider === "gemini") {
-      var url = AI.endpoint + encodeURIComponent(AI.model) + ":generateContent?key=" + encodeURIComponent(AI.key);
-      return fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYS }] },
-          contents: [{ role: "user", parts: [{ text: user }] }],
-          generationConfig: { temperature: 0.25, maxOutputTokens: 300 }
-        })
-      }).then(function (r) {
-        if (!r.ok) throw new Error("gemini " + r.status);
-        return r.json();
-      }).then(function (d) {
-        var cand = (d.candidates || [])[0] || {};
-        var txt = ((cand.content || {}).parts || []).map(function (p) { return p.text || ""; }).join("").trim();
-        return finish(txt, topic);
-      }).catch(function () { llmState = "failed"; return null; });
+      var models = [AI.model, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-latest"]
+        .filter(function (m, i, a) { return m && a.indexOf(m) === i; });
+      function tryModel(i) {
+        if (i >= models.length) return Promise.resolve(null);
+        var url = AI.endpoint + encodeURIComponent(models[i]) + ":generateContent?key=" + encodeURIComponent(AI.key);
+        return fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYS }] },
+            contents: [{ role: "user", parts: [{ text: user }] }],
+            generationConfig: { temperature: 0.25, maxOutputTokens: 400 }
+          })
+        }).then(function (r) {
+          if (r.status === 429 || r.status === 503) {
+            // kota/yoğunluk: bir kez 2,5 sn bekleyip aynı modeli tekrar dene, sonra yedeğe geç
+            if (!window.__aiRetry) {
+              window.__aiRetry = true;
+              return new Promise(function (res) { setTimeout(res, 2500); }).then(function () {
+                window.__aiRetry = false;
+                return tryModel(i);
+              });
+            }
+            window.__aiRetry = false;
+            return tryModel(i + 1);
+          }
+          if (!r.ok) throw new Error("gemini " + r.status);
+          return r.json();
+        }).then(function (d) {
+          if (!d) return null;
+          var cand = (d.candidates || [])[0] || {};
+          var txt = ((cand.content || {}).parts || []).map(function (p) { return p.text || ""; }).join("").trim();
+          if (!txt) return tryModel(i + 1);
+          llmState = "ready";
+          return finish(txt, topic);
+        }).catch(function () { return i + 1 < models.length ? tryModel(i + 1) : null; });
+      }
+      return tryModel(0).then(function (t) { if (!t) llmState = "failed"; return t; });
     }
 
     // OpenAI uyumlu uç nokta
