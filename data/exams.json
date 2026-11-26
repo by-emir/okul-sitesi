@@ -1,0 +1,17 @@
+{
+  "note": "Tarihler okul yönetimi tarafından güncellenir.",
+  "exams": [
+    { "date": "2026-12-02", "time": "09:00", "grade": "9", "subject": "Matematik", "room": "9-A" },
+    { "date": "2026-12-02", "time": "10:00", "grade": "10", "subject": "Matematik", "room": "10-A" },
+    { "date": "2026-12-03", "time": "09:00", "grade": "11", "subject": "Fizik", "room": "11-A" },
+    { "date": "2026-12-03", "time": "10:00", "grade": "12", "subject": "Fizik", "room": "12-A" },
+    { "date": "2026-12-09", "time": "09:00", "grade": "9", "subject": "Türk Dili ve Edebiyatı", "room": "9-A" },
+    { "date": "2026-12-09", "time": "10:00", "grade": "10", "subject": "Türk Dili ve Edebiyatı", "room": "10-A" },
+    { "date": "2026-12-10", "time": "09:00", "grade": "11", "subject": "Kimya", "room": "11-A" },
+    { "date": "2026-12-10", "time": "10:00", "grade": "12", "subject": "Kimya", "room": "12-A" },
+    { "date": "2026-12-16", "time": "09:00", "grade": "9", "subject": "İngilizce", "room": "9-A" },
+    { "date": "2026-12-17", "time": "09:00", "grade": "10", "subject": "Biyoloji", "room": "10-A" },
+    { "date": "2026-12-17", "time": "10:00", "grade": "11", "subject": "Biyoloji", "room": "11-A" },
+    { "date": "2026-12-18", "time": "09:00", "grade": "12", "subject": "Matematik", "room": "12-A" }
+  ]
+}
