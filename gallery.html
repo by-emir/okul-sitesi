@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Galeri — Türkan Halit Aykılıç Fen Lisesi</title>
-  <meta name="description" content="Photo albums of events and school life at Türkan Halit Aykılıç Fen Lisesi.">
+  <meta name="description" content="Okul etkinliklerinden fotoğraf albümleri: bilim şenliği, mezuniyet, spor, kütüphane haftası.">
   <meta name="theme-color" content="#0b2545">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
   <script src="assets/theme.js"></script>
   <script src="assets/config.js"></script>
   <script src="assets/auth.js"></script>
@@ -29,47 +33,108 @@
 
     <section class="section">
       <div class="wrap">
-        <div class="grid grid--3">
-          <article class="card">
-            <a href="#" style="display:block"><div class="card__media"><img src="assets/img/photo-6.svg" alt="Bilim şenliği 2025" loading="lazy"></div></a>
-            <div class="card__body"><span class="tag">28–29 Mayıs 2025</span><h3>Bilim Şenliği</h3><p>Öğrenci projeleri ve laboratuvar çalışmaları.</p><span class="card__meta">24 fotoğraf</span></div>
-          </article>
-          <article class="card">
-            <a href="#" style="display:block"><div class="card__media"><img src="assets/img/photo-1.svg" alt="Mezuniyet töreni" loading="lazy"></div></a>
-            <div class="card__body"><span class="tag">12 Mayıs 2025</span><h3>Mezuniyet töreni</h3><p>2025 mezunlarımız diplomalarını aldı.</p><span class="card__meta">38 fotoğraf</span></div>
-          </article>
-          <article class="card">
-            <a href="#" style="display:block"><div class="card__media"><img src="assets/img/photo-5.svg" alt="Voleybol turnuvası" loading="lazy"></div></a>
-            <div class="card__body"><span class="tag">18 Mart 2025</span><h3>Voleybol turnuvası</h3><p>Sınıflar arası final ve fair play ödülü.</p><span class="card__meta">16 fotoğraf</span></div>
-          </article>
-          <article class="card">
-            <a href="#" style="display:block"><div class="card__media"><img src="assets/img/photo-4.svg" alt="Kütüphane haftası" loading="lazy"></div></a>
-            <div class="card__body"><span class="tag">26 Mart 2025</span><h3>Kütüphane haftası</h3><p>Okuma maratonu ve yazar söyleşisi.</p><span class="card__meta">12 fotoğraf</span></div>
-          </article>
-          <article class="card">
-            <a href="#" style="display:block"><div class="card__media"><img src="assets/img/photo-2.svg" alt="Cumhuriyet Bayramı töreni" loading="lazy"></div></a>
-            <div class="card__body"><span class="tag">29 Ekim 2024</span><h3>Cumhuriyet Bayramı töreni</h3><p>Koro, şiir dinletisi ve okul bahçesindeki tören.</p><span class="card__meta">20 fotoğraf</span></div>
-          </article>
-          <article class="card">
-            <a href="#" style="display:block"><div class="card__media"><img src="assets/img/photo-3.svg" alt="19 Mayıs programı" loading="lazy"></div></a>
-            <div class="card__body"><span class="tag">19 Mayıs 2025</span><h3>19 Mayıs programı</h3><p>Gençlik ve Spor Bayramı kutlaması.</p><span class="card__meta">29 fotoğraf</span></div>
-          </article>
+        <div class="grid grid--3" id="albums">
+          <p class="text-muted">Albümler yükleniyor…</p>
         </div>
         <p class="field__hint" style="margin-top:1.4rem">
-          Albüm kapakları okulumuzun etkinliklerini temsil eden çizimlerdir; gerçek fotoğraflar yüklendiğinde büyütülmüş görünümde açılacaktır.
+          Fotoğraflara tıklayarak büyütebilirsiniz. Yönetici eklemeleri bu tarayıcıda saklanır.
         </p>
       </div>
     </section>
   </main>
 
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici" hidden>
+    <button class="lightbox__close" type="button" aria-label="Kapat">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Önceki fotoğraf">‹</button>
+    <figure class="lightbox__fig">
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Sonraki fotoğraf">›</button>
+  </div>
+
   <div id="site-footer"></div>
   <script src="assets/partials.js"></script>
   <script src="assets/site.js"></script>
   <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
   <script src="assets/ai.js"></script>
   <script src="assets/search.js"></script>
   <script src="assets/chat.js"></script>
   <script src="assets/share.js"></script>
   <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+    (function () {
+      var grid = document.getElementById("albums");
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lb-img");
+      var lbCap = document.getElementById("lb-cap");
+      var photos = [], idx = 0, opener = null;
+
+      function fmt(d) {
+        try { return new Date(d + "T00:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }); }
+        catch (e) { return d; }
+      }
+
+      function card(a) {
+        var art = document.createElement("article");
+        art.className = "card";
+        art.innerHTML =
+          '<button type="button" class="card__media gallery__btn" aria-label="' + Okul.esc(a.title) + ' albümünü aç">' +
+            '<img src="' + Okul.esc(a.cover) + '" alt="' + Okul.esc(a.title) + '" loading="lazy">' +
+          "</button>" +
+          '<div class="card__body">' +
+            '<span class="tag">' + Okul.esc(fmt(a.date)) + "</span>" +
+            "<h3>" + Okul.esc(a.title) + "</h3>" +
+            "<p>" + Okul.esc(a.desc || "") + "</p>" +
+            '<span class="card__meta">' + (a.photos ? a.photos.length : 0) + " fotoğraf</span>" +
+          "</div>";
+        art.querySelector(".gallery__btn").addEventListener("click", function () { open(a, 0); });
+        return art;
+      }
+
+      function open(album, start) {
+        photos = album.photos || [];
+        if (!photos.length) return;
+        idx = start;
+        show();
+        lb.hidden = false;
+        document.body.style.overflow = "hidden";
+        opener = document.activeElement;
+        lb.querySelector(".lightbox__close").focus();
+      }
+      function show() {
+        var p = photos[idx];
+        lbImg.src = p.src;
+        lbImg.alt = p.alt || "";
+        lbCap.textContent = (p.alt || "") + " (" + (idx + 1) + "/" + photos.length + ")";
+      }
+      function close() {
+        lb.hidden = true;
+        document.body.style.overflow = "";
+        if (opener) opener.focus();
+      }
+      function move(d) { idx = (idx + d + photos.length) % photos.length; show(); }
+
+      lb.querySelector(".lightbox__close").addEventListener("click", close);
+      lb.querySelector(".lightbox__nav--prev").addEventListener("click", function () { move(-1); });
+      lb.querySelector(".lightbox__nav--next").addEventListener("click", function () { move(1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+      document.addEventListener("keydown", function (e) {
+        if (lb.hidden) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowLeft") move(-1);
+        if (e.key === "ArrowRight") move(1);
+      });
+
+      Galeri.all().then(function (albums) {
+        grid.innerHTML = "";
+        if (!albums.length) { grid.innerHTML = '<p class="text-muted">Henüz albüm yok.</p>'; return; }
+        albums.forEach(function (a) { grid.appendChild(card(a)); });
+      });
+    })();
+  </script>
 </body>
 </html>
