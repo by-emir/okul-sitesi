@@ -185,79 +185,56 @@
     };
   }
 
-  /* ---------------- 5. Model (opsiyonel, yerel) ---------------- */
-  var modelUrl = null;
-  function setModelUrl(u) { modelUrl = u; }
+  /* ---------------- 5. Hızlı bulut yanıtı (internet varken) ----------------
+     Yerel modeli indirmeye gerek yok: bilgi tabanından bulunan cevap,
+     küçük ve hızlı bir dil modeliyle doğal cümleye çevrilir.
+     Model/anahtar yoksa doğrudan bilgi tabanı cevabı gösterilir (anında). */
+  var AI = (window.THAL_CONFIG && window.THAL_CONFIG.ai) || {};
+  var llmState = "idle"; // idle | ready | failed
 
-  /* transformers.js'i (gerekirse CDN'den) yükler — internet varsa çalışır, yoksa sessizce vazgeçer */
-  function ensureTransformers() {
-    if (window.transformers) return Promise.resolve(true);
-    if (window.__tfLoading) return window.__tfLoading;
-    window.__tfLoading = new Promise(function (resolve) {
-      var src = modelUrl || "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5";
-      var sc = document.createElement("script");
-      sc.type = "module";
-      sc.textContent = "import * as T from " + JSON.stringify(src) + "; window.transformers = T;";
-      sc.onload = function () { setTimeout(function () { resolve(!!window.transformers); }, 60); };
-      sc.onerror = function () { resolve(false); };
-      document.head.appendChild(sc);
-      setTimeout(function () { resolve(!!window.transformers); }, 12000);
-    });
-    return window.__tfLoading;
+  function aiReady() {
+    return !!(AI.enabled && AI.endpoint && AI.key && AI.key.indexOf("BURAYA") < 0);
   }
 
+  function cloudAnswer(query, topic) {
+    if (!aiReady()) return Promise.resolve(null);
+    var body = {
+      model: AI.model || "gpt-4o-mini",
+      temperature: 0.2,
+      max_tokens: 160,
+      messages: [
+        { role: "system", content:
+          "Sen Emir'sin: Türkan Halit Aykılıç Fen Lisesi'nin web sitesi asistanı. " +
+          "Yalnızca verilen BİLGİ'yi kullanarak 1-2 kısa cümleyle Türkçe yanıt ver. " +
+          "Sayı, tarih, isim uydurma. Kişisel veri isteme ve verme. " +
+          "BİLGİ soruyu karşılamıyorsa yalnızca NOT_FOUND yaz." },
+        { role: "user", content: "BİLGİ:\n" + topic.q + "\n" + topic.a + "\n\nSORU: " + query }
+      ]
+    };
+    return fetch(AI.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + AI.key },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("ai " + r.status);
+      return r.json();
+    }).then(function (d) {
+      var txt = ((d.choices || [])[0] || {}).message && d.choices[0].message.content || "";
+      txt = String(txt).trim().replace(/^["“]|["”]$/g, "");
+      if (!txt || /NOT_FOUND/i.test(txt) || txt.length < 12) return null;
+      // uydurma sayı kontrolü: cevapta geçen çok haneli sayı bilgide yoksa reddet
+      var nums = txt.match(/\d{3,}/g) || [];
+      for (var i = 0; i < nums.length; i++) if (topic.a.indexOf(nums[i]) < 0) return null;
+      llmState = "ready";
+      return txt;
+    }).catch(function () { llmState = "failed"; return null; });
+  }
+
+  /* Yerel model artık kullanılmıyor: internet varsa bulut, yoksa bilgi tabanı. */
   function loadModel(onProgress) {
-    if (modelState === "ready") return Promise.resolve(true);
-    if (modelState === "loading") return Promise.resolve(false);
-    if (modelState === "failed") return Promise.resolve(false);
-    if (!navigator.onLine) { modelState = "failed"; onProgress && onProgress("offline"); return Promise.resolve(false); }
-    if (typeof window.transformers === "undefined") {
-      onProgress && onProgress("fetching");
-      return ensureTransformers().then(function (ok) {
-        if (!ok) { modelState = "failed"; onProgress && onProgress("failed"); return false; }
-        return loadModel(onProgress);
-      });
-    }
-    modelState = "loading";
-    onProgress && onProgress("loading");
-    var t = window.transformers;
-    return t.pipeline("text-generation", "onnx-community/Qwen2.5-0.5B-Instruct", {
-      dtype: "q4f16",
-      device: (navigator.gpu ? "webgpu" : "wasm"),
-      progress_callback: function (p) {
-        if (p && p.status === "progress" && p.progress != null) onProgress && onProgress("progress", p.progress);
-      }
-    }).then(function (pipe) {
-      generator = pipe; modelState = "ready";
-      onProgress && onProgress("ready");
-      return true;
-    }).catch(function (err) {
-      console.warn("Model yüklenemedi, kural motoru kullanılacak:", err);
-      modelState = "failed";
-      onProgress && onProgress("failed");
-      return false;
-    });
-  }
-
-  function modelAnswer(query, topic) {
-    var facts = topic ? "QUESTION: " + topic.q + "\nANSWER: " + topic.a : "";
-    var sys = "You are Emir, the website assistant of Türkan Halit Aykılıç Fen Lisesi. " +
-      "Answer ONLY with the facts in FACTS. Use 1-2 short sentences, in Turkish. " +
-      "Never invent dates, names or numbers. Never ask for or mention personal data. " +
-      "If FACTS do not contain the answer, reply exactly: NOT_FOUND";
-    var user = "FACTS:\n" + facts + "\n\nVISITOR QUESTION: " + query;
-    return generator([
-      { role: "system", content: sys },
-      { role: "user", content: user }
-    ], { max_new_tokens: 90, do_sample: false, temperature: 0, repetition_penalty: 1.1 })
-      .then(function (out) {
-        var txt = (out[0].generated_text.slice(-1)[0] || {}).content || "";
-        txt = String(txt).trim().split("\n")[0];
-        if (!txt || /NOT_FOUND/i.test(txt) || txt.length < 15) return null;
-        // model uydurma sayı/telefon ürettiyse güvenli cevaba düş
-        if (/\d{3,}/.test(txt) && topic && !new RegExp(txt.match(/\d{3,}/)[0]).test(topic.a)) return null;
-        return txt;
-      }).catch(function () { return null; });
+    if (aiReady()) { onProgress && onProgress("ready"); return Promise.resolve(true); }
+    onProgress && onProgress("failed");
+    return Promise.resolve(false);
   }
 
   /* ---------------- 6. Duyuru özeti (yerel, kural tabanlı) ---------------- */
@@ -302,18 +279,19 @@
       var r = ruleAnswer(query);
       return Promise.resolve(r);
     },
-    askWithModel: function (query, onStatus) {
+    askWithModel: function (query) {
       var r = ruleAnswer(query);
       if (r.kind !== "answer") return Promise.resolve(r);
-      if (modelState !== "ready") return Promise.resolve(r);
-      return modelAnswer(query, r.topic).then(function (txt) {
-        if (txt) { r.text = txt; r.fromModel = true; }
+      if (!aiReady()) return Promise.resolve(r);
+      return cloudAnswer(query, r.topic).then(function (txt) {
+        if (txt) { r.text = txt; r.fromCloud = true; }
         return r;
       });
     },
     loadModel: loadModel,
-    setModelUrl: setModelUrl,
-    modelState: function () { return modelState; },
+    setModelUrl: function () {},
+    modelState: function () { return aiReady() ? "ready" : "off"; },
+    aiReady: aiReady,
     summarize: summarize,
     searchPages: searchPages,
     searchAnnouncements: searchAnnouncements,
