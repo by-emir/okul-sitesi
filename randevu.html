@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randevu — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Veli-öğretmen görüşmesi için randevu talebi oluşturun.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Randevu">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Randevu</li></ol></nav>
+        <h1>Veli–öğretmen randevusu</h1>
+        <p>Görüşmek istediğiniz öğretmeni, günü ve saati seçin. Talebiniz görüşme listesine eklenir.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap two-col">
+        <div class="aside-card">
+          <h2>Randevu talep formu</h2>
+          <form class="form" id="form-randevu" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label for="r-teacher">Öğretmen <span class="req">*</span></label>
+                <select id="r-teacher" name="teacher" required></select>
+              </div>
+              <div class="field">
+                <label for="r-student">Öğrenci adı <span class="req">*</span></label>
+                <input id="r-student" name="student" type="text" required placeholder="ör. Emir Yıldız">
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="r-date">Gün <span class="req">*</span></label>
+                <input id="r-date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label for="r-slot">Saat <span class="req">*</span></label>
+                <select id="r-slot" name="slot">
+                  <option>09:00</option><option>10:00</option><option>11:00</option>
+                  <option>13:00</option><option>14:00</option><option>15:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-note">Not (isteğe bağlı)</label>
+              <textarea id="r-note" name="note" rows="3" placeholder="Görüşmek istediğiniz konu"></textarea>
+            </div>
+            <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+            <button class="btn btn--primary" type="submit">Randevu talep et</button>
+          </form>
+        </div>
+        <aside>
+          <div class="aside-card" style="margin-bottom:1.4rem">
+            <h2>Görüşme listesi</h2>
+            <p class="text-muted" style="font-size:.88rem">Onay bekleyen talepler. Öğretmenler <a href="admin.html">yönetici panelinden</a> onaylayabilir.</p>
+            <ul id="randevu-list" style="padding-left:1.1rem;font-size:.9rem;color:var(--ink-700)"></ul>
+          </div>
+          <div class="aside-card">
+            <h2>Bilgi</h2>
+            <p style="font-size:.9rem">Görüşmeler hafta içi 09:00–15:00 arasında, öğretmenin boş saatinde yapılır. Randevular bu tarayıcıda saklanır; tüm cihazlarda görünmesi için Firebase bağlanmalıdır.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+      (function () {
+        var KEY = "thal-randevu-v1";
+        function all() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+        function save(a) { localStorage.setItem(KEY, JSON.stringify(a)); }
+        var form = document.getElementById("form-randevu");
+        form.date.value = new Date().toISOString().slice(0, 10);
+
+        OkulVeri.clubs().then(function () {});
+        Auth.list().then(function () {});
+        // öğretmen listesi (kadro)
+        var teachers = ["Mehmet BAŞAK","Abdurrahman AKSOY","Ahmet KARACAN","Selçuk HACISALİHOĞLU","Baki BOZKURT","Aziz SERTKAYA","Ayşe KATAR","Ahmet ÇETİN","Cengiz KÖPRÜBAŞI","A. Fehmi TOPÇU","Mehmet YAVUZ","Hatice YAVUZ","Fidan KENAN","Nuri BALEMEN","Tuğçe AKDEMİR","Hüseyin PAYDAŞ","Sezer KAYA","Nurali KAPLAN","Eren ÖZEN","Nizam KATAR","Bahar BİLGİN","Sadettin SALMAN","Mehmet Sait TÜRKER","Davut HOCAOĞLU","Dilek ŞAHİN"];
+        var sel = document.getElementById("r-teacher");
+        teachers.forEach(function (t) { var o = document.createElement("option"); o.textContent = t; sel.appendChild(o); });
+
+        function render() {
+          var list = all().slice().reverse();
+          document.getElementById("randevu-list").innerHTML = list.length
+            ? list.map(function (r) {
+                return "<li>" + Okul.esc(r.teacher) + " · " + new Date(r.date + "T00:00:00").toLocaleDateString("tr-TR") + " " + Okul.esc(r.slot) +
+                  " — " + Okul.esc(r.student) + (r.note ? " (" + Okul.esc(r.note) + ")" : "") + "</li>";
+              }).join("")
+            : '<li class="text-muted">Henüz talep yok.</li>';
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var st = form.querySelector(".form__status");
+          if (!form.teacher.value || !form.student.value.trim()) {
+            st.setAttribute("data-state","error"); st.textContent = "Öğretmen ve öğrenci adı zorunlu."; return;
+          }
+          var a = all();
+          a.push({ teacher: form.teacher.value, student: form.student.value.trim(), date: form.date.value, slot: form.slot.value, note: form.note.value.trim(), at: Date.now() });
+          save(a);
+          st.setAttribute("data-state","ok"); st.textContent = "Randevu talebiniz alındı. Görüşme listesinde görünüyor.";
+          form.student.value = ""; form.note.value = "";
+          render();
+        });
+        render();
+      })();
+  </script>
+</body>
+</html>
