@@ -15,6 +15,7 @@
   <script src="assets/config.js"></script>
   <script src="assets/stats.js"></script>
   <script src="assets/auth.js"></script>
+  <script src="assets/depo.js"></script>
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/touch.css">
 </head>
@@ -26,77 +27,37 @@
       <div class="wrap">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Mesajlar</li></ol></nav>
         <h1>Mesajlar</h1>
-        <p>Okul panosu ve sınıf odaları. Yalnızca siteye üye olanlar yazabilir; yönetici mesajları silebilir.</p>
+        <p>Okul panosu ve sınıf odaları. Sınıf odasına yalnızca o sınıfın öğrencileri ve öğretmenler yazabilir; okul panosunu herkes görür.</p>
       </div>
     </section>
     <section class="section">
       <div class="wrap">
-        <div class="toolbar">
-          <div class="chips" role="group" aria-label="Oda seçimi" id="room-chips">
-            <button class="chip" type="button" data-room="okul" aria-pressed="true">🏫 Okul panosu</button>
-            <button class="chip" type="button" data-room="9" aria-pressed="false">9. sınıf</button>
-            <button class="chip" type="button" data-room="10" aria-pressed="false">10. sınıf</button>
-            <button class="chip" type="button" data-room="11" aria-pressed="false">11. sınıf</button>
-            <button class="chip" type="button" data-room="12" aria-pressed="false">12. sınıf</button>
-          </div>
+        <div class="toolbar" style="justify-content:space-between;align-items:center">
+          <p class="text-muted" style="margin:0;font-size:.9rem" id="who-note"></p>
+          <span class="tag tag--navy" id="mode-tag"></span>
         </div>
-        <div class="aside-card" style="max-width:760px">
+        <div class="chips" role="group" aria-label="Oda seçimi" id="room-chips" style="margin-bottom:1rem"></div>
+        <div class="aside-card" style="max-width:820px">
+          <h2 class="room-title" id="room-title">Okul panosu</h2>
           <div id="msg-list" class="msg-list" aria-live="polite"><p class="text-muted">Mesajlar yükleniyor…</p></div>
           <form class="form" id="form-msg" style="margin-top:1rem">
             <div class="field">
               <label for="m-text" class="visually-hidden">Mesajınız</label>
-              <textarea id="m-text" name="text" rows="3" maxlength="500" placeholder="Mesajınızı yazın… (en fazla 500 karakter)" required></textarea>
+              <textarea id="m-text" name="text" rows="3" maxlength="800" placeholder="Mesajınızı yazın… (en fazla 800 karakter)" required></textarea>
             </div>
             <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
-            <button class="btn btn--primary" type="submit">Gönder</button>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <button class="btn btn--primary" type="submit">Gönder</button>
+              <button class="btn btn--ghost" type="button" id="refresh">Yenile</button>
+            </div>
           </form>
         </div>
         <p class="form__note" style="margin-top:1rem;max-width:760px">
-          Mesajlar bu tarayıcıda saklanır. Tüm cihazlarda ortak olması için Firebase bağlanmalıdır.
-          Kişisel veri (telefon, adres, TC) paylaşmayın; küfür ve kişisel saldırı yasaktır.
+          Kişisel veri (telefon, adres, TC, not) paylaşmayın; küfür ve kişisel saldırı yasaktır.
+          Firebase bağlandığında mesajlar tüm cihazlarda ortak olur; bağlanmadığında yalnızca bu tarayıcıda görünür.
         </p>
       </div>
     </section>
-    <script>
-      (function () {
-        var KEY = "thal-msg-v1";
-        var room = "okul";
-        function all() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
-        function save(a) { localStorage.setItem(KEY, JSON.stringify(a)); }
-        function esc(s) { return Okul.esc(s); }
-        function render() {
-          var list = all().filter(function (m) { return m.room === room; });
-          var box = document.getElementById("msg-list");
-          box.innerHTML = list.length
-            ? list.map(function (m) {
-                return '<div class="msg"><div class="msg__head"><strong>' + esc(m.name) + '</strong><span>' +
-                  new Date(m.at).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + "</span></div><p>" + esc(m.text) + "</p></div>";
-              }).join("")
-            : '<p class="empty-state">Bu odada henüz mesaj yok. İlk mesajı siz yazın.</p>';
-          box.scrollTop = box.scrollHeight;
-        }
-        document.getElementById("room-chips").addEventListener("click", function (e) {
-          var b = e.target.closest(".chip"); if (!b) return;
-          room = b.getAttribute("data-room");
-          this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-          render();
-        });
-        document.getElementById("form-msg").addEventListener("submit", function (e) {
-          e.preventDefault();
-          var st = this.querySelector(".form__status");
-          var t = this.text.value.trim();
-          if (t.length < 2) { st.setAttribute("data-state","error"); st.textContent = "Mesaj çok kısa."; return; }
-          var u = Auth.current();
-          var a = all();
-          a.push({ room: room, name: (u && u.name) || "Misafir", text: t, at: Date.now() });
-          save(a);
-          this.text.value = "";
-          st.setAttribute("data-state","ok"); st.textContent = "Gönderildi.";
-          render();
-        });
-        render();
-      })();
-    </script>
   </main>
   <div id="site-footer"></div>
   <script src="assets/partials.js"></script>
@@ -111,5 +72,74 @@
   <script src="assets/share.js"></script>
   <script src="assets/extras.js"></script>
   <script src="assets/pwa.js"></script>
+  <script>
+      (function () {
+        var me = Depo.me();
+        var rooms = Depo.roomsFor(me);
+        var room = rooms[0].id;
+
+        function esc(s) { return Okul.esc(String(s == null ? "" : s)); }
+        function fmt(ts) { return new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+
+        document.getElementById("who-note").textContent = me && me.cls
+          ? me.name + " · " + me.cls
+          : (me ? me.name : "Misafir") + " — sınıf bilgisi yok, yalnızca okul panosu açık.";
+        document.getElementById("mode-tag").textContent = Depo.isCloud() ? "bulut · ortak" : "yerel mod";
+
+        var chips = document.getElementById("room-chips");
+        chips.innerHTML = rooms.map(function (r) {
+          return '<button class="chip" type="button" data-room="' + esc(r.id) + '" aria-pressed="' + (r.id === room ? "true" : "false") + '">' + r.icon + " " + esc(r.name) + "</button>";
+        }).join("");
+
+        function title() {
+          var r = rooms.filter(function (x) { return x.id === room; })[0];
+          document.getElementById("room-title").textContent = r ? r.icon + " " + r.name : "Oda";
+        }
+
+        function render() {
+          var box = document.getElementById("msg-list");
+          Depo.messages(room).then(function (list) {
+            if (!list.length) {
+              box.innerHTML = '<p class="empty-state">Bu odada henüz mesaj yok. İlk mesajı siz yazın.</p>';
+              return;
+            }
+            box.innerHTML = list.map(function (m) {
+              var mine = me && String(m.name) === String(me.name);
+              return '<div class="msg' + (mine ? " msg--mine" : "") + '"><div class="msg__head"><strong>' + esc(m.name) +
+                (m.role === "teacher" ? ' <span class="tag tag--gold">öğretmen</span>' : "") +
+                (m.cls ? ' <span class="tag tag--navy">' + esc(m.cls) + "</span>" : "") +
+                '</strong><span>' + fmt(m.at) + "</span></div><p>" + esc(m.text) + "</p></div>";
+            }).join("");
+            box.scrollTop = box.scrollHeight;
+          });
+        }
+
+        chips.addEventListener("click", function (e) {
+          var b = e.target.closest(".chip"); if (!b) return;
+          room = b.getAttribute("data-room");
+          chips.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          title(); render();
+        });
+
+        document.getElementById("form-msg").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var st = this.querySelector(".form__status");
+          var t = this.text.value.trim();
+          if (t.length < 1) { st.setAttribute("data-state", "error"); st.textContent = "Mesaj boş olamaz."; return; }
+          var form = this;
+          Depo.send(room, t, me).then(function (r) {
+            if (!r.ok) { st.setAttribute("data-state", "error"); st.textContent = r.msg; return; }
+            form.text.value = "";
+            st.setAttribute("data-state", "ok"); st.textContent = "Gönderildi.";
+            render();
+          });
+        });
+
+        document.getElementById("refresh").addEventListener("click", render);
+
+        title(); render();
+        setInterval(render, 20000);   // 20 sn'de bir tazele
+      })();
+  </script>
 </body>
 </html>
