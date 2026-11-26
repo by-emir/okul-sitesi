@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notlarım — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Ders bazında not ortalamaları ve dönem gelişimi. Notlar yalnızca size görünür.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/depo.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Notlarım">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Notlarım</li></ol></nav>
+        <h1>Notlarım</h1>
+        <p>Ders bazında not ortalamaları ve gelişim. Bu sayfa yalnızca kendi hesabınızın notlarını gösterir.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="text-muted" style="font-size:.9rem" id="who-note"></p>
+
+        <div class="summary-grid" id="summary" aria-live="polite">
+          <p class="text-muted">Yükleniyor…</p>
+        </div>
+
+        <div class="aside-card" style="margin-top:1.5rem">
+          <h2 style="font-size:1.1rem">Tüm notlar</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Not listesi (en yeni önce)</caption>
+              <thead><tr><th>Ders</th><th>Sınav türü</th><th>Puan</th><th>Tarih</th><th>Öğretmen</th></tr></thead>
+              <tbody id="grade-body"></tbody>
+            </table>
+          </div>
+          <p class="form__note" style="margin-top:1rem">
+            Notlar öğretmen tarafından <a href="ogretmen-panel.html">öğretmen panelinden</a> girilir.
+            Ortalama, girilen notların düz ortalamasıdır; resmî karne notu değildir.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai-key.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+    (function () {
+      var me = Depo.me();
+      function esc(s) { return Okul.esc(String(s == null ? "" : s)); }
+      function fmt(ts) { return new Date(ts).toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "2-digit" }); }
+      function pill(v) {
+        var c = v >= 85 ? "high" : v >= 70 ? "mid" : "low";
+        return '<span class="grade-pill grade-pill--' + c + '">' + v.toFixed(1).replace(".0", "") + "</span>";
+      }
+
+      if (!me) {
+        document.getElementById("who-note").textContent = "Oturum bulunamadı; notlarınızı görmek için giriş yapın.";
+        document.getElementById("summary").innerHTML = '<p class="empty-state">Giriş yapmanız gerekiyor.</p>';
+        return;
+      }
+      document.getElementById("who-note").textContent = me.name + (me.cls ? " · " + me.cls : "") + " — yalnızca size ait notlar listelenir.";
+
+      Depo.list("grades").then(function (all) {
+        var mine = all.filter(function (g) { return String(g.student).toLocaleUpperCase("tr-TR") === String(me.name).toLocaleUpperCase("tr-TR"); });
+
+        /* ders bazında ortalama */
+        var byCourse = {};
+        mine.forEach(function (g) {
+          (byCourse[g.course] = byCourse[g.course] || []).push(g.score);
+        });
+        var sum = document.getElementById("summary");
+        if (!mine.length) {
+          sum.innerHTML = '<p class="empty-state">Henüz not girilmedi. Öğretmenleriniz not girdikçe burada görünecek.</p>';
+        } else {
+          var overall = mine.reduce(function (a, g) { return a + g.score; }, 0) / mine.length;
+          var best = Object.keys(byCourse).sort(function (a, b) { return avg(byCourse[b]) - avg(byCourse[a]); })[0];
+          sum.innerHTML =
+            '<div class="summary-box"><h3>Genel ortalama</h3><p style="font-size:1.6rem;font-weight:800;margin:0">' + pill(overall) + "</p>" +
+            '<p class="text-muted" style="font-size:.82rem;margin:.4rem 0 0">' + mine.length + " not üzerinden</p></div>" +
+            '<div class="summary-box"><h3>En yüksek ders</h3><p style="font-weight:700;margin:0">' + esc(best) + "</p>" +
+            '<p class="text-muted" style="font-size:.82rem;margin:.4rem 0 0">ortalama ' + avg(byCourse[best]).toFixed(1) + "</p></div>" +
+            '<div class="summary-box"><h3>Ders ortalamaları</h3><ul>' +
+            Object.keys(byCourse).sort().map(function (c) {
+              return "<li>" + esc(c) + ": <strong>" + avg(byCourse[c]).toFixed(1) + "</strong></li>";
+            }).join("") + "</ul></div>";
+        }
+
+        var tb = document.getElementById("grade-body");
+        tb.innerHTML = mine.length ? mine.map(function (g) {
+          return "<tr><td>" + esc(g.course) + "</td><td>" + esc(g.type) + "</td><td>" + pill(g.score) +
+            "</td><td>" + fmt(g.at) + "</td><td>" + esc(g.teacher || "—") + "</td></tr>";
+        }).join("") : '<tr><td colspan="5" class="text-muted">Kayıt yok.</td></tr>';
+      });
+
+      function avg(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+    })();
+  </script>
+</body>
+</html>
