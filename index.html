@@ -13,6 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="THAL">
   <script src="assets/theme.js"></script>
   <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
   <script src="assets/auth.js"></script>
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/touch.css">
@@ -161,6 +162,34 @@
       </div>
     </section>
 
+    <!-- BUGÜN -->
+    <section class="section" aria-labelledby="today-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-head__eyebrow">Bugün</span>
+            <h2 id="today-title">Günlük özet</h2>
+            <p>Yemekhane menüsü ve yaklaşan sınavlar — otomatik güncellenir.</p>
+          </div>
+          <a class="btn btn--ghost" href="yemekhane.html">Tüm menü</a>
+        </div>
+        <div class="grid grid--2">
+          <article class="card" id="card-menu"><div class="card__body">
+            <span class="tag tag--navy">Yemekhane</span>
+            <h3 id="menu-day">Bugünün menüsü</h3>
+            <ul id="menu-list" style="margin:0;padding-left:1.1rem;font-size:.95rem;color:var(--ink-700)"><li>Yükleniyor…</li></ul>
+            <a class="card__link" href="yemekhane.html">Haftalık menü</a>
+          </div></article>
+          <article class="card" id="card-exam"><div class="card__body">
+            <span class="tag">Sınav</span>
+            <h3>Yaklaşan sınavlar</h3>
+            <ul id="exam-list" style="margin:0;padding-left:1.1rem;font-size:.95rem;color:var(--ink-700)"><li>Yükleniyor…</li></ul>
+            <a class="card__link" href="sinav-takvimi.html">Sınav takvimi</a>
+          </div></article>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA -->
     <section class="section section--navy" aria-labelledby="cta-title">
       <div class="wrap" style="display:flex;gap:2rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
@@ -184,7 +213,29 @@
   <script src="assets/ai.js"></script>
   <script src="assets/search.js"></script>
   <script src="assets/chat.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
   <script src="assets/share.js"></script>
+  <script>
+    (function () {
+      OkulVeri.todayMenu().then(function (m) {
+        var ul = document.getElementById("menu-list");
+        if (!m || !m.row) { ul.innerHTML = '<li class="text-muted">Bugün için menü yayımlanmadı.</li>'; return; }
+        document.getElementById("menu-day").textContent = m.day + " menüsü";
+        ul.innerHTML = [m.row.soup, m.row.main, m.row.side, m.row.extra, m.row.dessert]
+          .filter(Boolean).map(function (x) { return "<li>" + Okul.esc(x) + "</li>"; }).join("");
+      });
+      OkulVeri.upcoming().then(function (list) {
+        var ul = document.getElementById("exam-list");
+        if (!list.length) { ul.innerHTML = '<li class="text-muted">Yaklaşan sınav yok.</li>'; return; }
+        ul.innerHTML = list.slice(0, 3).map(function (e) {
+          return "<li><strong>" + Okul.esc(e.subject) + "</strong> · " + e.grade + ". sınıf · " +
+            new Date(e.date + "T00:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) +
+            " (" + (e.days === 0 ? "bugün" : e.days + " gün") + ")</li>";
+        }).join("");
+      });
+    })();
+  </script>
   <script src="assets/extras.js"></script>
   <script src="assets/pwa.js"></script>
   <script>
