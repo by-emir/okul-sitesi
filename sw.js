@@ -1,5 +1,5 @@
 /* Service worker — PWA: çevrimdışı çalışma + hızlı açılış */
-const CACHE = "thal-v1";
+const CACHE = "thal-v2";
 const CORE = [
   "./", "./index.html", "./giris.html", "./kayitlar.html", "./hesabim.html",
   "./about.html", "./academics.html", "./staff.html", "./announcements.html",
@@ -43,11 +43,12 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
+  /* JS/CSS: önce ağ (güncel kod), ağ yoksa önbellek */
   e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+    fetch(req).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       return res;
-    }).catch(() => hit))
+    }).catch(() => caches.match(req))
   );
 });
