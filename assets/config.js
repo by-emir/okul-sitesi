@@ -23,6 +23,9 @@ window.THAL_CONFIG = {
 /* Yönetici şifresi — kayıt listesinde silme ve galeri yükleme için */
 window.THAL_CONFIG.adminPass = "thal2026";
 
+/* Öğretmen şifresi — öğretmen paneli (not, ödev, duyuru) için */
+window.THAL_CONFIG.teacherPass = "ogretmen2026";
+
 window.THAL_CONFIG.ai = {
   provider: "gemini",                       // "gemini" | "openai"
   enabled: true,                             // Emir Gemini ile yanıtlar (anahtar assets/ai-key.js)
