@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sınav Takvimi — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Yaklaşan yazılı sınavlar ve geri sayım.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Sınav Takvimi">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Sınav Takvimi</li></ol></nav>
+        <h1>Sınav takvimi</h1>
+        <p>Yaklaşan yazılı sınavlar ve kalan gün sayısı. Tarihler okul yönetimi tarafından güncellenir.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Sınıf filtresi" id="grade-chips">
+            <button class="chip" type="button" data-grade="" aria-pressed="true">Tümü</button>
+            <button class="chip" type="button" data-grade="9" aria-pressed="false">9. sınıf</button>
+            <button class="chip" type="button" data-grade="10" aria-pressed="false">10. sınıf</button>
+            <button class="chip" type="button" data-grade="11" aria-pressed="false">11. sınıf</button>
+            <button class="chip" type="button" data-grade="12" aria-pressed="false">12. sınıf</button>
+          </div>
+        </div>
+        <div id="exam-box"><p class="text-muted">Sınavlar yükleniyor…</p></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+      (function () {
+        var grade = "";
+        function render() {
+          OkulVeri.upcoming(grade).then(function (list) {
+            var box = document.getElementById("exam-box");
+            if (!list.length) { box.innerHTML = '<p class="empty-state">Bu sınıf için yaklaşan sınav yok.</p>'; return; }
+            var html = '<div class="grid grid--3">';
+            list.forEach(function (e) {
+              var urgent = e.days <= 3;
+              html += '<article class="card"><div class="card__body">' +
+                '<span class="tag' + (urgent ? '' : ' tag--navy') + '">' + (e.days === 0 ? "BUGÜN" : e.days === 1 ? "YARIN" : e.days + " gün kaldı") + "</span>" +
+                "<h3>" + Okul.esc(e.subject) + "</h3>" +
+                '<p class="text-muted" style="font-size:.9rem;margin:0">' + e.grade + ". sınıf · " + Okul.esc(e.room || "") + "</p>" +
+                '<p style="margin:.4rem 0 0"><strong>' + new Date(e.date + "T00:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) + "</strong> · " + Okul.esc(e.time) + "</p>" +
+                "</div></article>";
+            });
+            html += "</div>";
+            box.innerHTML = html;
+          });
+        }
+        document.getElementById("grade-chips").addEventListener("click", function (ev) {
+          var b = ev.target.closest(".chip"); if (!b) return;
+          grade = b.getAttribute("data-grade");
+          this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          render();
+        });
+        render();
+      })();
+  </script>
+</body>
+</html>
