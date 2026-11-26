@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ödevler — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Sınıfınıza verilen ödevler, teslim tarihleri ve ders materyalleri.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/depo.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Ödevler">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Ödevler</li></ol></nav>
+        <h1>Ödevler ve materyaller</h1>
+        <p>Sınıfınıza verilen ödevler, teslim tarihleri ve öğretmenlerin yüklediği ders materyalleri.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="toolbar">
+          <p class="text-muted" style="margin:0;font-size:.9rem" id="who-note"></p>
+          <div class="chips" role="group" aria-label="Sınıf seçimi" id="grade-chips"></div>
+        </div>
+
+        <h2 style="font-size:1.15rem;margin:1.4rem 0 .8rem">Ödevler</h2>
+        <div class="grid grid--3" id="hw-grid" aria-live="polite">
+          <p class="text-muted">Yükleniyor…</p>
+        </div>
+
+        <h2 style="font-size:1.15rem;margin:2rem 0 .8rem">Ders materyalleri</h2>
+        <div class="grid grid--2" id="mat-grid" aria-live="polite">
+          <p class="text-muted">Yükleniyor…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai-key.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+    (function () {
+      var me = Depo.me();
+      var myGrade = Depo.gradeOf(me && me.cls);
+      var pick = myGrade || "";
+      function esc(s) { return Okul.esc(String(s == null ? "" : s)); }
+      function day(d) { return new Date(d + "T00:00:00").toLocaleDateString("tr-TR", { day: "2-digit", month: "long", weekday: "long" }); }
+      function daysLeft(d) {
+        var now = new Date(); now.setHours(0, 0, 0, 0);
+        return Math.round((new Date(d + "T00:00:00") - now) / 86400000);
+      }
+      function leftText(n) {
+        if (n < 0) return Math.abs(n) + " gün geçti";
+        if (n === 0) return "BUGÜN son gün";
+        if (n === 1) return "YARIN son gün";
+        return n + " gün kaldı";
+      }
+
+      document.getElementById("who-note").textContent = me && me.cls
+        ? "Sınıfınız: " + me.cls + " — ödevler sınıfınıza göre süzüldü."
+        : "Sınıf bilgisi yok; tüm sınıfların ödevleri gösteriliyor. Profilinizden sınıfınızı güncelleyebilirsiniz.";
+
+      var chips = document.getElementById("grade-chips");
+      var opts = [{ v: "", n: "Tümü" }, { v: "9", n: "9. sınıf" }, { v: "10", n: "10. sınıf" }, { v: "11", n: "11. sınıf" }, { v: "12", n: "12. sınıf" }];
+      chips.innerHTML = opts.map(function (o) {
+        return '<button class="chip" type="button" data-g="' + o.v + '" aria-pressed="' + (o.v === pick ? "true" : "false") + '">' + o.n + "</button>";
+      }).join("");
+      chips.addEventListener("click", function (e) {
+        var b = e.target.closest(".chip"); if (!b) return;
+        pick = b.getAttribute("data-g");
+        chips.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderHW();
+      });
+
+      function renderHW() {
+        Depo.list("homework").then(function (all) {
+          var list = all.filter(function (h) { return !pick || !h.grade || h.grade === pick; })
+            .sort(function (a, b) { return String(a.due).localeCompare(String(b.due)); });
+          var box = document.getElementById("hw-grid");
+          if (!list.length) {
+            box.innerHTML = '<p class="empty-state">Bu sınıf için henüz ödev verilmedi.</p>';
+            return;
+          }
+          box.innerHTML = list.map(function (h) {
+            var n = daysLeft(h.due);
+            var cls = "card hw-card" + (n < 0 ? " hw-card--overdue" : n <= 2 ? " hw-card--soon" : "");
+            return '<article class="' + cls + '">' +
+              '<div class="hw-card__meta"><span class="tag tag--navy">' + esc(h.course) + "</span>" +
+              '<span class="tag">' + (h.grade ? esc(h.grade) + ". sınıf" : "tüm okul") + "</span>" +
+              (h.teacher ? "<span>" + esc(h.teacher) + "</span>" : "") + "</div>" +
+              "<h3>" + esc(h.title) + "</h3>" +
+              (h.desc ? "<p>" + esc(h.desc) + "</p>" : "") +
+              '<p class="hw-card__due">📅 Teslim: ' + day(h.due) + " · " + leftText(n) + "</p></article>";
+          }).join("");
+        });
+      }
+
+      function renderMat() {
+        Depo.list("materials").then(function (all) {
+          var list = all.filter(function (m) { return !pick || !m.grade || m.grade === pick; });
+          var box = document.getElementById("mat-grid");
+          if (!list.length) {
+            box.innerHTML = '<p class="empty-state">Bu sınıf için henüz materyal eklenmedi.</p>';
+            return;
+          }
+          box.innerHTML = list.map(function (m) {
+            var link = m.url
+              ? '<a class="card__link" href="' + esc(m.url) + '" target="_blank" rel="noopener">Aç</a>'
+              : "";
+            return '<article class="card">' +
+              '<div class="hw-card__meta"><span class="tag tag--navy">' + esc(m.course) + "</span>" +
+              '<span class="tag">' + esc(m.kind) + "</span></div>" +
+              "<h3>" + esc(m.title) + "</h3>" +
+              (m.desc ? "<p>" + esc(m.desc) + "</p>" : "") +
+              (m.teacher ? '<p class="text-muted" style="font-size:.8rem">' + esc(m.teacher) + "</p>" : "") + link + "</article>";
+          }).join("");
+        });
+      }
+
+      renderHW(); renderMat();
+    })();
+  </script>
+</body>
+</html>
