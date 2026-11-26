@@ -198,7 +198,8 @@
      Yerel modeli indirmeye gerek yok: bilgi tabanından bulunan cevap,
      küçük ve hızlı bir dil modeliyle doğal cümleye çevrilir.
      Model/anahtar yoksa doğrudan bilgi tabanı cevabı gösterilir (anında). */
-  var AI = (window.THAL_CONFIG && window.THAL_CONFIG.ai) || {};
+  var AI = Object.assign({}, (window.THAL_CONFIG && window.THAL_CONFIG.ai) || {});
+  if (!AI.key && window.THAL_AI_KEY) AI.key = window.THAL_AI_KEY;   // assets/ai-key.js
   var llmState = "idle"; // idle | ready | failed
 
   function aiReady() {
