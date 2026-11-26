@@ -25,8 +25,8 @@ window.THAL_CONFIG.adminPass = "thal2026";
 
 window.THAL_CONFIG.ai = {
   provider: "gemini",                       // "gemini" | "openai"
-  enabled: false,                            // true yapınca Emir Gemini ile yanıtlar
+  enabled: true,                             // Emir Gemini ile yanıtlar (anahtar assets/ai-key.js)
   endpoint: "https://generativelanguage.googleapis.com/v1beta/models/",
-  model: "gemini-2.0-flash",                 // hızlı ve ucuz; "gemini-1.5-flash" da olur
-  key: "BURAYA_GEMINI_API_ANAHTARI"          // aistudio.google.com → Get API key
+  model: "gemini-3.1-flash-lite",            // hızlı + yüksek kota (yedek: gemini-3.5-flash-lite)
+  key: ""                                   // anahtar assets/ai-key.js dosyasından okunur
 };
