@@ -24,7 +24,7 @@
           <ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Öğretmen Paneli</li></ol>
         </nav>
         <h1>Öğretmen paneli</h1>
-        <p>Not, ödev, materyal ve duyuru girişi; sınıf ve okul sohbetleri tek yerde.</p>
+        <p>Giriş yapan öğretmenin adı otomatik gelir. Not, ödev, materyal ve duyuru girişi; sınıf ve okul sohbetleri tek yerde.</p>
       </div>
     </section>
 
@@ -33,15 +33,16 @@
         <!-- GİRİŞ -->
         <div class="aside-card" id="lock" style="max-width:520px">
           <h2>Öğretmen girişi</h2>
+          <p class="text-muted" style="font-size:.9rem">Hesabınız yoksa <a href="giris.html?rol=ogretmen&amp;kayit=1&amp;next=ogretmen-panel.html">öğretmen kaydı</a> oluşturun.</p>
           <form class="form" id="form-teacher" novalidate>
             <div class="field">
-              <label for="t-name">Ad Soyad</label>
+              <label for="t-name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
               <input id="t-name" name="name" type="text" autocomplete="name" placeholder="ör. Ahmet KARACAN" required>
             </div>
             <div class="field">
-              <label for="t-pass">Öğretmen şifresi</label>
+              <label for="t-pass">Öğretmen şifresi <span class="req" aria-hidden="true">*</span></label>
               <input id="t-pass" name="pass" type="password" autocomplete="current-password" required>
-              <span class="field__hint">Şifre <code>assets/config.js</code> → <code>teacherPass</code></span>
+              <span class="field__hint">Kayıt olurken belirlediğiniz şifre veya okulun öğretmen şifresi.</span>
             </div>
             <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
             <button class="btn btn--primary" type="submit">Giriş yap</button>
@@ -61,7 +62,8 @@
             <button class="tab" role="tab" id="t-material" aria-selected="false" aria-controls="p-material">Materyal</button>
             <button class="tab" role="tab" id="t-news" aria-selected="false" aria-controls="p-news">Duyuru</button>
             <button class="tab" role="tab" id="t-msg" aria-selected="false" aria-controls="p-msg">Sohbet</button>
-            <button class="tab" role="tab" id="t-list" aria-selected="false" aria-controls="p-list">Girilenler</button>
+            <button class="tab" role="tab" id="t-grades" aria-selected="false" aria-controls="p-grades">Girilen notlar</button>
+            <button class="tab" role="tab" id="t-hwlist" aria-selected="false" aria-controls="p-hwlist">Verilen ödevler</button>
           </div>
 
           <!-- NOT -->
@@ -270,10 +272,11 @@
             </div>
           </div>
 
-          <!-- GİRİLENLER -->
-          <div id="p-list" role="tabpanel" aria-labelledby="t-list" hidden>
+          <!-- GİRİLEN NOTLAR -->
+          <div id="p-grades" role="tabpanel" aria-labelledby="t-grades" hidden>
             <div class="aside-card">
               <h2>Girilen notlar</h2>
+              <p class="text-muted" style="font-size:.9rem">En yeni önce. Yanlış girilen notu silebilirsiniz.</p>
               <div class="table-wrap">
                 <table>
                   <caption>Öğretmen tarafından girilen notlar</caption>
@@ -282,8 +285,13 @@
                 </table>
               </div>
             </div>
-            <div class="aside-card" style="margin-top:1rem">
-              <h2>Ödevler</h2>
+          </div>
+
+          <!-- VERİLEN ÖDEVLER -->
+          <div id="p-hwlist" role="tabpanel" aria-labelledby="t-hwlist" hidden>
+            <div class="aside-card">
+              <h2>Verilen ödevler</h2>
+              <p class="text-muted" style="font-size:.9rem">Öğrenciler Ödevler sayfasında sınıflarına göre görür.</p>
               <div class="table-wrap">
                 <table>
                   <caption>Verilen ödevler</caption>
@@ -317,10 +325,10 @@
       var me = null;
       var room = "okul";
       function esc(s) { return Okul.esc(String(s == null ? "" : s)); }
-      function status(form, state, msg) {
+      function status(form, msg, state) {
         var el = form.querySelector(".form__status");
         if (!el) return;
-        el.setAttribute("data-state", state); el.textContent = msg;
+        el.setAttribute("data-state", state || "ok"); el.textContent = msg;
       }
       function fmt(ts) { return new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }); }
       function fmtDay(d) {
@@ -339,7 +347,7 @@
           var panel = document.getElementById(t.getAttribute("aria-controls"));
           if (panel) panel.hidden = !on;
         });
-        if (id === "p-list") renderAll();
+        if (id === "p-grades" || id === "p-hwlist") renderAll();
         if (id === "p-msg") renderMsg();
       }
       document.querySelector(".tabs").addEventListener("click", function (e) {
@@ -366,16 +374,47 @@
         renderRecent();
         renderRooms();
       }
+      /* Oturumdaki kullanıcı öğretmense adı otomatik dolsun */
+      var sessUser = null;
+      try { sessUser = JSON.parse(localStorage.getItem("thal-session-v3")); } catch (e) { sessUser = null; }
+      if (sessUser && sessUser.name) document.getElementById("t-name").value = sessUser.name;
+
+      function isTeacherAccount(u) { return u && (u.role === "teacher"); }
+
       document.getElementById("form-teacher").addEventListener("submit", function (e) {
         e.preventDefault();
-        var name = this.name.value.trim();
-        if (name.length < 5) return status(this, "error", "Adınızı ve soyadınızı yazın.");
-        if (this.pass.value !== teacherPass()) return status(this, "error", "Öğretmen şifresi hatalı.");
-        me = { name: name.toLocaleUpperCase("tr-TR"), role: "teacher" };
-        localStorage.setItem(TKEY, JSON.stringify(me));
-        status(this, "ok", "Giriş yapıldı.");
-        open();
+        var f = this;
+        var name = f.name.value.trim();
+        var pass = f.pass.value;
+        if (name.length < 5) return status(f, "Adınızı ve soyadınızı yazın.", "error");
+        if (!pass) return status(f, "Şifrenizi yazın.", "error");
+        status(f, "Kontrol ediliyor…", "ok");
+
+        Auth.login(name, pass).then(function (r) {
+          if (r.ok && isTeacherAccount(r.user)) {
+            me = { name: r.user.name, role: "teacher", cls: r.user.cls || "", branch: r.user.branch || "" };
+            localStorage.setItem(TKEY, JSON.stringify(me));
+            status(f, "Hoş geldiniz " + me.name, "ok");
+            return open();
+          }
+          /* Hesap yok ya da öğrenci hesabı: okulun öğretmen şifresiyle geçici oturum */
+          if (pass === teacherPass()) {
+            me = { name: name.toLocaleUpperCase("tr-TR"), role: "teacher" };
+            localStorage.setItem(TKEY, JSON.stringify(me));
+            status(f, "Okul şifresiyle giriş yapıldı: " + me.name, "ok");
+            return open();
+          }
+          status(f, r.ok ? "Bu hesap öğretmen hesabı değil. Öğretmen kaydı oluşturun veya okul şifresini kullanın." : (r.msg || "Şifre hatalı."), "error");
+        }).catch(function () {
+          if (pass === teacherPass()) {
+            me = { name: name.toLocaleUpperCase("tr-TR"), role: "teacher" };
+            localStorage.setItem(TKEY, JSON.stringify(me));
+            return open();
+          }
+          status(f, "Giriş yapılamadı. İnternetinizi kontrol edin.", "error");
+        });
       });
+
       document.getElementById("logout").addEventListener("click", function () {
         localStorage.removeItem(TKEY);
         location.reload();
@@ -400,13 +439,13 @@
         e.preventDefault();
         var f = this;
         var student = f.student.value, course = f.course.value, score = Number(f.score.value);
-        if (!student) return status(f, "error", "Önce siteye kayıtlı bir öğrenci olmalı.");
-        if (isNaN(score) || score < 0 || score > 100) return status(f, "error", "Puan 0 ile 100 arasında olmalı.");
+        if (!student) return status(f, "Önce siteye kayıtlı bir öğrenci olmalı.", "error");
+        if (isNaN(score) || score < 0 || score > 100) return status(f, "Puan 0 ile 100 arasında olmalı.", "error");
         Depo.add("grades", {
           student: student, course: course, type: f.type.value, score: score,
           note: f.note.value.trim(), teacher: me.name
         }).then(function () {
-          status(f, "ok", student + " için " + course + " notu kaydedildi: " + score);
+          status(f, student + " için " + course + " notu kaydedildi: " + score);
           f.score.value = ""; f.note.value = "";
           renderRecent(); renderAll();
         });
@@ -416,13 +455,13 @@
       document.getElementById("form-hw").addEventListener("submit", function (e) {
         e.preventDefault();
         var f = this;
-        if (f.title.value.trim().length < 3) return status(f, "error", "Ödev başlığı çok kısa.");
-        if (!f.due.value) return status(f, "error", "Teslim tarihi seçin.");
+        if (f.title.value.trim().length < 3) return status(f, "Ödev başlığı çok kısa.");
+        if (!f.due.value) return status(f, "Teslim tarihi seçin.");
         Depo.add("homework", {
           title: f.title.value.trim(), course: f.course.value, grade: f.grade.value,
           due: f.due.value, desc: f.desc.value.trim(), teacher: me.name
         }).then(function () {
-          status(f, "ok", "Ödev yayımlandı. Öğrenciler Ödevler sayfasında görecek.");
+          status(f, "Ödev yayımlandı. Öğrenciler Ödevler sayfasında görecek.");
           f.title.value = ""; f.desc.value = "";
           renderRecent(); renderAll();
         });
@@ -432,12 +471,12 @@
       document.getElementById("form-mat").addEventListener("submit", function (e) {
         e.preventDefault();
         var f = this;
-        if (f.title.value.trim().length < 3) return status(f, "error", "Başlık çok kısa.");
+        if (f.title.value.trim().length < 3) return status(f, "Başlık çok kısa.");
         Depo.add("materials", {
           title: f.title.value.trim(), course: f.course.value, grade: f.grade.value,
           kind: f.kind.value, url: f.url.value.trim(), desc: f.desc.value.trim(), teacher: me.name
         }).then(function () {
-          status(f, "ok", "Materyal eklendi.");
+          status(f, "Materyal eklendi.");
           f.title.value = ""; f.url.value = ""; f.desc.value = "";
           renderRecent();
         });
@@ -447,8 +486,8 @@
       document.getElementById("form-news").addEventListener("submit", function (e) {
         e.preventDefault();
         var f = this;
-        if (f.title.value.trim().length < 3) return status(f, "error", "Başlık çok kısa.");
-        if (f.excerpt.value.trim().length < 5) return status(f, "error", "Özet çok kısa.");
+        if (f.title.value.trim().length < 3) return status(f, "Başlık çok kısa.");
+        if (f.excerpt.value.trim().length < 5) return status(f, "Özet çok kısa.");
         NewsStore.add({
           title: f.title.value.trim(),
           category: f.category.value,
@@ -457,7 +496,7 @@
           body: f.body.value.trim(),
           author: me.name
         });
-        status(f, "ok", "Duyuru yayımlandı (bu tarayıcıda). Kalıcı yayın için yönetici paneli kullanılabilir.");
+        status(f, "Duyuru yayımlandı (bu tarayıcıda). Kalıcı yayın için yönetici paneli kullanılabilir.");
         f.title.value = ""; f.excerpt.value = ""; f.body.value = "";
         renderRecent();
       });
@@ -493,11 +532,11 @@
         e.preventDefault();
         var f = this;
         var t = f.text.value.trim();
-        if (t.length < 1) return status(f, "error", "Mesaj boş olamaz.");
+        if (t.length < 1) return status(f, "Mesaj boş olamaz.");
         Depo.send(room, t, me).then(function (r) {
-          if (!r.ok) return status(f, "error", r.msg);
+          if (!r.ok) return status(f, r.msg);
           f.text.value = "";
-          status(f, "ok", "Gönderildi.");
+          status(f, "Gönderildi.");
           renderMsg();
         });
       });
@@ -551,7 +590,7 @@
           }).join("") : '<tr><td colspan="5" class="text-muted">Ödev yok.</td></tr>';
         });
       }
-      document.getElementById("p-list").addEventListener("click", function (e) {
+      document.addEventListener("click", function (e) {
         var b = e.target.closest("[data-del]"); if (!b) return;
         Depo.remove(b.getAttribute("data-del"), b.getAttribute("data-id")).then(function () { renderAll(); renderRecent(); });
       });
