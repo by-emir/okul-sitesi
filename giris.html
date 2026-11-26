@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giriş / Kayıt — Türkan Halit Aykılıç Fen Lisesi</title>
-  <meta name="description" content="Siteye giriş ve kayıt. Kayıtlar tüm cihazlarda görünen listeye eklenir.">
+  <meta name="description" content="Öğrenci ve öğretmen girişi; yeni hesap oluşturma.">
   <meta name="theme-color" content="#0b2545">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/icon-192.png">
@@ -18,6 +18,29 @@
   <script src="assets/depo.js"></script>
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/touch.css">
+  <style>
+    /* Rol seçici */
+    .role-pick { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 1rem; }
+    .role-btn {
+      display: flex; align-items: center; gap: .6rem; padding: .8rem .9rem; border-radius: 14px;
+      border: 2px solid var(--line); background: #fff; cursor: pointer; text-align: left;
+      font: inherit; color: inherit; transition: border-color .15s, background .15s;
+    }
+    .role-btn[aria-pressed="true"] { border-color: var(--gold-500); background: var(--gold-50, #fbf3dd); }
+    .role-btn__icon { font-size: 1.35rem; line-height: 1; }
+    .role-btn__txt strong { display: block; font-size: .95rem; }
+    .role-btn__txt span { font-size: .76rem; color: var(--ink-500); }
+    html[data-theme="dark"] .role-btn { background: #1b2230; }
+    html[data-theme="dark"] .role-btn[aria-pressed="true"] { background: #2a2b21; }
+    .pass-toggle {
+      position: absolute; right: .5rem; top: 2.05rem; background: none; border: 0; cursor: pointer;
+      font-size: .95rem; padding: .25rem .4rem; border-radius: 8px; color: var(--ink-500);
+    }
+    .pass-toggle:hover { background: #eef2f8; }
+    .field--pass { position: relative; }
+    .gate__box--wide { max-width: 620px; }
+    @media (max-width: 520px) { .role-pick { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body class="gate-body">
   <main id="main" class="gate">
@@ -30,37 +53,104 @@
         </div>
       </div>
 
+      <h1 style="font-size:1.3rem;margin:0 0 .3rem">Öğrenci veya öğretmen girişi</h1>
+      <p class="text-muted" style="font-size:.9rem;margin:0 0 1rem">Rolünüzü seçip giriş yapın ya da yeni hesap oluşturun.</p>
+
+      <!-- ROL SEÇİMİ -->
+      <div class="role-pick" role="group" aria-label="Rol seçimi">
+        <button class="role-btn" type="button" id="role-student" data-role="student" aria-pressed="true">
+          <span class="role-btn__icon" aria-hidden="true">🎓</span>
+          <span class="role-btn__txt"><strong>Öğrenci</strong><span>Ödev, not, sınıf sohbeti</span></span>
+        </button>
+        <button class="role-btn" type="button" id="role-teacher" data-role="teacher" aria-pressed="false">
+          <span class="role-btn__icon" aria-hidden="true">👩‍🏫</span>
+          <span class="role-btn__txt"><strong>Öğretmen</strong><span>Not, ödev, duyuru girişi</span></span>
+        </button>
+      </div>
+
       <div class="tabs" role="tablist" aria-label="Giriş veya kayıt">
-        <button class="tab" role="tab" id="tab-reg" aria-selected="true" aria-controls="pane-reg">Kayıt ol</button>
-        <button class="tab" role="tab" id="tab-login" aria-selected="false" aria-controls="pane-login">Giriş yap</button>
+        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="pane-login">Giriş yap</button>
+        <button class="tab" role="tab" id="tab-reg" aria-selected="false" aria-controls="pane-reg">Kayıt ol</button>
+      </div>
+
+      <!-- GİRİŞ -->
+      <div id="pane-login" role="tabpanel" aria-labelledby="tab-login">
+        <form class="form" id="form-login" novalidate>
+          <div class="field">
+            <label for="l-name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+            <input id="l-name" name="name" type="text" autocomplete="username" required aria-required="true" placeholder="ör. Emir Yıldız">
+          </div>
+          <div class="field field--pass">
+            <label for="l-pass">Şifre <span class="req" aria-hidden="true">*</span></label>
+            <input id="l-pass" name="password" type="password" autocomplete="current-password" required aria-required="true">
+            <button class="pass-toggle" type="button" data-for="l-pass" aria-label="Şifreyi göster">👁</button>
+          </div>
+          <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+          <button class="btn btn--primary btn--block" type="submit" id="login-submit">Öğrenci girişi yap</button>
+        </form>
+        <p class="form__note" id="login-note">
+          Öğretmen girişinde, kayıt olurken belirlediğiniz şifre kullanılır.
+        </p>
       </div>
 
       <!-- KAYIT -->
-      <div id="pane-reg" role="tabpanel" aria-labelledby="tab-reg">
-        <h1 style="font-size:1.35rem">Kayıt ol</h1>
-        <p class="text-muted" style="font-size:.9rem">Kaydınız, tüm cihazlarda görünen üye listesine eklenir.</p>
+      <div id="pane-reg" role="tabpanel" aria-labelledby="tab-reg" hidden>
         <form class="form" id="form-reg" novalidate>
           <div class="field">
             <label for="r-name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
             <input id="r-name" name="name" type="text" autocomplete="name" required aria-required="true" placeholder="ör. Emir Yıldız">
           </div>
-          <div class="form__row">
-            <div class="field">
-              <label for="r-cls">Sınıf</label>
-              <select id="r-cls" name="cls">
-                <option value="">Seçiniz</option>
-                <option>9-A</option><option>9-B</option><option>9-C</option>
-                <option>10-A</option><option>10-B</option><option>10-C</option>
-                <option>11-A</option><option>11-B</option><option>11-C</option>
-                <option>12-A</option><option>12-B</option><option>12-C</option>
-                <option>Veli / Misafir</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="r-no">Öğrenci No</label>
-              <input id="r-no" name="studentNo" type="text" inputmode="numeric" placeholder="ör. 1234">
+
+          <!-- Öğrenci alanları -->
+          <div id="reg-student-fields">
+            <div class="form__row">
+              <div class="field">
+                <label for="r-cls">Sınıf <span class="req" aria-hidden="true">*</span></label>
+                <select id="r-cls" name="cls" required aria-required="true">
+                  <option value="">Seçiniz</option>
+                  <option>9-A</option><option>9-B</option><option>9-C</option>
+                  <option>10-A</option><option>10-B</option><option>10-C</option>
+                  <option>11-A</option><option>11-B</option><option>11-C</option>
+                  <option>12-A</option><option>12-B</option><option>12-C</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="r-no">Öğrenci No</label>
+                <input id="r-no" name="studentNo" type="text" inputmode="numeric" placeholder="ör. 1234">
+              </div>
             </div>
           </div>
+
+          <!-- Öğretmen alanları -->
+          <div id="reg-teacher-fields" hidden>
+            <div class="form__row">
+              <div class="field">
+                <label for="r-branch">Branş <span class="req" aria-hidden="true">*</span></label>
+                <select id="r-branch" name="branch">
+                  <option value="">Seçiniz</option>
+                  <option>Matematik</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option>
+                  <option>Türk Dili ve Edebiyatı</option><option>Tarih</option><option>Coğrafya</option>
+                  <option>İngilizce</option><option>Almanca</option><option>Bilişim</option>
+                  <option>Beden Eğitimi</option><option>Din Kültürü</option><option>Rehberlik</option><option>Müdür / Müdür Yardımcısı</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="r-code">Öğretmen kodu <span class="req" aria-hidden="true">*</span></label>
+                <input id="r-code" name="code" type="password" autocomplete="off" placeholder="Okul yönetiminden alın">
+                <span class="field__hint">Yalnızca okul yönetiminin bildirdiği kodla öğretmen hesabı açılır.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="r-classes">Okuttuğunuz sınıflar</label>
+              <div class="chips" id="r-classes" role="group" aria-label="Okuttuğunuz sınıflar">
+                <button class="chip" type="button" data-g="9" aria-pressed="false">9. sınıf</button>
+                <button class="chip" type="button" data-g="10" aria-pressed="false">10. sınıf</button>
+                <button class="chip" type="button" data-g="11" aria-pressed="false">11. sınıf</button>
+                <button class="chip" type="button" data-g="12" aria-pressed="false">12. sınıf</button>
+              </div>
+            </div>
+          </div>
+
           <div class="form__row">
             <div class="field">
               <label for="r-mail">E-posta <span class="req" aria-hidden="true">*</span></label>
@@ -72,96 +162,183 @@
             </div>
           </div>
           <div class="form__row">
-            <div class="field">
+            <div class="field field--pass">
               <label for="r-pass">Şifre <span class="req" aria-hidden="true">*</span></label>
               <input id="r-pass" name="password" type="password" autocomplete="new-password" minlength="6" required aria-required="true" aria-describedby="r-pass-hint">
+              <button class="pass-toggle" type="button" data-for="r-pass" aria-label="Şifreyi göster">👁</button>
               <span class="field__hint" id="r-pass-hint">En az 6 karakter.</span>
             </div>
-            <div class="field">
+            <div class="field field--pass">
               <label for="r-pass2">Şifre (tekrar) <span class="req" aria-hidden="true">*</span></label>
               <input id="r-pass2" name="password2" type="password" autocomplete="new-password" minlength="6" required aria-required="true">
+              <button class="pass-toggle" type="button" data-for="r-pass2" aria-label="Şifreyi göster">👁</button>
             </div>
           </div>
           <div class="field field--check">
             <input id="r-consent" name="consent" type="checkbox" required aria-required="true">
-            <label for="r-consent"><a href="privacy.html">KVKK aydınlatma metnini</a> okudum; adım, sınıfım ve iletişim bilgilerimin üye listesinde görünmesini kabul ediyorum.</label>
+            <label for="r-consent"><a href="privacy.html">KVKK aydınlatma metnini</a> okudum; adım, sınıfım/branşım ve iletişim bilgilerimin üye listesinde görünmesini kabul ediyorum.</label>
           </div>
           <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
-          <button class="btn btn--primary btn--block" type="submit">Kayıt ol ve giriş yap</button>
-        </form>
-      </div>
-
-      <!-- GİRİŞ -->
-      <div id="pane-login" role="tabpanel" aria-labelledby="tab-login" hidden>
-        <h1 style="font-size:1.35rem">Giriş yap</h1>
-        <p class="text-muted" style="font-size:.9rem">Ad soyad ve şifrenizle giriş yapın.</p>
-        <form class="form" id="form-login" novalidate>
-          <div class="field">
-            <label for="l-name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
-            <input id="l-name" name="name" type="text" autocomplete="username" required aria-required="true" placeholder="Kayıt olurken yazdığınız isim">
-          </div>
-          <div class="field">
-            <label for="l-pass">Şifre <span class="req" aria-hidden="true">*</span></label>
-            <input id="l-pass" name="password" type="password" autocomplete="current-password" required aria-required="true">
-          </div>
-          <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
-          <button class="btn btn--primary btn--block" type="submit">Giriş yap</button>
+          <button class="btn btn--primary btn--block" type="submit" id="reg-submit">Öğrenci hesabı oluştur</button>
         </form>
       </div>
 
       <p class="form__note" style="margin-top:1rem">
         <strong>Gizlilik:</strong> şifreniz düz metin olarak saklanmaz (PBKDF2-SHA256).
-        Ad, sınıf ve iletişim bilgileriniz site yöneticilerinin görebildiği üye listesinde yer alır.
+        Ad, sınıf/branş ve iletişim bilgileriniz site yöneticilerinin görebildiği üye listesinde yer alır.
         · <a href="privacy.html">Gizlilik Politikası</a>
       </p>
     </div>
   </main>
 
+  <script src="assets/partials.js" onerror="void 0"></script>
   <script>
     (function () {
-      var next = new URLSearchParams(location.search).get("next") || "index.html";
-      if (Auth.current()) { location.replace(next); return; }
+      "use strict";
+      var params = new URLSearchParams(location.search);
+      var next = params.get("next") || "index.html";
+      var role = params.get("rol") === "ogretmen" ? "teacher" : "student";
 
-      var tabs = [document.getElementById("tab-reg"), document.getElementById("tab-login")];
-      var panes = [document.getElementById("pane-reg"), document.getElementById("pane-login")];
-      function select(i) {
-        tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); });
-        panes.forEach(function (p, k) { p.hidden = k !== i; });
-        var f = panes[i].querySelector("input"); if (f) f.focus();
+      var tabLogin = document.getElementById("tab-login");
+      var tabReg = document.getElementById("tab-reg");
+      var paneLogin = document.getElementById("pane-login");
+      var paneReg = document.getElementById("pane-reg");
+      var btnStudent = document.getElementById("role-student");
+      var btnTeacher = document.getElementById("role-teacher");
+      var formLogin = document.getElementById("form-login");
+      var formReg = document.getElementById("form-reg");
+
+      function teacherCode() {
+        return (window.THAL_CONFIG && (window.THAL_CONFIG.teacherCode || window.THAL_CONFIG.teacherPass)) || "ogretmen2026";
       }
-      tabs.forEach(function (t, i) { t.addEventListener("click", function () { select(i); }); });
-
       function status(form, msg, ok) {
         var el = form.querySelector(".form__status");
+        if (!el) return;
         el.setAttribute("data-state", ok ? "ok" : "error");
-        el.textContent = msg; el.focus && el.focus();
+        el.textContent = msg;
       }
 
-      document.getElementById("form-reg").addEventListener("submit", function (e) {
+      /* ---------- rol ---------- */
+      function setRole(r) {
+        role = r;
+        btnStudent.setAttribute("aria-pressed", r === "student" ? "true" : "false");
+        btnTeacher.setAttribute("aria-pressed", r === "teacher" ? "true" : "false");
+        document.getElementById("reg-student-fields").hidden = r !== "student";
+        document.getElementById("reg-teacher-fields").hidden = r !== "teacher";
+        document.getElementById("login-submit").textContent = r === "teacher" ? "Öğretmen girişi yap" : "Öğrenci girişi yap";
+        document.getElementById("reg-submit").textContent = r === "teacher" ? "Öğretmen hesabı oluştur" : "Öğrenci hesabı oluştur";
+        document.getElementById("login-note").textContent = r === "teacher"
+          ? "Öğretmen girişinde, kayıt olurken belirlediğiniz şifre kullanılır. Panel: ogretmen-panel.html"
+          : "Öğrenci girişinde, kayıt olurken belirlediğiniz şifre kullanılır.";
+      }
+      btnStudent.addEventListener("click", function () { setRole("student"); });
+      btnTeacher.addEventListener("click", function () { setRole("teacher"); });
+
+      /* ---------- sekmeler ---------- */
+      function select(i) {
+        var login = i === 0;
+        tabLogin.setAttribute("aria-selected", login ? "true" : "false");
+        tabReg.setAttribute("aria-selected", login ? "false" : "true");
+        paneLogin.hidden = !login;
+        paneReg.hidden = login;
+        var f = (login ? paneLogin : paneReg).querySelector("input:not([type=hidden])");
+        if (f) f.focus();
+      }
+      tabLogin.addEventListener("click", function () { select(0); });
+      tabReg.addEventListener("click", function () { select(1); });
+      tabLogin.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); select(1); tabReg.focus(); }
+      });
+      tabReg.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); select(0); tabLogin.focus(); }
+      });
+
+      /* ---------- şifre göster ---------- */
+      document.querySelectorAll(".pass-toggle").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var inp = document.getElementById(b.getAttribute("data-for"));
+          if (!inp) return;
+          var show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          b.textContent = show ? "🙈" : "👁";
+          b.setAttribute("aria-label", show ? "Şifreyi gizle" : "Şifreyi göster");
+        });
+      });
+
+      /* ---------- öğretmen sınıf seçimi ---------- */
+      var classChips = document.getElementById("r-classes");
+      classChips.addEventListener("click", function (e) {
+        var b = e.target.closest(".chip"); if (!b) return;
+        b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      });
+
+      /* ---------- giriş ---------- */
+      formLogin.addEventListener("submit", function (e) {
         e.preventDefault();
-        var f = e.target;
+        var name = formLogin.name.value.trim();
+        var pass = formLogin.password.value;
+        if (name.length < 3) return status(formLogin, "Adınızı ve soyadınızı yazın.", false);
+        if (pass.length < 1) return status(formLogin, "Şifrenizi yazın.", false);
+        status(formLogin, "Kontrol ediliyor…", true);
+        Auth.login(name, pass).then(function (r) {
+          if (!r.ok) return status(formLogin, r.msg, false);
+          var isTeacher = r.user.role === "teacher";
+          if (role === "teacher" && !isTeacher)
+            return status(formLogin, "Bu hesap öğrenci hesabı. Öğretmen girişi için önce öğretmen olarak kayıt olun.", false);
+          status(formLogin, "Hoş geldiniz " + r.user.name + "! Yönlendiriliyorsunuz…", true);
+          var target = isTeacher ? (params.get("next") || "ogretmen-panel.html") : next;
+          setTimeout(function () { location.replace(target); }, 450);
+        }).catch(function () {
+          status(formLogin, "Giriş yapılamadı. İnternetinizi kontrol edip tekrar deneyin.", false);
+        });
+      });
+
+      /* ---------- kayıt ---------- */
+      formReg.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = formReg;
         if (!f.consent.checked) return status(f, "Devam etmek için KVKK metnini kabul edin.", false);
+
+        if (role === "teacher") {
+          if (!f.branch.value) return status(f, "Branşınızı seçin.", false);
+          if (!f.code.value) return status(f, "Öğretmen kodunu girin.", false);
+          if (f.code.value.trim() !== teacherCode()) return status(f, "Öğretmen kodu hatalı. Okul yönetiminden alabilirsiniz.", false);
+        } else {
+          if (!f.cls.value) return status(f, "Sınıfınızı seçin.", false);
+        }
+
         status(f, "Kaydediliyor…", true);
+        var classes = Array.prototype.slice.call(classChips.querySelectorAll('.chip[aria-pressed="true"]'))
+          .map(function (c) { return c.getAttribute("data-g"); });
+
         Auth.register({
-          name: f.name.value, email: f.email.value, password: f.password.value,
-          password2: f.password2.value, phone: f.phone.value, studentNo: f.studentNo.value, cls: f.cls.value
+          name: f.name.value,
+          email: f.email.value,
+          password: f.password.value,
+          password2: f.password2.value,
+          phone: f.phone.value,
+          studentNo: role === "student" ? f.studentNo.value : "",
+          cls: role === "student" ? f.cls.value : "",
+          branch: role === "teacher" ? f.branch.value : "",
+          classes: role === "teacher" ? classes : [],
+          role: role
         }).then(function (r) {
           if (!r.ok) return status(f, r.msg, false);
           status(f, "Hoş geldiniz " + r.user.name + "! Yönlendiriliyorsunuz…", true);
-          setTimeout(function () { location.replace(next); }, 600);
+          var target = role === "teacher" ? (params.get("next") || "ogretmen-panel.html") : next;
+          setTimeout(function () { location.replace(target); }, 600);
+        }).catch(function () {
+          status(f, "Kayıt yapılamadı. İnternetinizi kontrol edip tekrar deneyin.", false);
         });
       });
 
-      document.getElementById("form-login").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var f = e.target;
-        status(f, "Kontrol ediliyor…", true);
-        Auth.login(f.name.value, f.password.value).then(function (r) {
-          if (!r.ok) return status(f, r.msg, false);
-          status(f, "Giriş başarılı. Yönlendiriliyorsunuz…", true);
-          setTimeout(function () { location.replace(next); }, 400);
-        });
-      });
+      /* ---------- başlangıç ---------- */
+      setRole(role);
+      if (params.get("kayit") === "1" || params.get("rol")) select(1);
+      if (Auth.current()) {
+        var u = Auth.current();
+        location.replace(u.role === "teacher" ? (params.get("next") || "ogretmen-panel.html") : next);
+      }
     })();
   </script>
 </body>
