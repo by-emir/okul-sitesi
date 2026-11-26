@@ -1,0 +1,16 @@
+{
+  "note": "Menü okul yönetimi tarafından haftalık güncellenir. Öğle arası 12:00–12:40.",
+  "weeks": [
+    {
+      "week": "2026-11-23",
+      "label": "23–27 Kasım 2026",
+      "days": [
+        { "d": "Pazartesi", "soup": "Mercimek çorbası", "main": "Tavuk sote", "side": "Pirinç pilavı", "extra": "Mevsim salata", "dessert": "Sütlaç" },
+        { "d": "Salı", "soup": "Domates çorbası", "main": "Karnıyarık", "side": "Bulgur pilavı", "extra": "Cacık", "dessert": "Meyve" },
+        { "d": "Çarşamba", "soup": "Ezogelin çorbası", "main": "Kuru fasulye", "side": "Pilav", "extra": "Turşu", "dessert": "Kemalpaşa" },
+        { "d": "Perşembe", "soup": "Yayla çorbası", "main": "İzmir köfte", "side": "Makarna", "extra": "Yeşil salata", "dessert": "Muhallebi" },
+        { "d": "Cuma", "soup": "Tarhana çorbası", "main": "Balık buğulama", "side": "Bulgur pilavı", "extra": "Roka salatası", "dessert": "Helva" }
+      ]
+    }
+  ]
+}
