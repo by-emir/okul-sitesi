@@ -24,7 +24,9 @@
     ["sinav-takvimi.html", "Sınavlar"],
     ["yemekhane.html", "Yemekhane"],
     ["kulupler.html", "Kulüpler"],
-    ["mesajlar.html", "Mesajlar"],
+    ["odevler.html", "Ödevler"],
+    ["notlarim.html", "Notlarım"],
+    ["mesajlar.html", "Sohbet"],
     ["gallery.html", "Galeri"],
     ["contact.html", "İletişim"]
   ];
