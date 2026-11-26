@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesajlar — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="description" content="Okul panosu ve sınıf odaları: öğrenciler ve öğretmenler mesaj paylaşır.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="THAL">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/stats.js"></script>
+  <script src="assets/auth.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="Mesajlar">
+  <div id="site-header"></div>
+  <main id="main">
+
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Mesajlar</li></ol></nav>
+        <h1>Mesajlar</h1>
+        <p>Okul panosu ve sınıf odaları. Yalnızca siteye üye olanlar yazabilir; yönetici mesajları silebilir.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Oda seçimi" id="room-chips">
+            <button class="chip" type="button" data-room="okul" aria-pressed="true">🏫 Okul panosu</button>
+            <button class="chip" type="button" data-room="9" aria-pressed="false">9. sınıf</button>
+            <button class="chip" type="button" data-room="10" aria-pressed="false">10. sınıf</button>
+            <button class="chip" type="button" data-room="11" aria-pressed="false">11. sınıf</button>
+            <button class="chip" type="button" data-room="12" aria-pressed="false">12. sınıf</button>
+          </div>
+        </div>
+        <div class="aside-card" style="max-width:760px">
+          <div id="msg-list" class="msg-list" aria-live="polite"><p class="text-muted">Mesajlar yükleniyor…</p></div>
+          <form class="form" id="form-msg" style="margin-top:1rem">
+            <div class="field">
+              <label for="m-text" class="visually-hidden">Mesajınız</label>
+              <textarea id="m-text" name="text" rows="3" maxlength="500" placeholder="Mesajınızı yazın… (en fazla 500 karakter)" required></textarea>
+            </div>
+            <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+            <button class="btn btn--primary" type="submit">Gönder</button>
+          </form>
+        </div>
+        <p class="form__note" style="margin-top:1rem;max-width:760px">
+          Mesajlar bu tarayıcıda saklanır. Tüm cihazlarda ortak olması için Firebase bağlanmalıdır.
+          Kişisel veri (telefon, adres, TC) paylaşmayın; küfür ve kişisel saldırı yasaktır.
+        </p>
+      </div>
+    </section>
+    <script>
+      (function () {
+        var KEY = "thal-msg-v1";
+        var room = "okul";
+        function all() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+        function save(a) { localStorage.setItem(KEY, JSON.stringify(a)); }
+        function esc(s) { return Okul.esc(s); }
+        function render() {
+          var list = all().filter(function (m) { return m.room === room; });
+          var box = document.getElementById("msg-list");
+          box.innerHTML = list.length
+            ? list.map(function (m) {
+                return '<div class="msg"><div class="msg__head"><strong>' + esc(m.name) + '</strong><span>' +
+                  new Date(m.at).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + "</span></div><p>" + esc(m.text) + "</p></div>";
+              }).join("")
+            : '<p class="empty-state">Bu odada henüz mesaj yok. İlk mesajı siz yazın.</p>';
+          box.scrollTop = box.scrollHeight;
+        }
+        document.getElementById("room-chips").addEventListener("click", function (e) {
+          var b = e.target.closest(".chip"); if (!b) return;
+          room = b.getAttribute("data-room");
+          this.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          render();
+        });
+        document.getElementById("form-msg").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var st = this.querySelector(".form__status");
+          var t = this.text.value.trim();
+          if (t.length < 2) { st.setAttribute("data-state","error"); st.textContent = "Mesaj çok kısa."; return; }
+          var u = Auth.current();
+          var a = all();
+          a.push({ room: room, name: (u && u.name) || "Misafir", text: t, at: Date.now() });
+          save(a);
+          this.text.value = "";
+          st.setAttribute("data-state","ok"); st.textContent = "Gönderildi.";
+          render();
+        });
+        render();
+      })();
+    </script>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+</body>
+</html>
