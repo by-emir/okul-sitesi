@@ -203,3 +203,35 @@ html[data-theme="dark"] .stats__num { color: #cfe0f5; }
 html[data-theme="dark"] .stats__lbl { color: #9aa9bd; }
 html[data-theme="dark"] .stats__item { background: var(--surface); }
 html[data-theme="dark"] .section--tint { background: #1c2431; }
+
+/* ---------- Öğretmen paneli / ödev / not ---------- */
+.tag--gold { background: var(--gold-100); color: var(--gold-600); }
+.btn--sm { padding: .35rem .7rem; font-size: .82rem; }
+.mini-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .9rem; }
+.mini-list > li { padding: .55rem .75rem; background: #f7f9fc; border: 1px solid var(--line); border-radius: 10px; }
+.mini-list > li.text-muted { background: transparent; border: 0; padding-left: 0; }
+html[data-theme="dark"] .mini-list > li { background: #202836; }
+
+/* Ödev kartları */
+.hw-card { border-left: 4px solid var(--gold-500); }
+.hw-card--overdue { border-left-color: var(--err, #b42318); }
+.hw-card__meta { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; font-size: .78rem; color: var(--ink-500); margin-bottom: .4rem; }
+.hw-card__due { font-weight: 700; }
+.hw-card--soon .hw-card__due { color: var(--err, #b42318); }
+
+/* Not tablosu renkleri */
+.grade-pill { display: inline-block; min-width: 2.4rem; text-align: center; padding: .15rem .5rem; border-radius: 8px; font-weight: 700; font-size: .85rem; }
+.grade-pill--high { background: #e4f4ec; color: #1d7a4f; }
+.grade-pill--mid { background: var(--gold-100); color: var(--gold-600); }
+.grade-pill--low { background: #fdecea; color: #b42318; }
+
+/* Sohbet: sınıf odası başlığı */
+.room-title { font-size: 1rem; margin: 0 0 .6rem; }
+.msg--mine { background: var(--gold-50, #fbf3dd); border-color: var(--gold-200, #e8d9a8); }
+html[data-theme="dark"] .msg--mine { background: #2a2b21; }
+
+/* Öğrenci "Ödevlerim / Notlarım" özet kutuları */
+.summary-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.summary-box { background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; }
+.summary-box h3 { margin: 0 0 .5rem; font-size: .95rem; }
+.summary-box ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; }
