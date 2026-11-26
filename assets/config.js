@@ -24,8 +24,9 @@ window.THAL_CONFIG = {
 window.THAL_CONFIG.adminPass = "thal2026";
 
 window.THAL_CONFIG.ai = {
-  enabled: false,
-  endpoint: "https://api.openai.com/v1/chat/completions",
-  model: "gpt-4o-mini",
-  key: "BURAYA_AI_ANAHTARI"
+  provider: "gemini",                       // "gemini" | "openai"
+  enabled: false,                            // true yapınca Emir Gemini ile yanıtlar
+  endpoint: "https://generativelanguage.googleapis.com/v1beta/models/",
+  model: "gemini-2.0-flash",                 // hızlı ve ucuz; "gemini-1.5-flash" da olur
+  key: "BURAYA_GEMINI_API_ANAHTARI"          // aistudio.google.com → Get API key
 };
