@@ -66,8 +66,8 @@
     input.value = "";
     var thinking = addMsg('<p class="chat__typing">Okul bilgileri kontrol ediliyor…</p>', "bot");
     OkulAI.ask(q).then(function (r) {
-      // İnternet varsa cevap bulutta doğal cümleye çevrilir (hızlı); yoksa bilgi tabanı cevabı
-      if (r.kind === "answer" && OkulAI.aiReady()) {
+      // İnternet + anahtar varsa Emir Gemini ile yanıtlar; yoksa bilgi tabanı (anında)
+      if (OkulAI.aiReady()) {
         return OkulAI.askWithModel(q).then(function (r2) { return r2 || r; });
       }
       return r;
@@ -95,6 +95,7 @@
     if (!started) {
       started = true;
       (window.__aiReady || OkulAI.init()).then(function () {
+        if (window.OkulVeri) OkulVeri.knowledge().then(function (t) { OkulAI.addKnowledge(t); });
         var picks = ["Kayıt ne zaman?", "Ders programı", "Hangi belgeler gerekli?", "Sınav takvimi", "Burs var mı?", "Okul kaçta başlıyor?", "İletişim"];
         picks.forEach(function (p) {
           var b = document.createElement("button");
