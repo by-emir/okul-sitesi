@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Öğretmen Paneli — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/depo.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="ogretmen-panel.html">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Öğretmen Paneli</li></ol>
+        </nav>
+        <h1>Öğretmen paneli</h1>
+        <p>Not, ödev, materyal ve duyuru girişi; sınıf ve okul sohbetleri tek yerde.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <!-- GİRİŞ -->
+        <div class="aside-card" id="lock" style="max-width:520px">
+          <h2>Öğretmen girişi</h2>
+          <form class="form" id="form-teacher" novalidate>
+            <div class="field">
+              <label for="t-name">Ad Soyad</label>
+              <input id="t-name" name="name" type="text" autocomplete="name" placeholder="ör. Ahmet KARACAN" required>
+            </div>
+            <div class="field">
+              <label for="t-pass">Öğretmen şifresi</label>
+              <input id="t-pass" name="pass" type="password" autocomplete="current-password" required>
+              <span class="field__hint">Şifre <code>assets/config.js</code> → <code>teacherPass</code></span>
+            </div>
+            <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+            <button class="btn btn--primary" type="submit">Giriş yap</button>
+          </form>
+        </div>
+
+        <!-- PANEL -->
+        <div id="panel" hidden>
+          <div class="toolbar" style="justify-content:space-between;align-items:center">
+            <p class="text-muted" style="margin:0;font-size:.9rem">Giriş: <strong id="who"></strong> · <span id="mode"></span></p>
+            <button class="btn btn--ghost" type="button" id="logout">Çıkış</button>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Öğretmen işlemleri">
+            <button class="tab" role="tab" id="t-grade" aria-selected="true" aria-controls="p-grade">Not gir</button>
+            <button class="tab" role="tab" id="t-homework" aria-selected="false" aria-controls="p-homework">Ödev</button>
+            <button class="tab" role="tab" id="t-material" aria-selected="false" aria-controls="p-material">Materyal</button>
+            <button class="tab" role="tab" id="t-news" aria-selected="false" aria-controls="p-news">Duyuru</button>
+            <button class="tab" role="tab" id="t-msg" aria-selected="false" aria-controls="p-msg">Sohbet</button>
+            <button class="tab" role="tab" id="t-list" aria-selected="false" aria-controls="p-list">Girilenler</button>
+          </div>
+
+          <!-- NOT -->
+          <div id="p-grade" role="tabpanel" aria-labelledby="t-grade">
+            <div class="grid grid--2">
+              <div class="aside-card">
+                <h2>Not girişi</h2>
+                <form class="form" id="form-grade" novalidate>
+                  <div class="form__row">
+                    <div class="field">
+                      <label for="g-student">Öğrenci <span class="req">*</span></label>
+                      <select id="g-student" name="student" required></select>
+                      <span class="field__hint">Liste, siteye kayıtlı üyelerden gelir.</span>
+                    </div>
+                    <div class="field">
+                      <label for="g-course">Ders <span class="req">*</span></label>
+                      <select id="g-course" name="course" required>
+                        <option>Matematik</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option>
+                        <option>Türk Dili ve Edebiyatı</option><option>Tarih</option><option>Coğrafya</option>
+                        <option>İngilizce</option><option>Almanca</option><option>Bilişim</option><option>Beden Eğitimi</option><option>Din Kültürü</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form__row">
+                    <div class="field">
+                      <label for="g-type">Sınav türü</label>
+                      <select id="g-type" name="type">
+                        <option>1. Yazılı</option><option>2. Yazılı</option><option>3. Yazılı</option><option>Sözlü</option><option>Proje</option><option>Deneme</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="g-score">Puan (0–100) <span class="req">*</span></label>
+                      <input id="g-score" name="score" type="number" min="0" max="100" step="0.5" required>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="g-note">Not / açıklama</label>
+                    <input id="g-note" name="note" type="text" maxlength="120" placeholder="isteğe bağlı">
+                  </div>
+                  <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+                  <button class="btn btn--primary" type="submit">Notu kaydet</button>
+                </form>
+              </div>
+              <div class="aside-card">
+                <h2>Son girilen notlar</h2>
+                <ul id="grade-recent" class="mini-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- ÖDEV -->
+          <div id="p-homework" role="tabpanel" aria-labelledby="t-homework" hidden>
+            <div class="grid grid--2">
+              <div class="aside-card">
+                <h2>Ödev ver</h2>
+                <form class="form" id="form-hw" novalidate>
+                  <div class="field">
+                    <label for="h-title">Başlık <span class="req">*</span></label>
+                    <input id="h-title" name="title" type="text" required placeholder="ör. Türev — 40 soru">
+                  </div>
+                  <div class="form__row">
+                    <div class="field">
+                      <label for="h-course">Ders</label>
+                      <select id="h-course" name="course">
+                        <option>Matematik</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option>
+                        <option>Türk Dili ve Edebiyatı</option><option>Tarih</option><option>Coğrafya</option>
+                        <option>İngilizce</option><option>Almanca</option><option>Bilişim</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="h-grade">Sınıf</label>
+                      <select id="h-grade" name="grade">
+                        <option value="9">9. sınıf</option><option value="10">10. sınıf</option>
+                        <option value="11" selected>11. sınıf</option><option value="12">12. sınıf</option>
+                        <option value="">Tüm okul</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="h-due">Teslim tarihi <span class="req">*</span></label>
+                    <input id="h-due" name="due" type="date" required>
+                  </div>
+                  <div class="field">
+                    <label for="h-desc">Açıklama</label>
+                    <textarea id="h-desc" name="desc" rows="3" maxlength="600" placeholder="Neyin yapılacağı, kaynak, sayfa numarası…"></textarea>
+                  </div>
+                  <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+                  <button class="btn btn--primary" type="submit">Ödevi yayımla</button>
+                </form>
+              </div>
+              <div class="aside-card">
+                <h2>Yaklaşan ödevler</h2>
+                <ul id="hw-recent" class="mini-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- MATERYAL -->
+          <div id="p-material" role="tabpanel" aria-labelledby="t-material" hidden>
+            <div class="grid grid--2">
+              <div class="aside-card">
+                <h2>Ders materyali ekle</h2>
+                <form class="form" id="form-mat" novalidate>
+                  <div class="field">
+                    <label for="m-title">Başlık <span class="req">*</span></label>
+                    <input id="m-title" name="title" type="text" required placeholder="ör. Fizik 11 — Newton yasaları özeti">
+                  </div>
+                  <div class="form__row">
+                    <div class="field">
+                      <label for="m-course">Ders</label>
+                      <select id="m-course" name="course">
+                        <option>Matematik</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option>
+                        <option>Türk Dili ve Edebiyatı</option><option>Tarih</option><option>Coğrafya</option>
+                        <option>İngilizce</option><option>Almanca</option><option>Bilişim</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="m-grade">Sınıf</label>
+                      <select id="m-grade" name="grade">
+                        <option value="9">9. sınıf</option><option value="10">10. sınıf</option>
+                        <option value="11" selected>11. sınıf</option><option value="12">12. sınıf</option>
+                        <option value="">Tüm okul</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="m-kind">Tür</label>
+                    <select id="m-kind" name="kind">
+                      <option>PDF / dosya bağlantısı</option><option>Konu anlatımı (metin)</option><option>Video bağlantısı</option><option>Faydalı site</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="m-url">Bağlantı (isteğe bağlı)</label>
+                    <input id="m-url" name="url" type="url" placeholder="https://…">
+                  </div>
+                  <div class="field">
+                    <label for="m-desc">Açıklama</label>
+                    <textarea id="m-desc" name="desc" rows="3" maxlength="800"></textarea>
+                  </div>
+                  <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+                  <button class="btn btn--primary" type="submit">Materyali ekle</button>
+                </form>
+              </div>
+              <div class="aside-card">
+                <h2>Eklenen materyaller</h2>
+                <ul id="mat-recent" class="mini-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- DUYURU -->
+          <div id="p-news" role="tabpanel" aria-labelledby="t-news" hidden>
+            <div class="grid grid--2">
+              <div class="aside-card">
+                <h2>Duyuru yayımla</h2>
+                <form class="form" id="form-news" novalidate>
+                  <div class="field">
+                    <label for="n-title">Başlık <span class="req">*</span></label>
+                    <input id="n-title" name="title" type="text" required>
+                  </div>
+                  <div class="form__row">
+                    <div class="field">
+                      <label for="n-cat">Kategori</label>
+                      <select id="n-cat" name="category">
+                        <option>Duyurular</option><option>Sınavlar</option><option>Etkinlikler</option><option>Akademik</option><option>Spor</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="n-date">Tarih</label>
+                      <input id="n-date" name="date" type="date">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="n-excerpt">Özet <span class="req">*</span></label>
+                    <input id="n-excerpt" name="excerpt" type="text" required maxlength="160">
+                  </div>
+                  <div class="field">
+                    <label for="n-body">Metin</label>
+                    <textarea id="n-body" name="body" rows="4" placeholder="Paragrafları boş satırla ayırın"></textarea>
+                  </div>
+                  <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+                  <button class="btn btn--primary" type="submit">Duyuruyu yayımla</button>
+                </form>
+              </div>
+              <div class="aside-card">
+                <h2>Bu tarayıcıda yayımlananlar</h2>
+                <ul id="news-list" class="mini-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOHBET -->
+          <div id="p-msg" role="tabpanel" aria-labelledby="t-msg" hidden>
+            <div class="aside-card">
+              <h2>Sohbet odaları</h2>
+              <div class="chips" role="group" aria-label="Oda seçimi" id="room-chips" style="margin-bottom:1rem"></div>
+              <div id="msg-list" class="msg-list" aria-live="polite"><p class="text-muted">Mesajlar yükleniyor…</p></div>
+              <form class="form" id="form-msg" style="margin-top:1rem">
+                <div class="field">
+                  <label for="msg-text" class="visually-hidden">Mesajınız</label>
+                  <textarea id="msg-text" name="text" rows="3" maxlength="800" placeholder="Mesajınızı yazın… (en fazla 800 karakter)" required></textarea>
+                </div>
+                <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+                <button class="btn btn--primary" type="submit">Gönder</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- GİRİLENLER -->
+          <div id="p-list" role="tabpanel" aria-labelledby="t-list" hidden>
+            <div class="aside-card">
+              <h2>Girilen notlar</h2>
+              <div class="table-wrap">
+                <table>
+                  <caption>Öğretmen tarafından girilen notlar</caption>
+                  <thead><tr><th>Öğrenci</th><th>Ders</th><th>Tür</th><th>Puan</th><th>Tarih</th><th>İşlem</th></tr></thead>
+                  <tbody id="all-grades"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="aside-card" style="margin-top:1rem">
+              <h2>Ödevler</h2>
+              <div class="table-wrap">
+                <table>
+                  <caption>Verilen ödevler</caption>
+                  <thead><tr><th>Başlık</th><th>Ders</th><th>Sınıf</th><th>Teslim</th><th>İşlem</th></tr></thead>
+                  <tbody id="all-hw"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai-key.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+    (function () {
+      var TKEY = "thal-teacher-v1";
+      var me = null;
+      var room = "okul";
+      function esc(s) { return Okul.esc(String(s == null ? "" : s)); }
+      function status(form, state, msg) {
+        var el = form.querySelector(".form__status");
+        if (!el) return;
+        el.setAttribute("data-state", state); el.textContent = msg;
+      }
+      function fmt(ts) { return new Date(ts).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+      function fmtDay(d) {
+        if (!d) return "—";
+        var t = new Date(d + "T00:00:00");
+        return t.toLocaleDateString("tr-TR", { day: "2-digit", month: "long" });
+      }
+      function teacherPass() { return (window.THAL_CONFIG && window.THAL_CONFIG.teacherPass) || "ogretmen2026"; }
+
+      /* ---------- sekmeler ---------- */
+      function show(id) {
+        document.querySelectorAll(".tab").forEach(function (t) {
+          var on = t.getAttribute("aria-controls") === id;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !on;
+        });
+        if (id === "p-list") renderAll();
+        if (id === "p-msg") renderMsg();
+      }
+      document.querySelector(".tabs").addEventListener("click", function (e) {
+        var t = e.target.closest(".tab"); if (!t) return;
+        show(t.getAttribute("aria-controls"));
+      });
+      document.querySelector(".tabs").addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+        var i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus(); show(n.getAttribute("aria-controls"));
+      });
+
+      /* ---------- giriş ---------- */
+      function open() {
+        document.getElementById("lock").hidden = true;
+        document.getElementById("panel").hidden = false;
+        document.getElementById("who").textContent = me.name;
+        document.getElementById("mode").textContent = Depo.isCloud() ? "bulut (tüm cihazlarda ortak)" : "yerel mod (yalnızca bu tarayıcı)";
+        loadStudents();
+        renderRecent();
+        renderRooms();
+      }
+      document.getElementById("form-teacher").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = this.name.value.trim();
+        if (name.length < 5) return status(this, "error", "Adınızı ve soyadınızı yazın.");
+        if (this.pass.value !== teacherPass()) return status(this, "error", "Öğretmen şifresi hatalı.");
+        me = { name: name.toLocaleUpperCase("tr-TR"), role: "teacher" };
+        localStorage.setItem(TKEY, JSON.stringify(me));
+        status(this, "ok", "Giriş yapıldı.");
+        open();
+      });
+      document.getElementById("logout").addEventListener("click", function () {
+        localStorage.removeItem(TKEY);
+        location.reload();
+      });
+
+      /* ---------- öğrenci listesi ---------- */
+      function loadStudents() {
+        var sel = document.getElementById("g-student");
+        Auth.list().then(function (arr) {
+          if (!arr.length) {
+            sel.innerHTML = '<option value="">(Kayıtlı öğrenci yok — önce giris.html üzerinden üye olunmalı)</option>';
+            return;
+          }
+          sel.innerHTML = arr.map(function (u) {
+            return '<option value="' + esc(u.name) + '">' + esc(u.name) + (u.cls ? " · " + esc(u.cls) : "") + "</option>";
+          }).join("");
+        });
+      }
+
+      /* ---------- NOT ---------- */
+      document.getElementById("form-grade").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = this;
+        var student = f.student.value, course = f.course.value, score = Number(f.score.value);
+        if (!student) return status(f, "error", "Önce siteye kayıtlı bir öğrenci olmalı.");
+        if (isNaN(score) || score < 0 || score > 100) return status(f, "error", "Puan 0 ile 100 arasında olmalı.");
+        Depo.add("grades", {
+          student: student, course: course, type: f.type.value, score: score,
+          note: f.note.value.trim(), teacher: me.name
+        }).then(function () {
+          status(f, "ok", student + " için " + course + " notu kaydedildi: " + score);
+          f.score.value = ""; f.note.value = "";
+          renderRecent(); renderAll();
+        });
+      });
+
+      /* ---------- ÖDEV ---------- */
+      document.getElementById("form-hw").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = this;
+        if (f.title.value.trim().length < 3) return status(f, "error", "Ödev başlığı çok kısa.");
+        if (!f.due.value) return status(f, "error", "Teslim tarihi seçin.");
+        Depo.add("homework", {
+          title: f.title.value.trim(), course: f.course.value, grade: f.grade.value,
+          due: f.due.value, desc: f.desc.value.trim(), teacher: me.name
+        }).then(function () {
+          status(f, "ok", "Ödev yayımlandı. Öğrenciler Ödevler sayfasında görecek.");
+          f.title.value = ""; f.desc.value = "";
+          renderRecent(); renderAll();
+        });
+      });
+
+      /* ---------- MATERYAL ---------- */
+      document.getElementById("form-mat").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = this;
+        if (f.title.value.trim().length < 3) return status(f, "error", "Başlık çok kısa.");
+        Depo.add("materials", {
+          title: f.title.value.trim(), course: f.course.value, grade: f.grade.value,
+          kind: f.kind.value, url: f.url.value.trim(), desc: f.desc.value.trim(), teacher: me.name
+        }).then(function () {
+          status(f, "ok", "Materyal eklendi.");
+          f.title.value = ""; f.url.value = ""; f.desc.value = "";
+          renderRecent();
+        });
+      });
+
+      /* ---------- DUYURU ---------- */
+      document.getElementById("form-news").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = this;
+        if (f.title.value.trim().length < 3) return status(f, "error", "Başlık çok kısa.");
+        if (f.excerpt.value.trim().length < 5) return status(f, "error", "Özet çok kısa.");
+        NewsStore.add({
+          title: f.title.value.trim(),
+          category: f.category.value,
+          date: f.date.value || new Date().toISOString().slice(0, 10),
+          excerpt: f.excerpt.value.trim(),
+          body: f.body.value.trim(),
+          author: me.name
+        });
+        status(f, "ok", "Duyuru yayımlandı (bu tarayıcıda). Kalıcı yayın için yönetici paneli kullanılabilir.");
+        f.title.value = ""; f.excerpt.value = ""; f.body.value = "";
+        renderRecent();
+      });
+
+      /* ---------- SOHBET ---------- */
+      function renderRooms() {
+        var rooms = Depo.roomsFor(me);
+        var box = document.getElementById("room-chips");
+        box.innerHTML = rooms.map(function (r) {
+          return '<button class="chip" type="button" data-room="' + esc(r.id) + '" aria-pressed="' + (r.id === room ? "true" : "false") + '">' + r.icon + " " + esc(r.name) + "</button>";
+        }).join("");
+        box.onclick = function (e) {
+          var b = e.target.closest(".chip"); if (!b) return;
+          room = b.getAttribute("data-room");
+          box.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          renderMsg();
+        };
+      }
+      function renderMsg() {
+        var box = document.getElementById("msg-list");
+        Depo.messages(room).then(function (list) {
+          box.innerHTML = list.length
+            ? list.map(function (m) {
+                return '<div class="msg"><div class="msg__head"><strong>' + esc(m.name) +
+                  (m.role === "teacher" ? ' <span class="tag tag--gold">öğretmen</span>' : "") +
+                  '</strong><span>' + fmt(m.at) + "</span></div><p>" + esc(m.text) + "</p></div>";
+              }).join("")
+            : '<p class="empty-state">Bu odada henüz mesaj yok.</p>';
+          box.scrollTop = box.scrollHeight;
+        });
+      }
+      document.getElementById("form-msg").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = this;
+        var t = f.text.value.trim();
+        if (t.length < 1) return status(f, "error", "Mesaj boş olamaz.");
+        Depo.send(room, t, me).then(function (r) {
+          if (!r.ok) return status(f, "error", r.msg);
+          f.text.value = "";
+          status(f, "ok", "Gönderildi.");
+          renderMsg();
+        });
+      });
+
+      /* ---------- LİSTELER ---------- */
+      function renderRecent() {
+        Depo.list("grades").then(function (a) {
+          var el = document.getElementById("grade-recent");
+          el.innerHTML = a.length ? a.slice(0, 6).map(function (g) {
+            return "<li><strong>" + esc(g.student) + "</strong> — " + esc(g.course) + " " + esc(g.type) +
+              " <span class=\"tag tag--gold\">" + esc(g.score) + "</span></li>";
+          }).join("") : '<li class="text-muted">Henüz not girilmedi.</li>';
+        });
+        Depo.list("homework").then(function (a) {
+          var el = document.getElementById("hw-recent");
+          var today = new Date().toISOString().slice(0, 10);
+          var up = a.filter(function (h) { return h.due >= today; }).sort(function (x, y) { return String(x.due).localeCompare(String(y.due)); });
+          el.innerHTML = up.length ? up.slice(0, 6).map(function (h) {
+            return "<li><strong>" + esc(h.title) + "</strong> · " + esc(h.course) + " · " + (h.grade ? esc(h.grade) + ". sınıf" : "tüm okul") +
+              " · teslim " + fmtDay(h.due) + "</li>";
+          }).join("") : '<li class="text-muted">Yaklaşan ödev yok.</li>';
+        });
+        Depo.list("materials").then(function (a) {
+          var el = document.getElementById("mat-recent");
+          el.innerHTML = a.length ? a.slice(0, 6).map(function (m) {
+            return "<li><strong>" + esc(m.title) + "</strong> · " + esc(m.course) + " · " + esc(m.kind) + "</li>";
+          }).join("") : '<li class="text-muted">Henüz materyal eklenmedi.</li>';
+        });
+        var nl = document.getElementById("news-list");
+        var news = NewsStore.all();
+        nl.innerHTML = news.length ? news.slice(0, 6).map(function (n) {
+          return "<li><strong>" + esc(n.title) + "</strong> · " + esc(n.category) + " · " + esc(n.date) + "</li>";
+        }).join("") : '<li class="text-muted">Henüz duyuru yok.</li>';
+      }
+
+      function renderAll() {
+        Depo.list("grades").then(function (a) {
+          var tb = document.getElementById("all-grades");
+          tb.innerHTML = a.length ? a.map(function (g) {
+            return "<tr><td>" + esc(g.student) + "</td><td>" + esc(g.course) + "</td><td>" + esc(g.type) +
+              "</td><td><strong>" + esc(g.score) + "</strong></td><td>" + fmt(g.at) +
+              '</td><td><button class="btn btn--ghost btn--sm" data-del="grades" data-id="' + esc(g.id) + '">Sil</button></td></tr>';
+          }).join("") : '<tr><td colspan="6" class="text-muted">Kayıt yok.</td></tr>';
+        });
+        Depo.list("homework").then(function (a) {
+          var tb = document.getElementById("all-hw");
+          tb.innerHTML = a.length ? a.map(function (h) {
+            return "<tr><td>" + esc(h.title) + "</td><td>" + esc(h.course) + "</td><td>" + (h.grade ? esc(h.grade) + ". sınıf" : "tüm okul") +
+              "</td><td>" + fmtDay(h.due) +
+              '</td><td><button class="btn btn--ghost btn--sm" data-del="homework" data-id="' + esc(h.id) + '">Sil</button></td></tr>';
+          }).join("") : '<tr><td colspan="5" class="text-muted">Ödev yok.</td></tr>';
+        });
+      }
+      document.getElementById("p-list").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-del]"); if (!b) return;
+        Depo.remove(b.getAttribute("data-del"), b.getAttribute("data-id")).then(function () { renderAll(); renderRecent(); });
+      });
+
+      /* ---------- başlangıç ---------- */
+      try { me = JSON.parse(localStorage.getItem(TKEY)); } catch (err) { me = null; }
+      if (me && me.name) open();
+    })();
+  </script>
+</body>
+</html>
