@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yönetici Paneli — Türkan Halit Aykılıç Fen Lisesi</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/auth.js"></script>
+  <script src="assets/stats.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/touch.css">
+</head>
+<body data-page="admin.html">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb"><li><a href="index.html">Ana Sayfa</a></li><li aria-current="page">Yönetici Paneli</li></ol>
+        </nav>
+        <h1>Yönetici paneli</h1>
+        <p>Duyuru, üye, galeri, randevu ve site istatistikleri tek yerde.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="aside-card" id="lock" style="max-width:480px">
+          <h2>Yönetici girişi</h2>
+          <form class="form" id="form-admin" novalidate>
+            <div class="field">
+              <label for="admin-pass">Yönetici şifresi</label>
+              <input id="admin-pass" name="pass" type="password" autocomplete="current-password">
+              <span class="field__hint">Şifre <code>assets/config.js</code> → <code>adminPass</code></span>
+            </div>
+            <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+            <button class="btn btn--primary" type="submit">Giriş</button>
+          </form>
+        </div>
+
+        <div id="panel" hidden>
+          <div class="tabs" role="tablist" aria-label="Yönetim bölümleri">
+            <button class="tab" role="tab" id="t-news" aria-selected="true" aria-controls="p-news">Duyurular</button>
+            <button class="tab" role="tab" id="t-members" aria-selected="false" aria-controls="p-members">Üyeler</button>
+            <button class="tab" role="tab" id="t-appoint" aria-selected="false" aria-controls="p-appoint">Randevular</button>
+            <button class="tab" role="tab" id="t-stats" aria-selected="false" aria-controls="p-stats">İstatistik</button>
+            <button class="tab" role="tab" id="t-tools" aria-selected="false" aria-controls="p-tools">Araçlar</button>
+          </div>
+
+          <!-- DUYURULAR -->
+          <div id="p-news" role="tabpanel" aria-labelledby="t-news">
+            <div class="aside-card">
+              <h2>Yeni duyuru</h2>
+              <form class="form" id="form-news" novalidate>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="n-title">Başlık <span class="req">*</span></label>
+                    <input id="n-title" name="title" type="text" required>
+                  </div>
+                  <div class="field">
+                    <label for="n-cat">Kategori</label>
+                    <select id="n-cat" name="category">
+                      <option>Duyurular</option><option>Sınavlar</option><option>Etkinlikler</option><option>Akademik</option><option>Spor</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="n-date">Tarih</label>
+                    <input id="n-date" name="date" type="date">
+                  </div>
+                  <div class="field">
+                    <label for="n-img">Görsel (isteğe bağlı)</label>
+                    <input id="n-img" name="image" type="file" accept="image/*">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="n-excerpt">Özet <span class="req">*</span></label>
+                  <input id="n-excerpt" name="excerpt" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="n-body">Metin</label>
+                  <textarea id="n-body" name="body" rows="4" placeholder="Paragrafları boş satırla ayırın"></textarea>
+                </div>
+                <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
+                <button class="btn btn--primary" type="submit">Duyuruyu yayımla</button>
+              </form>
+              <h3 style="font-size:.95rem;margin-top:1.6rem">Yayımlanan (bu tarayıcı)</h3>
+              <ul id="news-list" style="padding-left:1.1rem;font-size:.9rem"></ul>
+            </div>
+          </div>
+
+          <!-- ÜYELER -->
+          <div id="p-members" role="tabpanel" aria-labelledby="t-members" hidden>
+            <div class="aside-card">
+              <h2>Kayıtlı üyeler</h2>
+              <p class="text-muted" style="font-size:.9rem" id="member-note"></p>
+              <div class="table-wrap">
+                <table>
+                  <caption>Üye listesi</caption>
+                  <thead><tr><th>#</th><th>Ad Soyad</th><th>Sınıf</th><th>Öğrenci No</th><th>E-posta</th><th>İşlem</th></tr></thead>
+                  <tbody id="member-body"></tbody>
+                </table>
+              </div>
+              <button class="btn btn--ghost" type="button" id="csv" style="margin-top:1rem">CSV indir</button>
+            </div>
+          </div>
+
+          <!-- RANDEVULAR -->
+          <div id="p-appoint" role="tabpanel" aria-labelledby="t-appoint" hidden>
+            <div class="aside-card">
+              <h2>Randevu talepleri</h2>
+              <ul id="appoint-list" style="padding-left:1.1rem;font-size:.92rem"></ul>
+            </div>
+          </div>
+
+          <!-- İSTATİSTİK -->
+          <div id="p-stats" role="tabpanel" aria-labelledby="t-stats" hidden>
+            <div class="aside-card">
+              <h2>Site istatistikleri</h2>
+              <p class="text-muted" style="font-size:.9rem">Çerez kullanılmaz; sayımlar bu tarayıcıda tutulur.</p>
+              <ul class="facts" id="stat-facts"></ul>
+              <h3 style="font-size:.95rem;margin-top:1.4rem">En çok açılan sayfalar</h3>
+              <ol id="stat-pages" style="padding-left:1.2rem;font-size:.92rem"></ol>
+              <button class="btn btn--ghost" type="button" id="stat-reset" style="margin-top:1rem">İstatistikleri sıfırla</button>
+            </div>
+          </div>
+
+          <!-- ARAÇLAR -->
+          <div id="p-tools" role="tabpanel" aria-labelledby="t-tools" hidden>
+            <div class="grid grid--2">
+              <div class="aside-card">
+                <h2>Galeri yönetimi</h2>
+                <p style="font-size:.9rem">Albüm ekle, fotoğraf yükle, sil.</p>
+                <a class="btn btn--primary btn--block" href="galeri-yonetim.html">Galeriyi yönet</a>
+              </div>
+              <div class="aside-card">
+                <h2>PDF belge üret</h2>
+                <p style="font-size:.9rem">Öğrenci için belge önizlemesi oluşturup yazdırın / PDF kaydedin.</p>
+                <form class="form" id="form-pdf">
+                  <div class="field">
+                    <label for="pdf-name">Öğrenci adı</label>
+                    <input id="pdf-name" type="text" placeholder="ör. Emir Yıldız">
+                  </div>
+                  <div class="field">
+                    <label for="pdf-type">Belge türü</label>
+                    <select id="pdf-type"><option>Öğrenim Belgesi</option><option>Devam Durumu Belgesi</option></select>
+                  </div>
+                  <button class="btn btn--ghost" type="submit">Belgeyi hazırla</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/partials.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/news-store.js"></script>
+  <script src="assets/galeri.js"></script>
+  <script src="assets/okul-veri.js"></script>
+  <script src="assets/ai.js"></script>
+  <script src="assets/search.js"></script>
+  <script src="assets/chat.js"></script>
+  <script src="assets/share.js"></script>
+  <script src="assets/extras.js"></script>
+  <script src="assets/pwa.js"></script>
+  <script>
+    (function () {
+      var ADMIN_KEY = "thal-admin-v1";
+      function adminPass() { return (window.THAL_CONFIG && window.THAL_CONFIG.adminPass) || "thal2026"; }
+
+      document.getElementById("form-admin").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var st = this.querySelector(".form__status");
+        if (this.pass.value === adminPass()) { localStorage.setItem(ADMIN_KEY, "1"); openPanel(); }
+        else { st.setAttribute("data-state","error"); st.textContent = "Şifre hatalı."; }
+      });
+
+      function openPanel() {
+        document.getElementById("lock").hidden = true;
+        document.getElementById("panel").hidden = false;
+        renderNews(); renderMembers(); renderAppointments(); renderStats();
+      }
+
+      /* sekmeler */
+      var tabs = ["news","members","appoint","stats","tools"].map(function (k) { return document.getElementById("t-" + k); });
+      var panes = ["news","members","appoint","stats","tools"].map(function (k) { return document.getElementById("p-" + k); });
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (x, k) { x.setAttribute("aria-selected", k === i ? "true" : "false"); });
+          panes.forEach(function (p, k) { p.hidden = k !== i; });
+        });
+      });
+
+      /* ---- duyuru ---- */
+      function renderNews() {
+        var items = NewsStore.all();
+        document.getElementById("news-list").innerHTML = items.length
+          ? items.map(function (n) {
+              return "<li>" + Okul.esc(n.title) + ' <span class="text-muted">(' + Okul.esc(n.date) + ")</span> " +
+                '<button type="button" class="linkish" style="color:#b3261e" data-del="' + Okul.esc(n.id) + '">sil</button></li>';
+            }).join("")
+          : '<li class="text-muted">Henüz duyuru eklenmedi.</li>';
+      }
+      document.getElementById("news-list").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-del]"); if (!b) return;
+        NewsStore.remove(b.getAttribute("data-del")); renderNews();
+      });
+
+      function shrink(file) {
+        return new Promise(function (resolve) {
+          var img = new Image(), url = URL.createObjectURL(file);
+          img.onload = function () {
+            var max = 1200, k = Math.min(1, max / Math.max(img.width, img.height));
+            var c = document.createElement("canvas");
+            c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            resolve(c.toDataURL("image/jpeg", 0.82));
+          };
+          img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+          img.src = url;
+        });
+      }
+
+      document.getElementById("form-news").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = this, st = f.querySelector(".form__status");
+        if (!f.title.value.trim() || !f.excerpt.value.trim()) {
+          st.setAttribute("data-state","error"); st.textContent = "Başlık ve özet zorunlu."; return;
+        }
+        var file = (f.image.files || [])[0];
+        var prep = file ? shrink(file) : Promise.resolve(null);
+        st.setAttribute("data-state","ok"); st.textContent = "Kaydediliyor…";
+        prep.then(function (img) {
+          NewsStore.add({
+            title: f.title.value.trim(),
+            category: f.category.value,
+            date: f.date.value || new Date().toISOString().slice(0, 10),
+            excerpt: f.excerpt.value.trim(),
+            body: f.body.value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean),
+            image: img || "assets/img/photo-1.svg"
+          });
+          st.textContent = "Duyuru yayımlandı.";
+          f.reset(); f.date.value = new Date().toISOString().slice(0, 10);
+          renderNews();
+        });
+      });
+
+      /* ---- üyeler ---- */
+      function renderMembers() {
+        var body = document.getElementById("member-body");
+        body.innerHTML = '<tr><td colspan="6" class="text-muted">Yükleniyor…</td></tr>';
+        document.getElementById("member-note").textContent = Auth.isCloud()
+          ? "Kayıtlar sunucuda; tüm cihazlarda ortak."
+          : "Yerel mod: kayıtlar yalnızca bu tarayıcıda. Tüm cihazlar için Firebase bilgilerini assets/config.js dosyasına ekleyin.";
+        Auth.list().then(function (arr) {
+          body.innerHTML = arr.length
+            ? arr.map(function (u, i) {
+                return "<tr><td>" + (i + 1) + "</td><td><strong>" + Okul.esc(u.name) + "</strong></td><td>" +
+                  Okul.esc(u.cls || "—") + "</td><td>" + Okul.esc(u.studentNo || "—") + "</td><td>" +
+                  Okul.esc(u.email || "—") + '</td><td><button type="button" class="linkish" style="color:#b3261e" data-del="' + Okul.esc(u.id) + '">sil</button></td></tr>';
+              }).join("")
+            : '<tr><td colspan="6" class="text-muted">Kayıtlı üye yok.</td></tr>';
+        });
+      }
+      document.getElementById("member-body").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-del]"); if (!b) return;
+        if (!confirm("Bu üyeyi silmek istiyor musunuz?")) return;
+        Auth.remove(b.getAttribute("data-del")).then(renderMembers);
+      });
+      document.getElementById("csv").addEventListener("click", function () {
+        Auth.list().then(function (arr) {
+          var head = ["Ad Soyad","Sınıf","Öğrenci No","E-posta","Telefon","Kayıt"];
+          var rows = arr.map(function (u) {
+            return [u.name, u.cls, u.studentNo, u.email, u.phone, u.created ? new Date(u.created).toLocaleDateString("tr-TR") : ""];
+          });
+          var csv = "\ufeff" + [head].concat(rows).map(function (r) {
+            return r.map(function (c) { return '"' + String(c || "").replace(/"/g, '""') + '"'; }).join(";");
+          }).join("\n");
+          var a = document.createElement("a");
+          a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+          a.download = "uyeler-" + new Date().toISOString().slice(0, 10) + ".csv";
+          a.click();
+        });
+      });
+
+      /* ---- randevular ---- */
+      function renderAppointments() {
+        var list;
+        try { list = JSON.parse(localStorage.getItem("thal-randevu-v1")) || []; } catch (e) { list = []; }
+        document.getElementById("appoint-list").innerHTML = list.length
+          ? list.slice().reverse().map(function (r) {
+              return "<li><strong>" + Okul.esc(r.teacher) + "</strong> · " + Okul.esc(r.date) + " " + Okul.esc(r.slot) +
+                " — " + Okul.esc(r.student) + (r.note ? " · " + Okul.esc(r.note) : "") + "</li>";
+            }).join("")
+          : '<li class="text-muted">Randevu talebi yok.</li>';
+      }
+
+      /* ---- istatistik ---- */
+      function renderStats() {
+        var s = Stats.get();
+        document.getElementById("stat-facts").innerHTML =
+          '<li><span>Toplam sayfa görüntüleme</span><b>' + s.views + "</b></li>" +
+          '<li><span>Bugün</span><b>' + (s.days[new Date().toISOString().slice(0, 10)] || 0) + "</b></li>" +
+          '<li><span>Kayıtlı üye</span><b id="stat-members">…</b></li>';
+        Auth.count().then(function (n) {
+          var el = document.getElementById("stat-members"); if (el) el.textContent = n;
+        });
+        document.getElementById("stat-pages").innerHTML = Stats.top(8).map(function (r) {
+          return "<li>" + Okul.esc(r.page) + " — <strong>" + r.n + "</strong></li>";
+        }).join("") || '<li class="text-muted">Henüz veri yok.</li>';
+      }
+      document.getElementById("stat-reset").addEventListener("click", function () { Stats.reset(); renderStats(); });
+
+      /* ---- PDF belge ---- */
+      document.getElementById("form-pdf").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("pdf-name").value.trim() || "…………………………";
+        var type = document.getElementById("pdf-type").value;
+        var today = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+        var w = window.open("", "_blank");
+        w.document.write(
+          '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>' + type + "</title>" +
+          "<style>body{font-family:Georgia,serif;padding:60px;color:#111;line-height:1.7}" +
+          "h1{font-size:20px;text-align:center;margin-bottom:6px}h2{font-size:16px;text-align:center;font-weight:400;margin:0 0 40px}" +
+          ".body{font-size:15px;text-align:justify}.sig{margin-top:70px;display:flex;justify-content:space-between}" +
+          ".sig div{text-align:center;font-size:13px}@media print{body{padding:20mm}}</style></head><body>" +
+          "<h1>T.C. MİLLÎ EĞİTİM BAKANLIĞI</h1><h2>Türkan Halit Aykılıç Fen Lisesi — Birecik / Şanlıurfa</h2>" +
+          "<h1 style='margin-top:30px'>" + type + "</h1>" +
+          "<p class='body'>Sayın ilgili,<br><br>Okulumuz <strong>" + name + "</strong> adlı öğrencinin " +
+          (type.indexOf("Devam") > -1 ? "okulumuzdaki devam durumu yukarıda belirtilen bilgiler çerçevesinde düzenlenmiştir." : "okulumuzda öğrenim gördüğü bu belge ile tasdik olunur.") +
+          " İşbu belge ilgili makama sunulmak üzere " + today + " tarihinde düzenlenmiştir.</p>" +
+          "<div class='sig'><div>Düzenleyen<br><br>…………………………</div><div>Okul Müdürü<br><br>Mehmet BAŞAK</div></div>" +
+          "</body></html>");
+        w.document.close();
+        setTimeout(function () { w.print(); }, 400);
+      });
+
+      if (localStorage.getItem(ADMIN_KEY) === "1") openPanel();
+    })();
+  </script>
+</body>
+</html>
