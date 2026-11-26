@@ -421,6 +421,123 @@
       "a": "Türkan Halit Aykılıç Fen Lisesi 2010 yılında Birecik'te fen lisesi olarak kurulmuştur. Bugün 348 öğrenci, 22 öğretmen ve 14 derslikle eğitime devam etmektedir.",
       "source": "Hakkımızda → Tarihçe",
       "href": "about.html"
+    },
+    {
+      "id": "menu",
+      "keys": [
+        "yemek",
+        "menü",
+        "menu",
+        "yemekhane",
+        "öğle yemeği",
+        "ogle yemegi",
+        "bugün ne var",
+        "bugun ne var",
+        "yemekhane menüsü"
+      ],
+      "q": "Yemekhane menüsü nedir?",
+      "a": "Yemekhane menüsü haftalık olarak Yemekhane sayfasında yayımlanır; her gün için ana yemek, yardımcı yemek, salata ve tatlı yazar. Öğle arası 12:00–12:40'tır.",
+      "source": "Yemekhane",
+      "href": "yemekhane.html"
+    },
+    {
+      "id": "exam-calendar2",
+      "keys": [
+        "sınav takvimi",
+        "sinav takvimi",
+        "yazılı ne zaman",
+        "yazili ne zaman",
+        "hangi gün sınav",
+        "geri sayım"
+      ],
+      "q": "Sınav takvimi nerede?",
+      "a": "Yaklaşan yazılı sınavlar geri sayımla birlikte Sınav Takvimi sayfasında listelenir. Tarih ve ders bilgisi okul yönetimi tarafından güncellenir.",
+      "source": "Sınav Takvimi",
+      "href": "sinav-takvimi.html"
+    },
+    {
+      "id": "appointment",
+      "keys": [
+        "randevu",
+        "veli görüşmesi",
+        "veli gorusmesi",
+        "öğretmenle görüşmek",
+        "görüşme talebi"
+      ],
+      "q": "Veli-öğretmen görüşmesi için randevu nasıl alınır?",
+      "a": "Randevu sayfasından öğretmeni, günü ve saati seçerek talep oluşturabilirsiniz. Talebiniz görüşme listesinde görünür ve öğretmen onaylar.",
+      "source": "Randevu",
+      "href": "randevu.html"
+    },
+    {
+      "id": "alumni",
+      "keys": [
+        "mezun",
+        "mezunlar",
+        "nerede okuyor",
+        "üniversiteye gidenler",
+        "başarı hikayesi"
+      ],
+      "q": "Mezunlarımız nerede okuyor?",
+      "a": "Mezunlar sayfasında yerleştikleri üniversiteler ve bölümler ile başarı hikâyeleri yer alır.",
+      "source": "Mezunlar",
+      "href": "mezunlar.html"
+    },
+    {
+      "id": "document-form",
+      "keys": [
+        "belge talep",
+        "öğrenim belgesi talebi",
+        "transkript talebi",
+        "belge formu",
+        "talep numarası"
+      ],
+      "q": "Belge talebi nasıl yapılır?",
+      "a": "Belge Talebi sayfasındaki formu doldurun; size bir talep numarası verilir ve talebiniz okul ofisine e-posta olarak iletilir. Öğrenim belgesi aynı gün, transkript 1 iş günü içinde hazırlanır.",
+      "source": "Belge Talebi",
+      "href": "belge-talebi.html"
+    },
+    {
+      "id": "schedule-mine",
+      "keys": [
+        "kendi ders programım",
+        "programım",
+        "ders programım",
+        "benim programım",
+        "sınıfımın programı"
+      ],
+      "q": "Kendi ders programımı nasıl görürüm?",
+      "a": "Hesabım sayfasında sınıfınız kayıtlıysa, Ders Programım bağlantısı doğrudan sınıfınızın haftalık programını gösterir.",
+      "source": "Ders Programım",
+      "href": "program.html"
+    },
+    {
+      "id": "messaging",
+      "keys": [
+        "mesaj",
+        "mesajlaşma",
+        "sohbet odası",
+        "sınıf grubu",
+        "okul panosu",
+        "duyuru panosu"
+      ],
+      "q": "Mesajlaşma nerede?",
+      "a": "Mesajlar sayfasında okul panosu ve sınıf odaları vardır. Yalnızca siteye üye olanlar yazabilir; yönetici mesaj silebilir.",
+      "source": "Mesajlar",
+      "href": "mesajlar.html"
+    },
+    {
+      "id": "stats",
+      "keys": [
+        "istatistik",
+        "kaç kişi girdi",
+        "ziyaretçi",
+        "site istatistikleri"
+      ],
+      "q": "Site istatistiklerini kim görebilir?",
+      "a": "Site istatistikleri yönetici panelinde görünür: ziyaret sayısı ve en çok açılan sayfalar. Çerez kullanılmaz, veriler tarayıcıda sayılır.",
+      "source": "Yönetici Paneli",
+      "href": "admin.html"
     }
   ],
   "refusals": {
