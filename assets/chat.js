@@ -66,8 +66,8 @@
     input.value = "";
     var thinking = addMsg('<p class="chat__typing">Okul bilgileri kontrol ediliyor…</p>', "bot");
     OkulAI.ask(q).then(function (r) {
-      // Model hazırsa doğal dil ile yeniden ifade et (yalnızca KB'deki bilgiyle)
-      if (r.kind === "answer" && OkulAI.modelState() === "ready") {
+      // İnternet varsa cevap bulutta doğal cümleye çevrilir (hızlı); yoksa bilgi tabanı cevabı
+      if (r.kind === "answer" && OkulAI.aiReady()) {
         return OkulAI.askWithModel(q).then(function (r2) { return r2 || r; });
       }
       return r;
@@ -86,15 +86,6 @@
 
   function setStatus(txt) { if (statusEl) statusEl.textContent = txt; }
 
-  function startModel() {
-    if (OkulAI.modelState() === "loading" || OkulAI.modelState() === "ready") return;
-    setStatus("Loading the on-device assistant (first time only, ~120 MB)…");
-    OkulAI.loadModel(function (state, pct) {
-      if (state === "progress") setStatus("Loading the on-device assistant… " + Math.round((pct || 0)) + "%");
-      else if (state === "ready") setStatus("On-device assistant ready — your question never leaves this browser.");
-      else if (state === "failed") setStatus("");
-    });
-  }
 
   function open() {
     root.querySelector(".chat__panel").hidden = false;
@@ -111,7 +102,6 @@
           b.addEventListener("click", function () { ask(p); });
           chipsEl.appendChild(b);
         });
-        if (window.transformers) startModel();
       });
     }
   }
@@ -142,19 +132,5 @@
     });
     // Bilgi tabanı önceden yüklensin (soru gelmeden hazır olsun)
     window.__aiReady = OkulAI.init();
-    // Model internet varsa arka planda yüklenir (yoksa kural motoru çalışmaya devam eder)
-    {
-      setTimeout(function () {
-        OkulAI.loadModel(function (state, pct) {
-          var st = document.getElementById("chat-status");
-          if (!st) return;
-          if (state === "fetching") st.textContent = "Emir hazırlanıyor…";
-          else if (state === "progress") st.textContent = "Emir hazırlanıyor… " + Math.round(pct || 0) + "%";
-          else if (state === "ready") st.textContent = "Emir hazır — sorularınız bu tarayıcıdan çıkmaz.";
-          else if (state === "failed") st.textContent = "";
-          else if (state === "offline") st.textContent = "Çevrimdışı — Emir yerleşik bilgi tabanıyla yanıtlıyor.";
-        });
-      }, 600);
-    }
   });
 })();
