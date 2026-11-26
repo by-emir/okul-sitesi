@@ -122,6 +122,15 @@
       { url: "privacy.html", title: "Gizlilik Politikası (KVKK)", keys: "gizlilik kvkk çerez kişisel veri haklar" },
       { url: "giris.html", title: "Giriş / Kayıt", keys: "giriş üye ol kayıt hesap şifre" },
       { url: "kayitlar.html", title: "Kayıt Listesi", keys: "kayıtlı üyeler öğrenci listesi kayıt olanlar" },
+      { url: "yemekhane.html", title: "Yemekhane", keys: "menü yemek yemekhane öğle yemeği haftalık" },
+      { url: "sinav-takvimi.html", title: "Sınav Takvimi", keys: "sınav yazılı tarih geri sayım takvim" },
+      { url: "kulupler.html", title: "Kulüpler", keys: "kulüp etkinlik sosyal faaliyet voleybol satranç" },
+      { url: "mezunlar.html", title: "Mezunlar", keys: "mezun üniversite yerleştirme başarı" },
+      { url: "randevu.html", title: "Randevu", keys: "randevu veli görüşme öğretmen" },
+      { url: "belge-talebi.html", title: "Belge Talebi", keys: "belge öğrenim belgesi transkript talep formu" },
+      { url: "program.html", title: "Ders Programım", keys: "ders programı haftalık program sınıf" },
+      { url: "mesajlar.html", title: "Mesajlar", keys: "mesaj pano sohbet sınıf odası" },
+      { url: "admin.html", title: "Yönetici Paneli", keys: "yönetici panel istatistik duyuru üye" },
       { url: "hesabim.html", title: "Hesabım", keys: "hesabım profil renk arka plan tema görünüm" }
     ];
     return pages;
@@ -196,38 +205,82 @@
     return !!(AI.enabled && AI.endpoint && AI.key && AI.key.indexOf("BURAYA") < 0);
   }
 
+  /* Okulun tüm kamuya açık bilgisi tek bir bağlama dönüştürülür */
+  var KB_CACHE = null;
+  var EXTRA = "";   // yemekhane, sınav, kulüp, mezun verileri (okul-veri.js doldurur)
+  function knowledge() {
+    if (KB_CACHE) return KB_CACHE;
+    var parts = [];
+    (KB.topics || []).forEach(function (t) { parts.push("- " + t.q + " " + t.a); });
+    KB_CACHE = (parts.join("\n") + (EXTRA ? "\n" + EXTRA : "")).slice(0, 14000);
+    return KB_CACHE;
+  }
+  function addKnowledge(text) {
+    if (!text) return;
+    EXTRA = text.slice(0, 5000);
+    KB_CACHE = null;
+  }
+
+  var SYS = "Sen Emir'sin: Türkan Halit Aykılıç Fen Lisesi'nin (Birecik/Şanlıurfa) web sitesi rehber asistanı. " +
+    "Öğrenci, veli ve ziyaretçilere nazik, kısa ve net Türkçe yanıt ver (en fazla 3 cümle). " +
+    "Yalnızca OKUL BİLGİSİ bölümündeki bilgileri kullan. Bilgi yoksa tahmin etme; 'Bu konuda bilgim yok, okul ofisini arayın: 0551 642 64 48' de. " +
+    "Kişisel veri (not, TC kimlik, öğrenci no, telefon) isteme ve verme. " +
+    "Gerektiğinde ilgili sayfayı öner: ders programı, sınav takvimi, yemekhane, randevu, belge talebi, kulüpler, mezunlar, iletişim.";
+
   function cloudAnswer(query, topic) {
     if (!aiReady()) return Promise.resolve(null);
-    var body = {
-      model: AI.model || "gpt-4o-mini",
-      temperature: 0.2,
-      max_tokens: 160,
-      messages: [
-        { role: "system", content:
-          "Sen Emir'sin: Türkan Halit Aykılıç Fen Lisesi'nin web sitesi asistanı. " +
-          "Yalnızca verilen BİLGİ'yi kullanarak 1-2 kısa cümleyle Türkçe yanıt ver. " +
-          "Sayı, tarih, isim uydurma. Kişisel veri isteme ve verme. " +
-          "BİLGİ soruyu karşılamıyorsa yalnızca NOT_FOUND yaz." },
-        { role: "user", content: "BİLGİ:\n" + topic.q + "\n" + topic.a + "\n\nSORU: " + query }
-      ]
-    };
+    var ctx = "OKUL BİLGİSİ:\n" + knowledge() +
+      (topic ? "\n\nEN YAKIN KONU:\n" + topic.q + " " + topic.a : "");
+    var user = ctx + "\n\nZİYARETÇİ SORUSU: " + query;
+
+    if (AI.provider === "gemini") {
+      var url = AI.endpoint + encodeURIComponent(AI.model) + ":generateContent?key=" + encodeURIComponent(AI.key);
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYS }] },
+          contents: [{ role: "user", parts: [{ text: user }] }],
+          generationConfig: { temperature: 0.25, maxOutputTokens: 300 }
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("gemini " + r.status);
+        return r.json();
+      }).then(function (d) {
+        var cand = (d.candidates || [])[0] || {};
+        var txt = ((cand.content || {}).parts || []).map(function (p) { return p.text || ""; }).join("").trim();
+        return finish(txt, topic);
+      }).catch(function () { llmState = "failed"; return null; });
+    }
+
+    // OpenAI uyumlu uç nokta
     return fetch(AI.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + AI.key },
-      body: JSON.stringify(body)
+      body: JSON.stringify({
+        model: AI.model, temperature: 0.25, max_tokens: 300,
+        messages: [{ role: "system", content: SYS }, { role: "user", content: user }]
+      })
     }).then(function (r) {
       if (!r.ok) throw new Error("ai " + r.status);
       return r.json();
     }).then(function (d) {
-      var txt = ((d.choices || [])[0] || {}).message && d.choices[0].message.content || "";
-      txt = String(txt).trim().replace(/^["“]|["”]$/g, "");
-      if (!txt || /NOT_FOUND/i.test(txt) || txt.length < 12) return null;
-      // uydurma sayı kontrolü: cevapta geçen çok haneli sayı bilgide yoksa reddet
-      var nums = txt.match(/\d{3,}/g) || [];
-      for (var i = 0; i < nums.length; i++) if (topic.a.indexOf(nums[i]) < 0) return null;
-      llmState = "ready";
-      return txt;
+      var txt = (((d.choices || [])[0] || {}).message || {}).content || "";
+      return finish(txt, topic);
     }).catch(function () { llmState = "failed"; return null; });
+  }
+
+  function finish(txt, topic) {
+    txt = String(txt || "").trim().replace(/^["“]|["”]$/g, "");
+    if (!txt || txt.length < 8) return null;
+    // uydurma sayı kontrolü: 3+ haneli sayı bilgi tabanında yoksa reddet
+    var nums = txt.match(/\d{3,}/g) || [];
+    var hay = topic ? (topic.a + " " + topic.q) : "";
+    for (var i = 0; i < nums.length; i++) {
+      if (hay.indexOf(nums[i]) < 0 && knowledge().indexOf(nums[i]) < 0) return null;
+    }
+    llmState = "ready";
+    return txt;
   }
 
   /* Yerel model artık kullanılmıyor: internet varsa bulut, yoksa bilgi tabanı. */
@@ -275,16 +328,21 @@
         .catch(function () { KB = { topics: [], refusals: { personal: "Please contact the school office.", unknown: "Please contact the school office.", outOfScope: "Please contact the school office." } }; return KB; });
     },
     setNews: function (items) { newsCache = items; },
+    addKnowledge: addKnowledge,
     ask: function (query) {
       var r = ruleAnswer(query);
       return Promise.resolve(r);
     },
     askWithModel: function (query) {
       var r = ruleAnswer(query);
-      if (r.kind !== "answer") return Promise.resolve(r);
       if (!aiReady()) return Promise.resolve(r);
-      return cloudAnswer(query, r.topic).then(function (txt) {
-        if (txt) { r.text = txt; r.fromCloud = true; }
+      // kişisel veri sorularında buluta gitme
+      if (r.kind === "refusal" && r.reason && r.reason !== "no-match" && r.reason !== "off-topic") return Promise.resolve(r);
+      return cloudAnswer(query, r.topic || null).then(function (txt) {
+        if (txt) {
+          r.text = txt; r.fromCloud = true;
+          if (r.kind === "refusal") { r.kind = "answer"; r.related = null; }
+        }
         return r;
       });
     },
