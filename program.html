@@ -76,6 +76,16 @@
               return;
             }
             box.innerHTML = '<div class="table-wrap">' + (parts[grade] || "<p>Program bulunamadı.</p>") + "</div>";
+            // telefonda her dersin başına gün etiketi ekle
+            var gNames = ["Pazartesi","Salı","Çarşamba","Perşembe","Cuma"];
+            box.querySelectorAll("table").forEach(function (tb) {
+              var heads = Array.prototype.map.call(tb.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+              tb.querySelectorAll("tbody tr").forEach(function (tr) {
+                tr.querySelectorAll("td").forEach(function (td, i) {
+                  if (heads[i + 1]) td.setAttribute("data-gun", heads[i + 1]);
+                });
+              });
+            });
           });
         });
       })();
