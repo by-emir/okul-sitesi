@@ -62,7 +62,7 @@
               '<th scope="col">Gün</th><th scope="col">Çorba</th><th scope="col">Ana yemek</th><th scope="col">Yardımcı</th><th scope="col">Salata</th><th scope="col">Tatlı</th></tr></thead><tbody>';
             (w.days || []).forEach(function (r) {
               var isToday = r.d === today;
-              html += "<tr" + (isToday ? ' style="background:var(--gold-100)"' : "") + ">" +
+              html += "<tr" + (isToday ? ' class="is-today" style="background:var(--gold-100)"' : "") + ">" +
                 "<th scope=\"row\">" + Okul.esc(r.d) + (isToday ? " <span class='tag'>bugün</span>" : "") + "</th>" +
                 "<td>" + Okul.esc(r.soup) + "</td><td><strong>" + Okul.esc(r.main) + "</strong></td>" +
                 "<td>" + Okul.esc(r.side) + "</td><td>" + Okul.esc(r.extra) + "</td><td>" + Okul.esc(r.dessert) + "</td></tr>";
