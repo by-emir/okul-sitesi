@@ -538,6 +538,78 @@
       "a": "Site istatistikleri yönetici panelinde görünür: ziyaret sayısı ve en çok açılan sayfalar. Çerez kullanılmaz, veriler tarayıcıda sayılır.",
       "source": "Yönetici Paneli",
       "href": "admin.html"
+    },
+    {
+      "id": "panel-hesap",
+      "keys": [
+        "hesap",
+        "üye ol",
+        "uye ol",
+        "kayıt ol",
+        "kayit ol",
+        "giriş",
+        "giris",
+        "login",
+        "şifre",
+        "sifre",
+        "öğretmen girişi",
+        "ogretmen girisi"
+      ],
+      "q": "Siteye nasıl giriş yaparım?",
+      "a": "Giriş sayfasında önce rolünüzü seçin: Öğrenci ya da Öğretmen. Öğrenci kaydında ad soyad, sınıf, öğrenci numarası ve şifre yeterlidir; e-posta ve telefon istenmez. Öğretmen hesabı açmak için okul yönetiminden alınan öğretmen kodu gerekir.",
+      "source": "Giriş / Kayıt",
+      "href": "giris.html"
+    },
+    {
+      "id": "odev-nasil",
+      "keys": [
+        "ödev",
+        "odev",
+        "homework",
+        "ödevim",
+        "odevler",
+        "teslim",
+        "materyal",
+        "ders materyali"
+      ],
+      "q": "Ödevlerimi nereden görürüm?",
+      "a": "Ödevler sayfasında sınıfınıza verilen ödevler teslim tarihiyle listelenir; 2 gün ve altı kalan ödevler sarı, süresi geçenler kırmızı görünür. Aynı sayfada öğretmenlerin yüklediği ders materyalleri de yer alır.",
+      "source": "Ödevler",
+      "href": "odevler.html"
+    },
+    {
+      "id": "notlarim",
+      "keys": [
+        "not",
+        "notlar",
+        "notum",
+        "karne",
+        "ortalama",
+        "puan",
+        "yazılı sonucu",
+        "yazili sonucu"
+      ],
+      "q": "Notlarımı nereden görürüm?",
+      "a": "Notlarım sayfası yalnızca kendi hesabınızın notlarını gösterir: ders bazında ortalamalar, genel ortalama ve tüm notların listesi. Notlar öğretmenler tarafından öğretmen panelinden girilir; buradaki ortalama resmî karne notu değildir.",
+      "source": "Notlarım",
+      "href": "notlarim.html"
+    },
+    {
+      "id": "sohbet-odalari",
+      "keys": [
+        "sohbet",
+        "chat",
+        "mesaj",
+        "mesajlar",
+        "sınıf odası",
+        "sinif odasi",
+        "öğretmenler odası",
+        "okul panosu"
+      ],
+      "q": "Kimlerle mesajlaşabilirim?",
+      "a": "Sohbet sayfasında üç tür oda var: herkesin gördüğü okul panosu, yalnızca kendi sınıfınızın odası ve öğretmenler odası. Öğrenci yalnızca okul panosu ile kendi sınıf odasını görür; öğretmen tüm odalara yazabilir.",
+      "source": "Sohbet",
+      "href": "mesajlar.html"
     }
   ],
   "refusals": {
