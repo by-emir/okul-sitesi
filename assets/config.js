@@ -28,7 +28,7 @@ window.THAL_CONFIG.teacherPass = "ogretmen2026";
 
 /* Öğretmen KAYIT kodu — öğretmen hesabı açarken sorulur (öğrenciler göremez).
    Bunu değiştirip yalnızca okul yönetimine iletin. */
-window.THAL_CONFIG.teacherCode = "THAL-OGRETMEN-2026";
+window.THAL_CONFIG.teacherCode = "THAL-2026-YONETIM";
 
 window.THAL_CONFIG.ai = {
   provider: "gemini",                       // "gemini" | "openai"
