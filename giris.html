@@ -152,16 +152,6 @@
           </div>
 
           <div class="form__row">
-            <div class="field">
-              <label for="r-mail">E-posta <span class="req" aria-hidden="true">*</span></label>
-              <input id="r-mail" name="email" type="email" autocomplete="email" required aria-required="true">
-            </div>
-            <div class="field">
-              <label for="r-phone">Telefon</label>
-              <input id="r-phone" name="phone" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx">
-            </div>
-          </div>
-          <div class="form__row">
             <div class="field field--pass">
               <label for="r-pass">Şifre <span class="req" aria-hidden="true">*</span></label>
               <input id="r-pass" name="password" type="password" autocomplete="new-password" minlength="6" required aria-required="true" aria-describedby="r-pass-hint">
@@ -176,7 +166,7 @@
           </div>
           <div class="field field--check">
             <input id="r-consent" name="consent" type="checkbox" required aria-required="true">
-            <label for="r-consent"><a href="privacy.html">KVKK aydınlatma metnini</a> okudum; adım, sınıfım/branşım ve iletişim bilgilerimin üye listesinde görünmesini kabul ediyorum.</label>
+            <label for="r-consent"><a href="privacy.html">KVKK aydınlatma metnini</a> okudum; adım, sınıfım/branşım ve öğrenci numaramın üye listesinde görünmesini kabul ediyorum.</label>
           </div>
           <div class="form__status" role="alert" aria-live="assertive" tabindex="-1"></div>
           <button class="btn btn--primary btn--block" type="submit" id="reg-submit">Öğrenci hesabı oluştur</button>
@@ -185,7 +175,7 @@
 
       <p class="form__note" style="margin-top:1rem">
         <strong>Gizlilik:</strong> şifreniz düz metin olarak saklanmaz (PBKDF2-SHA256).
-        Ad, sınıf/branş ve iletişim bilgileriniz site yöneticilerinin görebildiği üye listesinde yer alır.
+        Ad, sınıf/branş ve öğrenci numaranız site yöneticilerinin görebildiği üye listesinde yer alır. E-posta ve telefon istenmez.
         · <a href="privacy.html">Gizlilik Politikası</a>
       </p>
     </div>
@@ -313,10 +303,9 @@
 
         Auth.register({
           name: f.name.value,
-          email: f.email.value,
+          email: "",
           password: f.password.value,
           password2: f.password2.value,
-          phone: f.phone.value,
           studentNo: role === "student" ? f.studentNo.value : "",
           cls: role === "student" ? f.cls.value : "",
           branch: role === "teacher" ? f.branch.value : "",
