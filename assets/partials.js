@@ -38,6 +38,10 @@
     }).join("");
     return '' +
       '<a class="skip-link" href="#main">İçeriğe geç</a>' +
+      '<div class="notice-bar" id="notice-bar" hidden><div class="wrap notice-bar__in">' +
+        '<strong>📌 Duyuru:</strong><span id="notice-text"></span>' +
+        '<a href="announcements.html">Tümü →</a>' +
+      '</div></div>' +
       '<div class="topbar"><div class="wrap topbar__in">' +
         '<ul class="topbar__list">' +
           '<li>' + ICON.phone + '<a href="tel:+905516426448">+90 551 642 64 48</a></li>' +
