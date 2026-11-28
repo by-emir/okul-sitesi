@@ -57,8 +57,7 @@
                 <th scope="col">Ad Soyad</th>
                 <th scope="col">Sınıf</th>
                 <th scope="col">Öğrenci No</th>
-                <th scope="col">E-posta</th>
-                <th scope="col">Telefon</th>
+                <th scope="col">Rol</th>
                 <th scope="col">Kayıt tarihi</th>
                 <th scope="col" id="th-op" hidden>İşlem</th>
               </tr>
@@ -142,9 +141,9 @@
         localStorage.removeItem(ADMIN_KEY); paintAdmin();
       });
       document.getElementById("list-export").addEventListener("click", function () {
-        var head = ["Ad Soyad", "Sınıf", "Öğrenci No", "E-posta", "Telefon", "Kayıt Tarihi"];
+        var head = ["Ad Soyad", "Sınıf", "Öğrenci No", "Rol", "Kayıt Tarihi"];
         var rows = all.map(function (u) {
-          return [u.name, u.cls, u.studentNo, u.email, u.phone,
+          return [u.name, u.cls, u.studentNo, (u.role === "teacher" ? "Öğretmen" : "Öğrenci"),
             u.created ? new Date(u.created).toLocaleDateString("tr-TR") : ""];
         });
         var csv = "\ufeff" + [head].concat(rows).map(function (r) {
@@ -160,7 +159,7 @@
         var qn = OkulAI.norm(q);
         var rows = all.filter(function (u) {
           if (!qn) return true;
-          return OkulAI.norm([u.name, u.email, u.cls, u.studentNo, u.phone].join(" ")).indexOf(qn) > -1;
+          return OkulAI.norm([u.name, u.cls, u.studentNo].join(" ")).indexOf(qn) > -1;
         });
         body.innerHTML = rows.length
           ? rows.map(function (u, i) {
@@ -169,13 +168,12 @@
                 "<td><strong>" + esc(u.name) + "</strong></td>" +
                 "<td>" + (esc(u.cls) || "—") + "</td>" +
                 "<td>" + (esc(u.studentNo) || "—") + "</td>" +
-                "<td>" + (u.email ? '<a href="mailto:' + esc(u.email) + '">' + esc(u.email) + "</a>" : "—") + "</td>" +
-                "<td>" + (u.phone ? '<a href="tel:' + esc(u.phone).replace(/\s/g, "") + '">' + esc(u.phone) + "</a>" : "—") + "</td>" +
+                "<td>" + (u.role === "teacher" ? '<span class="tag tag--gold">Öğretmen</span>' : '<span class="tag tag--navy">Öğrenci</span>') + "</td>" +
                 "<td>" + (u.created ? new Date(u.created).toLocaleDateString("tr-TR") : "—") + "</td>" +
                 (isAdmin() ? '<td><button type="button" class="linkish" style="color:#b3261e" data-del="' + esc(u.id) + '">sil</button></td>' : "") +
                 "</tr>";
             }).join("")
-          : '<tr><td colspan="7" style="text-align:center;color:var(--ink-500)">' +
+          : '<tr><td colspan="6" style="text-align:center;color:var(--ink-500)">' +
             (all.length ? "Aramanızla eşleşen üye yok." : "Henüz kayıtlı üye yok. İlk üye olduğunuzda burada görünür.") + "</td></tr>";
         document.getElementById("th-op").hidden = !isAdmin();
         countEl.textContent = all.length + " kayıtlı üye" + (q ? " · " + rows.length + " sonuç" : "");
@@ -183,7 +181,7 @@
       }
 
       function load() {
-        body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--ink-500)">Liste yükleniyor…</td></tr>';
+        body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--ink-500)">Liste yükleniyor…</td></tr>';
         return Auth.list().then(function (arr) { all = arr; render(); })
           .catch(function () { all = []; render(); });
       }
