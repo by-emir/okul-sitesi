@@ -94,14 +94,14 @@
       // data: {name, email, password, password2, phone, studentNo, cls, guardian}
       var email = String(data.email || "").trim().toLowerCase();
       if (normal(data.name).length < 3) return Promise.resolve({ ok: false, msg: "Adınızı ve soyadınızı yazın." });
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return Promise.resolve({ ok: false, msg: "Geçerli bir e-posta girin." });
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return Promise.resolve({ ok: false, msg: "Geçerli bir e-posta girin." });
       if (String(data.password || "").length < 6) return Promise.resolve({ ok: false, msg: "Şifre en az 6 karakter olmalı." });
       if (data.password !== data.password2) return Promise.resolve({ ok: false, msg: "Şifreler uyuşmuyor." });
 
       return Auth.list().then(function (arr) {
         if (arr.some(function (u) { return normal(u.name) === normal(data.name); }))
           return { ok: false, msg: "Bu isimle daha önce kayıt olunmuş. Giriş yapmayı deneyin." };
-        if (arr.some(function (u) { return String(u.email || "").toLowerCase() === email; }))
+        if (email && arr.some(function (u) { return String(u.email || "").toLowerCase() === email; }))
           return { ok: false, msg: "Bu e-posta ile zaten bir hesap var. Giriş yapmayı deneyin." };
 
         return hash(data.password).then(function (h) {
