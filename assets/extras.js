@@ -73,4 +73,25 @@
   window.addEventListener("beforeprint", function () {
     document.title = document.title + " — THAL Fen Lisesi";
   });
+
+  /* ---------- Sabit duyuru şeridi (en yeni duyuru) ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.getElementById("notice-bar");
+    var txt = document.getElementById("notice-text");
+    if (!bar || !txt) return;
+    function paint(list) {
+      var first = (list || [])[0];
+      if (!first || !first.title) return;
+      txt.textContent = first.title + (first.date ? " (" + String(first.date).slice(0, 10) + ")" : "");
+      bar.hidden = false;
+    }
+    if (window.NewsStore) {
+      var local = NewsStore.all();
+      if (local.length) return paint(local);
+      fetch("data/announcements.json", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { paint((d && d.announcements) || d || []); })
+        .catch(function () {});
+    }
+  });
 })();
