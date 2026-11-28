@@ -382,3 +382,16 @@ html[data-theme="dark"] .notice-bar { background: #2a2b21; border-color: #4a4432
   #menu-box .table-wrap td:nth-child(2) { font-size: 1rem; }
   #menu-box .table-wrap tr.is-today { border-color: var(--gold-500); border-width: 2px; }
 }
+
+/* ---------- Telefonda ders programı: gün–ders çizelgesi ---------- */
+@media (max-width: 700px) {
+  #prog-box .table-wrap tr { grid-template-columns: 1fr; gap: 0; padding: .6rem .8rem; }
+  #prog-box .table-wrap th[scope="row"] {
+    display: block; font-size: .82rem; letter-spacing: .02em; color: var(--gold-600);
+    font-weight: 700; margin-bottom: .25rem;
+  }
+  #prog-box .table-wrap td { display: flex; justify-content: space-between; gap: .6rem; padding: .18rem 0; }
+  #prog-box .table-wrap td::before {
+    content: attr(data-gun); font-weight: 600; color: var(--ink-500); font-size: .8rem; flex: 0 0 3.2rem;
+  }
+}
