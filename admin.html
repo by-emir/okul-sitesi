@@ -104,7 +104,7 @@
               <div class="table-wrap">
                 <table>
                   <caption>Üye listesi</caption>
-                  <thead><tr><th>#</th><th>Ad Soyad</th><th>Sınıf</th><th>Öğrenci No</th><th>E-posta</th><th>İşlem</th></tr></thead>
+                  <thead><tr><th>#</th><th>Ad Soyad</th><th>Sınıf</th><th>Öğrenci No</th><th>Rol</th><th>İşlem</th></tr></thead>
                   <tbody id="member-body"></tbody>
                 </table>
               </div>
@@ -270,7 +270,7 @@
             ? arr.map(function (u, i) {
                 return "<tr><td>" + (i + 1) + "</td><td><strong>" + Okul.esc(u.name) + "</strong></td><td>" +
                   Okul.esc(u.cls || "—") + "</td><td>" + Okul.esc(u.studentNo || "—") + "</td><td>" +
-                  Okul.esc(u.email || "—") + '</td><td><button type="button" class="linkish" style="color:#b3261e" data-del="' + Okul.esc(u.id) + '">sil</button></td></tr>';
+                  (u.role === "teacher" ? '<span class="tag tag--gold">Öğretmen</span>' : '<span class="tag tag--navy">Öğrenci</span>') + '</td><td><button type="button" class="linkish" style="color:#b3261e" data-del="' + Okul.esc(u.id) + '">sil</button></td></tr>';
               }).join("")
             : '<tr><td colspan="6" class="text-muted">Kayıtlı üye yok.</td></tr>';
         });
@@ -282,9 +282,9 @@
       });
       document.getElementById("csv").addEventListener("click", function () {
         Auth.list().then(function (arr) {
-          var head = ["Ad Soyad","Sınıf","Öğrenci No","E-posta","Telefon","Kayıt"];
+          var head = ["Ad Soyad","Sınıf","Öğrenci No","Rol","Kayıt"];
           var rows = arr.map(function (u) {
-            return [u.name, u.cls, u.studentNo, u.email, u.phone, u.created ? new Date(u.created).toLocaleDateString("tr-TR") : ""];
+            return [u.name, u.cls, u.studentNo, (u.role === "teacher" ? "Öğretmen" : "Öğrenci"), u.created ? new Date(u.created).toLocaleDateString("tr-TR") : ""];
           });
           var csv = "\ufeff" + [head].concat(rows).map(function (r) {
             return r.map(function (c) { return '"' + String(c || "").replace(/"/g, '""') + '"'; }).join(";");
