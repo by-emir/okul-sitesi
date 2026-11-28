@@ -246,3 +246,139 @@ html[data-theme="dark"] .msg--mine { background: #2a2b21; }
 .notice-bar strong { color: var(--gold-600); }
 .notice-bar a { font-weight: 600; }
 html[data-theme="dark"] .notice-bar { background: #2a2b21; border-color: #4a4432; }
+
+/* ==========================================================
+   TELEFON DÜZENİ (≤ 700px) — okunur, tek elle kullanılır
+   ========================================================== */
+@media (max-width: 700px) {
+  /* Duyuru şeridi: metin kırpılmasın, alt alta */
+  .notice-bar { padding: .5rem 0; font-size: .82rem; }
+  .notice-bar__in { gap: .35rem .5rem; }
+  .notice-bar__in #notice-text {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; flex: 1 1 100%; order: 3;
+  }
+  .notice-bar__in a { order: 2; }
+
+  /* Üst bilgi çubuğu: e-posta gizlenir, saat kalır */
+  .topbar__in { justify-content: space-between; gap: .5rem; }
+  .topbar__list { gap: .5rem; font-size: .78rem; }
+  .topbar__list li:nth-child(2) { display: none; }
+
+  /* Marka + düğmeler: logo ve isim küçülür, düğmeler eşit */
+  .brand__name { font-size: 1rem; line-height: 1.15; }
+  .brand__mark { width: 40px; height: 40px; font-size: .95rem; }
+  .header__actions { gap: .4rem; }
+  .header__actions .btn, .header__actions .icon-btn { min-width: 42px; min-height: 42px; }
+
+  /* Sayfa başlığı: büyük başlık küçülür, nefes payı azalır */
+  .page-head { padding: 1.6rem 0 1.8rem; }
+  .page-head h1 { font-size: clamp(1.6rem, 7.5vw, 2.1rem); line-height: 1.15; }
+  .page-head p { font-size: .95rem; }
+  .breadcrumb { font-size: .76rem; }
+
+  /* Ana sayfa hero: görsel önce, yazı sonra; düğmeler tam genişlik */
+  .hero { padding: 1.4rem 0 1.8rem; }
+  .hero__title { font-size: clamp(1.75rem, 8.5vw, 2.3rem); line-height: 1.12; }
+  .hero__lead { font-size: .95rem; }
+  .hero__actions { display: grid; gap: .55rem; }
+  .hero__actions .btn { width: 100%; justify-content: center; }
+
+  /* Sayaçlar 2'şerli */
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats__item { padding: .9rem .6rem; }
+
+  /* Bölüm başlıkları ve kartlar */
+  .section { padding: 1.8rem 0; }
+  .section h2 { font-size: 1.25rem; }
+  .card { padding: 1rem; }
+  .card h3 { font-size: 1.02rem; }
+
+  /* Sekmeler: yatay kaydırma, taşma yok */
+  .tabs {
+    display: flex; overflow-x: auto; scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch; gap: .4rem; padding: .3rem;
+  }
+  .tabs .tab { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; padding: .55rem .85rem; font-size: .86rem; }
+
+  /* Formlar: tek sütun, büyük dokunma alanı */
+  .form__row { display: block; }
+  .form__row > .field + .field { margin-top: .8rem; }
+  .field input, .field select, .field textarea { font-size: 16px; min-height: 46px; }
+  .field label { font-size: .88rem; }
+  .btn { min-height: 46px; }
+  .btn--block, form .btn[type="submit"] { width: 100%; }
+
+  /* Tablolar: kart görünümüne dönüşür (yatay kaydırma yok) */
+  .table-wrap { overflow: visible; }
+  .table-wrap table { display: block; border: 0; min-width: 0; width: 100%; }
+  .table-wrap caption {
+    display: block; width: auto; padding: 0 0 .6rem; text-align: left;
+    font-weight: 700; font-size: .9rem;
+  }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: grid; gap: .6rem; }
+  .table-wrap tr {
+    display: grid; grid-template-columns: 1fr auto; gap: .15rem .6rem;
+    background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .85rem;
+  }
+  .table-wrap td { display: block; border: 0; padding: 0; font-size: .88rem; }
+  .table-wrap td:first-child { font-weight: 700; font-size: .95rem; }
+  .table-wrap td:last-child { justify-self: end; }
+  html[data-theme="dark"] .table-wrap tr { background: #1b2230; }
+
+  /* Sohbet: liste yüksekliği ekrana uyar */
+  .msg-list { max-height: 55vh; }
+  .msg { padding: .65rem .8rem; }
+  .msg__head { font-size: .74rem; }
+
+  /* Oda/sınıf çipleri: tek satır kaydırma */
+  .chips { display: flex; overflow-x: auto; gap: .4rem; padding-bottom: .3rem; }
+  .chips .chip { flex: 0 0 auto; }
+
+  /* Emir: küçük yuvarlak düğme, panel tam ekran alt sayfa */
+  .chat__fab { padding: .8rem; min-width: 52px; min-height: 52px; border-radius: 50%; }
+  .chat__fab-label { display: none; }
+  .chat__panel {
+    position: fixed; inset: auto 0 0 0; width: 100%; max-height: 85vh; height: 85vh;
+    border-radius: 20px 20px 0 0; z-index: 60;
+  }
+  .chat__log { max-height: none; flex: 1; }
+
+  /* Yemekhane/ödev kartları tam genişlik */
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
+
+  /* Yönetici/öğretmen paneli giriş kartı */
+  .aside-card { padding: 1rem; }
+  .aside-card h2 { font-size: 1.05rem; }
+
+  /* Rol seçici: alt alta, ikon solda */
+  .role-pick { grid-template-columns: 1fr; }
+
+  /* Footer sütunları tek sütun */
+  .footer__grid { grid-template-columns: 1fr; gap: 1.2rem; }
+}
+
+/* Çok küçük ekranlar (iPhone SE) */
+@media (max-width: 380px) {
+  .brand__name { font-size: .92rem; }
+  .topbar__list { font-size: .72rem; }
+  .hero__title { font-size: 1.6rem; }
+  .page-head h1 { font-size: 1.45rem; }
+  .stats__num { font-size: 1.4rem; }
+}
+
+/* Yemek listesi: telefonda her gün tek kart, yemekler etiketli */
+@media (max-width: 700px) {
+  .table-wrap tr { grid-template-columns: 1fr; }
+  .table-wrap td:first-child { font-size: 1rem; color: var(--gold-600); margin-bottom: .35rem; }
+  .table-wrap td:empty { display: none; }
+  /* 5 sütunlu yemek tablosu: etiketler */
+  #menu-box .table-wrap td:nth-child(2)::before { content: "🍲 Ana: "; font-weight: 600; color: var(--ink-500); }
+  #menu-box .table-wrap td:nth-child(3)::before { content: "🥗 Yanında: "; font-weight: 600; color: var(--ink-500); }
+  #menu-box .table-wrap td:nth-child(4)::before { content: "➕ Ayrıca: "; font-weight: 600; color: var(--ink-500); }
+  #menu-box .table-wrap td:nth-child(5)::before { content: "🍮 Tatlı: "; font-weight: 600; color: var(--ink-500); }
+  #menu-box .table-wrap td:nth-child(6)::before { content: "🍎 Meyve: "; font-weight: 600; color: var(--ink-500); }
+  #menu-box .table-wrap td:nth-child(2) { font-size: 1rem; }
+  #menu-box .table-wrap tr.is-today { border-color: var(--gold-500); border-width: 2px; }
+}
