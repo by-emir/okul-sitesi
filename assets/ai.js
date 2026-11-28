@@ -126,6 +126,9 @@
       { url: "sinav-takvimi.html", title: "Sınav Takvimi", keys: "sınav yazılı tarih geri sayım takvim" },
       { url: "kulupler.html", title: "Kulüpler", keys: "kulüp etkinlik sosyal faaliyet voleybol satranç" },
       { url: "mezunlar.html", title: "Mezunlar", keys: "mezun üniversite yerleştirme başarı" },
+      { url: "ogretmen-panel.html", title: "Öğretmen paneli", keys: "öğretmen paneli not ödev duyuru giriş" },
+      { url: "odevler.html", title: "Ödevler", keys: "ödev teslim tarihi materyal ders" },
+      { url: "notlarim.html", title: "Notlarım", keys: "not ortalama karne puan yazılı" },
       { url: "randevu.html", title: "Randevu", keys: "randevu veli görüşme öğretmen" },
       { url: "belge-talebi.html", title: "Belge Talebi", keys: "belge öğrenim belgesi transkript talep formu" },
       { url: "program.html", title: "Ders Programım", keys: "ders programı haftalık program sınıf" },
@@ -226,7 +229,7 @@
     "Öğrenci, veli ve ziyaretçilere nazik, kısa ve net Türkçe yanıt ver (en fazla 3 cümle). " +
     "Yalnızca OKUL BİLGİSİ bölümündeki bilgileri kullan. Bilgi yoksa tahmin etme; 'Bu konuda bilgim yok, okul ofisini arayın: 0551 642 64 48' de. " +
     "Kişisel veri (not, TC kimlik, öğrenci no, telefon) isteme ve verme. " +
-    "Gerektiğinde ilgili sayfayı öner: ders programı, sınav takvimi, yemekhane, randevu, belge talebi, kulüpler, mezunlar, iletişim.";
+    "Gerektiğinde ilgili sayfayı öner: ders programı, sınav takvimi, yemekhane, randevu, belge talebi, kulüpler, mezunlar, ödevler, notlarım, sohbet, iletişim.";
 
   function cloudAnswer(query, topic) {
     if (!aiReady()) return Promise.resolve(null);
