@@ -1,5 +1,5 @@
 /* Service worker — PWA: çevrimdışı çalışma + hızlı açılış */
-const CACHE = "thal-v6";
+const CACHE = "thal-v7";
 const CORE = [
   "./", "./index.html", "./giris.html", "./kayitlar.html", "./hesabim.html",
   "./about.html", "./academics.html", "./staff.html", "./announcements.html",
