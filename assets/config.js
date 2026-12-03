@@ -5,6 +5,9 @@
    Boş bırakılırsa site "yerel mod"da çalışır: kayıtlar yalnızca o tarayıcıda.
    ========================================================================== */
 window.THAL_CONFIG = {
+  /* Site kapısı: doluysa site, şifre girilene kadar görünmez.
+     Boşaltırsan site herkese açık olur. */
+  siteLock: "emir2026",
   apiKey: "BURAYA_FIREBASE_API_KEY",
   authDomain: "BURAYA.firebaseapp.com",
   projectId: "BURAYA_FIREBASE_PROJECT_ID",
